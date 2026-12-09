@@ -141,7 +141,7 @@ Pastikan sistem Anda telah memenuhi semua persyaratan di bawah ini:
     -   Atau unduh file ZIP dan ekstrak ke `htdocs`.
 
 2.  **Konfigurasi Environment**
-    -   Di dalam direktori proyek, salin file `env example` dan ganti namanya menjadi `.env`.
+    -   Di dalam direktori proyek, salin file `.env.example` dan ganti namanya menjadi `.env`.
     -   Buka file `.env` menggunakan teks editor dan atur koneksi database Anda.
       ```dotenv
       # file: .env
