@@ -36,19 +36,19 @@ class ResetPasswordController extends BaseController
             ]);
 
             $resetLink = base_url('reset-password/' . $token);
-            $mail = new PHPMailer(true);
+            $emailConfig = config('Email');
 
             try {
                 $mail = new PHPMailer();
                 $mail->isSMTP();
-                $mail->Host = 'smtp.gmail.com';
+                $mail->Host = $emailConfig->SMTPHost;
                 $mail->SMTPAuth = true;
-                $mail->Username = '8farhanmaulana@gmail.com';
-                $mail->Password = 'mkufhinrfaxvrwmu';
-                $mail->SMTPSecure = 'tls';
-                $mail->Port = 587;
+                $mail->Username = $emailConfig->SMTPUser;
+                $mail->Password = $emailConfig->SMTPPass;
+                $mail->SMTPSecure = $emailConfig->SMTPCrypto;
+                $mail->Port = $emailConfig->SMTPPort;
 
-                $mail->setFrom('8farhanmaulana@gmail.com', 'Reset Password');
+                $mail->setFrom($emailConfig->fromEmail, 'Reset Password');
                 $mail->addAddress($email);
 
                 $mail->isHTML(true);

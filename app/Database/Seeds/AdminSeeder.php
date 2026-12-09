@@ -12,7 +12,7 @@ class AdminSeeder extends Seeder
             [
                 'username'     => 'admin',
                 'nama_lengkap' => 'Farhan Maulana',
-                'email'        => '8farhanmaulana@gmail.com',
+                'email'        => 'admin@mentalcare.test',
                 'password'     => password_hash('adminMCare505', PASSWORD_DEFAULT),
                 'role'         => 1 // 1 = admin
             ]

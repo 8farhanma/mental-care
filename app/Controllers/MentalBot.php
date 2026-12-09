@@ -67,7 +67,7 @@ class MentalBot extends BaseController
                     'Content-Type'  => 'application/json',
                 ],
                 'json' => [
-                    'model'    => 'llama3-8b-8192', // Model yang cepat dan mumpuni
+                    'model'    => getenv('GROQ_MODEL') ?: 'openai/gpt-oss-20b', // llama3-8b-8192 was shut down by Groq in Aug 2025
                     'messages' => [
                         ['role' => 'system', 'content' => $systemPrompt],
                         ['role' => 'user', 'content' => $question]

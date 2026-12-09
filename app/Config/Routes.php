@@ -121,8 +121,6 @@ $routes->group('admin', ['filter' => 'auth'], function ($routes) {
 
 
     // Data Importer
-    $routes->get('importer', 'DataImporter::index');
-    $routes->post('importer/upload', 'DataImporter::upload');
     $routes->get('master_laporan/unduhDiagnosis/(:any)', 'MasterLaporanController::unduhDiagnosis/$1');
 
     // Routes Admin & User

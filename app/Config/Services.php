@@ -29,9 +29,4 @@ class Services extends BaseService
      *     return new \CodeIgniter\Example();
      * }
      */
-    
-    public $aliases = [
-    // ...
-        'OAuth2' => \OAuth2\OAuth2::class,
-    ];
 }

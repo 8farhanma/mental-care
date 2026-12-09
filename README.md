@@ -1,297 +1,238 @@
 # MentalCare
 
-## 📖 Tentang MentalCare
+[![CI](https://github.com/8farhanma/mental-care/actions/workflows/ci.yml/badge.svg)](https://github.com/8farhanma/mental-care/actions/workflows/ci.yml)
+![PHP](https://img.shields.io/badge/PHP-8.1%20%7C%208.2-777BB4?logo=php&logoColor=white)
+![CodeIgniter](https://img.shields.io/badge/CodeIgniter-4-EF4223?logo=codeigniter&logoColor=white)
+![MySQL](https://img.shields.io/badge/MySQL-database-4479A1?logo=mysql&logoColor=white)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-MentalCare adalah aplikasi sistem pakar berbasis web yang dirancang untuk membantu mendiagnosis tingkat depresi, khususnya bagi kalangan usia produktif. Aplikasi ini memanfaatkan metode perhitungan **Certainty Factor** dengan basis pengetahuan yang divalidasi oleh pakar psikologi untuk memberikan hasil diagnosis yang akurat beserta rekomendasi penanganan awal.
+**A web-based expert system that screens for depression levels using the Certainty Factor method.**
 
-Tujuan utama proyek ini adalah menyediakan alat bantu yang mudah diakses untuk meningkatkan kesadaran akan kesehatan mental dan mendorong pengguna untuk mencari bantuan profesional jika diperlukan.
+![MentalCare landing page](screenshots/landing-page.png)
 
----
+MentalCare was built as my undergraduate final project. It helps people of productive age get an early, private indication of their depression level, explains how the result was reached, and encourages them to seek professional help when needed. The knowledge base (symptoms, conditions and expert certainty values) was validated by a psychology expert.
 
-## 📄 Dokumentasi Teknis
+> **Disclaimer:** MentalCare is a screening and educational tool. It is not a medical diagnosis and does not replace a consultation with a qualified mental health professional.
 
-Sebagai bagian dari proses pengembangan perangkat lunak yang terstruktur dan terdokumentasi dengan baik, proyek **MentalCare** dilengkapi dengan dokumen teknis lengkap yang mencakup tahap perencanaan, analisis kebutuhan, perancangan sistem, hingga pengujian.
-
-Dokumen-dokumen berikut tersedia untuk memberikan gambaran menyeluruh mengenai proses engineering yang dilakukan dalam pengembangan sistem ini:
-
-### 📘 Laporan Akhir Proyek 
-Dokumen komprehensif yang menjelaskan latar belakang, rumusan masalah, metodologi pengembangan, implementasi sistem, serta kesimpulan dan saran pengembangan lanjutan.  
-🔗 [Link Proyek Akhir](https://drive.google.com/file/d/1FLxjmP1qX4T6F62MKjM7107j5nCck-xi/view?usp=sharing)
+> The application's user interface is in Indonesian, since it was built for Indonesian users.
 
 ---
 
-### 📑 Software Requirements Specification (SRS)
-Dokumen spesifikasi kebutuhan perangkat lunak yang mencakup:
-- Kebutuhan fungsional
-- Kebutuhan non-fungsional
-- Use case sistem
-- Batasan dan asumsi sistem
+## Table of Contents
 
-🔗 [Link Dokumen SRS](https://drive.google.com/file/d/16GuCpCtwc6qgRE_2VGEtaUFvNHT3fEOk/view?usp=sharing)
-
----
-
-### 🏗️ Software Design Document (SDD)
-Dokumen perancangan sistem yang mencakup:
-- Arsitektur sistem
-- Desain database (ERD)
-- Diagram UML (Use Case, Activity, Sequence, Class)
-- Desain antarmuka pengguna
-
-🔗 [Link Dokumen SDD](https://drive.google.com/file/d/1rjYgoXvxO-zdoSYCQuAMLWtlqr1OBeCu/view?usp=sharing)
+- [Features](#features)
+- [How the Diagnosis Works](#how-the-diagnosis-works)
+- [Tech Stack](#tech-stack)
+- [Project Structure](#project-structure)
+- [Getting Started](#getting-started)
+- [Configuration](#configuration)
+- [Running Tests](#running-tests)
+- [Screenshots](#screenshots)
+- [Project Documentation](#project-documentation)
+- [License](#license)
 
 ---
 
-### 🧪 Software Test Plan (STP)
-Dokumen perencanaan pengujian yang menjelaskan:
-- Strategi pengujian
-- Ruang lingkup pengujian
-- Metode dan pendekatan testing
-- Kriteria keberhasilan sistem
+## Features
 
-🔗 [Link Dokumen STP](https://drive.google.com/file/d/1FjsrCGCnq-Jn878193m4xgQ4-VKBiQYT/view?usp=sharing)
+### For users
+- **Interactive diagnosis**: fill in a short profile, then rate how strongly each of 17 symptoms applies to you.
+- **Transparent results**: final CF value, percentage, per-symptom calculation breakdown, a description of the condition and first-step recommendations.
+- **PDF export** of the diagnosis result.
+- **MentalBot**: an AI chatbot (Groq API) that answers questions about mental health only and points users to professionals when needed.
+- **Accounts**: registration with **email OTP verification**, hashed passwords, **forgot-password** via emailed token, and **Sign in with Google** (OAuth 2.0).
 
----
-
-### 📝 Software Test Case (STC)
-Dokumentasi skenario dan langkah pengujian yang digunakan untuk memastikan seluruh fitur berjalan sesuai dengan kebutuhan sistem.
-
-🔗 [Link Dokumen STC](https://drive.google.com/file/d/1aLa0iFaV8WickreVYpnPvRmb55Zlkswo/view?usp=sharing)
-
----
-
-### ✅ Hasil Black Box Testing
-Dokumentasi hasil pengujian fungsional sistem berdasarkan skenario uji yang telah disusun dalam STC, lengkap dengan status validasi dan evaluasi hasil.
-
-🔗 [Link Dokumen Hasil Black Box Testing](https://drive.google.com/file/d/1hmpmT15nm-wBKSSHGqZbtL_c6Se1mhED/view?usp=sharing)
+### For administrators
+- **Dashboard** with activity statistics (Chart.js).
+- **Knowledge base management**: CRUD for symptoms, conditions, rules (expert MB/MD values, CF computed automatically) and FAQ.
+- **Diagnosis reports**: full history, export to **PDF** and **Excel**, print view.
+- **User management** with per-user activity logs.
+- **Recycle bin**: soft delete with restore and permanent delete.
+- **Security**: TOTP-based **two-factor authentication** for admins and login throttling.
 
 ---
 
-## 🚀 Teknologi yang Digunakan
+## How the Diagnosis Works
 
-Proyek ini dibangun menggunakan tumpukan teknologi modern dan andal:
+MentalCare uses the **Certainty Factor (CF)** method to reason under uncertainty.
 
--   **Framework Backend**: [CodeIgniter 4](https://codeigniter.com/)
--   **Framework Frontend**: [Bootstrap 5](https://getbootstrap.com/)
--   **Template**: 
-    -   [SB Admin 2](https://startbootstrap.com/theme/sb-admin-2) untuk Dasbor Admin.
-    -   [Arsha](https://bootstrapmade.com/arsha-free-bootstrap-html-template-corporate/) untuk Landing Page.
--   **Library Pihak Ketiga**:
-    -   `PHPMailer`: Untuk fungsionalitas pengiriman email (OTP & Token).
-    -   `Google API Client`: Untuk fitur "Login with Google" (OAuth2).
-    -   `Dompdf`: Untuk mengunduh hasil diagnosis dalam format PDF.
-    -   `PHPOffice/PhpSpreadsheet`: Untuk mengunduh laporan dalam format Excel.
+1. An expert assigns each rule (symptom → condition) a measure of belief (MB) and disbelief (MD). The expert CF is
+   `CF_expert = MB − MD`.
+2. The user rates each symptom on a six-point certainty scale, from "Not at all" (0) through 0.2, 0.4, 0.6 and 0.8 to "Absolutely certain" (1.0). This is `CF_user`.
+3. For every rule that matches a selected symptom: `CF_h = CF_user × CF_expert`.
+4. The values are grouped per condition and combined one by one:
+   `CF_combine = CF_old + CF_h × (1 − CF_old)`.
+5. The condition with the highest combined CF is the result, shown as a percentage. Conditions range from mild to severe major depressive disorder and persistent depressive disorder (dysthymia).
 
----
-
-## ✨ Fitur Utama
-
-### Untuk Pengguna (Pasien)
--   **Landing Page Informatif**: Halaman utama dengan informasi tentang aplikasi dan FAQ.
--   **Proses Diagnosis Interaktif**:
-    -   Pengisian biodata pengguna.
-    -   Kuesioner gejala yang mudah dipahami.
--   **Hasil Diagnosis Komprehensif**:
-    -   Visualisasi nilai Certainty Factor (CF) dan persentase tingkat depresi.
-    -   Detail perhitungan untuk transparansi.
-    -   Deskripsi kondisi dan solusi penanganan awal.
-    -   Opsi untuk mengunduh hasil diagnosis dalam format **PDF**.
--   **Manajemen Akun**:
-    -   Registrasi aman dengan **verifikasi OTP** via email.
-    -   Login menggunakan email & password terenkripsi.
-    -   Fitur **Lupa Password** dengan token reset via email.
-    -   Kemudahan login dengan **Akun Google (OAuth2)**.
-
-### Untuk Admin
--   **Dasbor Admin**: Tampilan ringkas untuk memantau aktivitas sistem.
--   **Manajemen Data Master**:
-    -   CRUD (Create, Read, Update, Delete) untuk data **Gejala**, **Penyakit**, dan **FAQ**.
--   **Manajemen Aturan (Rule)**:
-    -   Mengatur nilai pakar (MB & MD) untuk setiap aturan diagnosis.
-    -   Nilai CF Pakar dihitung secara otomatis.
--   **Laporan Diagnosis**:
-    -   Melihat seluruh riwayat diagnosis pengguna.
-    -   Fitur **Truncate** untuk membersihkan data.
-    -   Opsi unduh laporan dalam format **PDF** dan **Excel**.
-    -   Mencetak laporan langsung dari browser.
--   **Manajemen Pengguna**: Mengelola akun Admin dan Pengguna terdaftar.
+The calculation lives in `app/Controllers/MasterDiagnosisController.php` (`hitung()`).
 
 ---
 
-## 🛠️ Panduan Instalasi Lengkap
+## Tech Stack
 
-Ikuti langkah-langkah berikut untuk menjalankan proyek ini di lingkungan pengembangan lokal Anda.
-
-### 1. Persyaratan Sistem (Prerequisites)
-
-Pastikan sistem Anda telah memenuhi semua persyaratan di bawah ini:
-
--   **Web Server**: [Laragon](https://laragon.org/download/) (direkomendasikan) atau sejenisnya (XAMPP/WAMP/MAMP) dengan **PHP v7.4 atau lebih baru**.
--   **PHP Extension**: Aktifkan ekstensi `intl`.
-    -   **Cara Aktivasi di Laragon**: Klik kanan ikon Laragon di system tray > PHP > php.ini, cari baris `;extension=intl`, hapus titik koma (`;`) di awal baris, simpan file, dan restart Laragon.
--   **Dependency Manager**: [Composer](https://getcomposer.org/) versi terbaru.
-
-### 2. Langkah-langkah Instalasi
-
-1.  **Clone Repositori**
-    -   Buka terminal/CMD, arahkan ke direktori web server Laragon Anda (biasanya di `C:\laragon\www`), lalu jalankan perintah:
-      ```bash
-      git clone https://github.com/8farhanma/MentalCare.git
-      ```
-    -   Atau unduh file ZIP dan ekstrak ke `htdocs`.
-
-2.  **Konfigurasi Environment**
-    -   Di dalam direktori proyek, salin file `env example` dan ganti namanya menjadi `.env`.
-    -   Buka file `.env` menggunakan teks editor dan atur koneksi database Anda.
-      ```dotenv
-      # file: .env
-      
-      database.default.hostname = localhost
-      database.default.database = mentalcare_db  # Ganti jika perlu
-      database.default.username = root          # Ganti dengan username DB Anda
-      database.default.password =               # Ganti dengan password DB Anda
-      database.default.DBDriver = MySQLi
-      ```
-
-3.  **Konfigurasi URL Aplikasi**
-    -   **Opsi 1: Menggunakan PHP Built-in Server**
-        -   Tidak perlu mengubah konfigurasi URL
-        -   Aplikasi akan berjalan di `http://localhost:8080`
-    
-    -   **Opsi 2: Menggunakan Web Server (Apache/Nginx)**
-        -   Buka file `app/Config/App.php`
-        -   Ubah `baseURL` sesuai dengan alamat folder proyek Anda (pastikan diakhiri dengan `/public/`):
-        ```php
-        // file: app/Config/App.php
-        public string $baseURL = 'http://localhost/MentalCare/public/';
-        ```
-
-4.  **Install Dependensi**
-    -   Arahkan terminal Anda ke direktori root proyek (`cd C:\laragon\www\MentalCare`).
-    -   Jalankan perintah berikut untuk menginstal semua library yang dibutuhkan:
-      ```bash
-      composer install
-      ```
-
-5.  **Setup Database**
-    -   Buka **phpMyAdmin** (`http://localhost/phpmyadmin`).
-    -   Buat database baru dengan nama yang sama seperti yang Anda atur di file `.env` (contoh: `mentalcare`).
-
-6.  **Jalankan Migrasi & Seeder**
-    -   Kembali ke terminal Anda, jalankan perintah migrasi untuk membuat struktur tabel:
-      ```bash
-      php spark migrate --all
-      ```
-    -   (Opsional tapi direkomendasikan) Jalankan seeder untuk mengisi data awal (admin, gejala, penyakit):
-      ```bash
-      php spark db:seed --all
-      ```
-
-7.  **Jalankan Aplikasi**
-    -   **Opsi 1: Menggunakan PHP Built-in Server**
-        -   Jalankan perintah berikut di terminal:
-          ```bash
-          php spark serve
-          ```
-        -   Buka browser dan akses: `http://localhost:8080`
-    
-    -   **Opsi 2: Menggunakan Web Server**
-        -   Pastikan web server (Apache/Nginx) sudah berjalan
-        -   Buka browser dan akses URL yang telah Anda konfigurasikan: `http://localhost/MentalCare/public/`
-    
-    -   **Login Admin**: Kredensial login admin default dapat dilihat di file `app/Database/Seeds/AdminSeeder.php`.
+| Layer | Technology |
+|-------|------------|
+| Backend | PHP, [CodeIgniter 4](https://codeigniter.com/) (MVC) |
+| Database | MySQL / MariaDB (migrations and seeders included) |
+| Frontend | Bootstrap, jQuery, DataTables, Chart.js, Font Awesome |
+| Templates | [SB Admin 2](https://startbootstrap.com/theme/sb-admin-2) (admin), [Arsha](https://bootstrapmade.com/arsha-free-bootstrap-html-template-corporate/) (landing page) |
+| Libraries | PHPMailer, Google API Client, Dompdf, PhpSpreadsheet, OTPHP, endroid/qr-code |
+| AI | [Groq API](https://console.groq.com/) for MentalBot |
+| Tooling | Composer, PHPUnit, GitHub Actions |
 
 ---
 
-## 📸 Screenshot Website
+## Project Structure
 
-### Halaman Depan (Landing Page)
-![Landing Page](screenshots/landing-page.png)
-*Tampilan halaman depan aplikasi MentalCare*  
-*Deskripsi: Menampilkan informasi tentang aplikasi dan fitur-fitur utamanya.*
-
-### Halaman Login
-![Login Page](screenshots/login.png)
-*Halaman login dengan opsi login manual dan Google*  
-*Deskripsi: Pengguna dapat login menggunakan email/password atau akun Google.*
-
-### Form Diagnosis
-![Diagnosis Form 1](screenshots/diagnosis-form1.png)
-![Diagnosis Form 2](screenshots/diagnosis-form2.png)
-![Diagnosis Form 3](screenshots/diagnosis-form3.png)
-*Form pengisian kuesioner diagnosis*  
-*Deskripsi: Pengguna mengisi kuesioner untuk mendapatkan diagnosis awal.*
-
-### Hasil Diagnosis
-![Diagnosis Result 1](screenshots/diagnosis-result1.png)
-![Diagnosis Result 2](screenshots/diagnosis-result2.png)
-*Halaman hasil diagnosis*  
-*Deskripsi: Menampilkan hasil diagnosis beserta penjelasan dan rekomendasi.*
-
-### MentalBot
-![MentalBot](screenshots/mentalbot.png)
-*Halaman MentalBot*  
-*Deskripsi: Menampilkan MentalBot yang dapat membantu pengguna dalam mendapatkan informasi tentang kesehatan mental.*
-
-### Dashboard Admin
-![Admin Dashboard](screenshots/admin-dashboard.png)
-*Tampilan dashboard admin*  
-*Deskripsi: Menampilkan ringkasan statistik dan navigasi ke berbagai fitur admin.*
-
-### Manajemen Data Diagnosis Master 
-![Data Gejala](screenshots/data-gejala.png)
-![Data Penyakit](screenshots/data-penyakit.png)
-![Data Aturan](screenshots/data-aturan.png)
-*Halaman manajemen data master*  
-*Deskripsi: Admin dapat mengelola data gejala, penyakit, dan aturan diagnosis.*
-
----
-
-## 🔧 Konfigurasi Tambahan (Opsional)
-
-### Mengaktifkan Login dengan Google
-
-1.  Buka [Google Cloud Console](https://console.cloud.google.com/apis/credentials) dan buat proyek baru.
-2.  Buat **OAuth client ID**. Pilih "Web application" sebagai tipe aplikasi.
-3.  Pada bagian **Authorized redirect URIs**, tambahkan URL berikut:
-    ```
-    http://localhost/MentalCare/public/login-google/callback
-    ```
-4.  Salin **Client ID** dan **Client Secret** yang Anda dapatkan.
-5.  Buka file `app/Controllers/Auth.php`, cari fungsi `initializeGoogleClient()`, dan masukkan kredensial Anda.
-    ```php
-    // file: app/Controllers/Auth.php
-
-    private function initializeGoogleClient()
-    {
-        $client = new Google_Client();
-        $client->setClientId('MASUKKAN_CLIENT_ID_ANDA_DISINI');
-        $client->setClientSecret('MASUKKAN_CLIENT_SECRET_ANDA_DISINI');
-        $client->setRedirectUri(base_url('login-google/callback'));
-        $client->addScope('email');
-        $client->addScope('profile');
-        return $client;
-    }
-    
-- jika anda melakukan semua itu dengan benar, maka login with google akan bisa digunakan tanpa kendala.
-
-Jika anda ingin mengaktifkan *Send Email OTP - Kritik dan Saran Email - Token Lupa Password* anda wajib melakukan konfigurasi terhadap email yang akan anda gunakan juga
-- pertama, anda harus mengkonfigurasi authenticated 2 langkah pada email yang ingin anda gunakan sebagai send OTP email dll
-- kedua, jika sudah maka anda akan diberikan password dalam bentuk acak yang nantinya kita gunakan.
-- ketiga, jika anda ingin mengkonfigurasi *Send OTP Email* maka anda buka ``app/Config/Controllers/RegisterController`` dan ubah bagian:
-```code
-        $mail = new PHPMailer();
-        $mail->isSMTP();
-        $mail->Host = 'smtp.gmail.com';
-        $mail->SMTPAuth = true;
-        $mail->Username = 'MASUKKAN EMAIL ANDA DISINI';
-        $mail->Password = 'MASUKKAN PASSWORD AUTHENTICATED 2 LANGKAH DISINI';
-        $mail->SMTPSecure = 'tls';
-        $mail->Port = 587;
-
-        // Recipients
-        $mail->setFrom('MASUKKAN EMAIL ANDA DISINI', 'MentalCare');
-        $mail->addAddress($email);
+```
+app/
+├── Config/          # Routes, database, email and app configuration
+├── Controllers/     # Auth, diagnosis, admin master data, MentalBot, 2FA
+├── Database/
+│   ├── Migrations/  # Table definitions
+│   └── Seeds/       # Initial knowledge base and admin account
+├── Filters/         # Authentication and CORS filters
+├── Models/          # One model per table
+└── Views/           # Landing page, user, admin and diagnosis views
+public/              # Web root: index.php, CSS, JS, images, front-end vendors
+screenshots/         # Images used in this README
+tests/               # PHPUnit tests
+writable/            # Cache, logs, sessions and uploads (not committed)
 ```
 
 ---
+
+## Getting Started
+
+### Prerequisites
+
+- PHP **8.1 or 8.2** with the `intl`, `mbstring` and `mysqli` extensions
+- [Composer](https://getcomposer.org/)
+- MySQL or MariaDB
+- On Windows, [Laragon](https://laragon.org/) or XAMPP works well
+
+### Installation
+
+```bash
+# 1. Clone the repository
+git clone https://github.com/8farhanma/mental-care.git
+cd mental-care
+
+# 2. Install PHP dependencies
+composer install
+
+# 3. Create your environment file
+cp .env.example .env
+```
+
+4. Create an empty database (for example `mentalcare_db`) and set the connection in `.env`:
+
+   ```dotenv
+   database.default.hostname = localhost
+   database.default.database = mentalcare_db
+   database.default.username = root
+   database.default.password =
+   ```
+
+5. Create the tables and load the initial data:
+
+   ```bash
+   php spark migrate --all
+   php spark db:seed AdminSeeder
+   php spark db:seed GejalaSeeder
+   php spark db:seed PenyakitSeeder
+   php spark db:seed AturanSeeder
+   php spark db:seed CFSeeder
+   php spark db:seed FaqSeeder
+   ```
+
+6. Start the development server:
+
+   ```bash
+   php spark serve
+   ```
+
+   Open <http://localhost:8080>. The admin login page is at `/AdministratorSign-In`. The default admin account is defined in `app/Database/Seeds/AdminSeeder.php`; **change its password after the first login**.
+
+> Serving from Apache/Nginx instead? Point the document root to `public/`, or set `app.baseURL` in `.env` to your URL, for example `http://localhost/mental-care/public/`.
+
+---
+
+## Configuration
+
+All secrets are read from `.env`, which is ignored by Git. Never commit real credentials.
+
+| Feature | `.env` keys | Notes |
+|---------|-------------|-------|
+| Email (OTP, password reset, feedback) | `email.fromEmail`, `email.SMTPUser`, `email.SMTPPass`, `email.SMTPHost`, `email.SMTPPort` | For Gmail, enable 2-Step Verification and create an [App Password](https://myaccount.google.com/apppasswords). |
+| Sign in with Google | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | Create an OAuth client ID (Web application) in [Google Cloud Console](https://console.cloud.google.com/apis/credentials) and add `{baseURL}login-google/callback` as an authorized redirect URI. |
+| MentalBot | `GROQ_API_KEY`, optional `GROQ_MODEL` | Get a key at [console.groq.com](https://console.groq.com/keys). Defaults to `openai/gpt-oss-20b`. |
+
+---
+
+## Running Tests
+
+```bash
+composer test
+```
+
+The same checks (composer validation, PHP lint and PHPUnit on PHP 8.1 and 8.2) run on every push and pull request through GitHub Actions.
+
+---
+
+## Screenshots
+
+| Landing page | Login |
+|---|---|
+| ![Landing page](screenshots/landing-page.png) | ![Login](screenshots/login.png) |
+
+| Diagnosis form | Diagnosis result |
+|---|---|
+| ![Diagnosis form](screenshots/diagnosis-form1.png) | ![Diagnosis result](screenshots/diagnosis-result1.png) |
+
+| MentalBot | Admin dashboard |
+|---|---|
+| ![MentalBot](screenshots/mentalbot.png) | ![Admin dashboard](screenshots/admin-dashboard.png) |
+
+<details>
+<summary>More screenshots</summary>
+
+**Diagnosis form (continued)**
+
+![Diagnosis form 2](screenshots/diagnosis-form2.png)
+![Diagnosis form 3](screenshots/diagnosis-form3.png)
+
+**Diagnosis result (continued)**
+
+![Diagnosis result 2](screenshots/diagnosis-result2.png)
+
+**Knowledge base management: symptoms, conditions and rules**
+
+![Symptoms](screenshots/data-gejala.png)
+![Conditions](screenshots/data-penyakit.png)
+![Rules](screenshots/data-aturan.png)
+
+</details>
+
+---
+
+## Project Documentation
+
+The project was developed with a documented software engineering process. The documents below are written in Indonesian.
+
+| Document | Contents |
+|----------|----------|
+| [Final project report](https://drive.google.com/file/d/1FLxjmP1qX4T6F62MKjM7107j5nCck-xi/view?usp=sharing) | Background, problem statement, methodology, implementation and conclusions |
+| [Software Requirements Specification (SRS)](https://drive.google.com/file/d/16GuCpCtwc6qgRE_2VGEtaUFvNHT3fEOk/view?usp=sharing) | Functional and non-functional requirements, use cases, constraints |
+| [Software Design Document (SDD)](https://drive.google.com/file/d/1rjYgoXvxO-zdoSYCQuAMLWtlqr1OBeCu/view?usp=sharing) | Architecture, ERD, UML diagrams, UI design |
+| [Software Test Plan (STP)](https://drive.google.com/file/d/1FjsrCGCnq-Jn878193m4xgQ4-VKBiQYT/view?usp=sharing) | Test strategy, scope, approach and success criteria |
+| [Software Test Cases (STC)](https://drive.google.com/file/d/1aLa0iFaV8WickreVYpnPvRmb55Zlkswo/view?usp=sharing) | Test scenarios and steps |
+| [Black-box test results](https://drive.google.com/file/d/1hmpmT15nm-wBKSSHGqZbtL_c6Se1mhED/view?usp=sharing) | Functional test results and evaluation |
+
+---
+
+## License
+
+Released under the [MIT License](LICENSE).
+
+Built by [Farhan Maulana](https://github.com/8farhanma).
