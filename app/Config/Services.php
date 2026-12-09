@@ -32,6 +32,5 @@ class Services extends BaseService
     
     public $aliases = [
     // ...
-        'OAuth2' => \OAuth2\OAuth2::class,
     ];
 }

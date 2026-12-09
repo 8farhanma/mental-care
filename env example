@@ -142,3 +142,19 @@ database.tests.password = test_password_123
 #--------------------------------------------------------------------
 
 # curlrequest.shareOptions = true
+
+#--------------------------------------------------------------------
+# SEEDER
+#--------------------------------------------------------------------
+
+# Required by AdminSeeder: initial password for the admin account
+# ADMIN_SEED_PASSWORD = 
+
+#--------------------------------------------------------------------
+# EMAIL
+#--------------------------------------------------------------------
+
+# Required for sending OTP and password-reset emails (Gmail: use an app password)
+# email.fromEmail = 
+# email.SMTPUser = 
+# email.SMTPPass = 

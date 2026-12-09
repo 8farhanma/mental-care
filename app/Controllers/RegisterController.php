@@ -214,7 +214,7 @@ class RegisterController extends BaseController
             ]);
 
             $email = \Config\Services::email();
-            $email->setFrom('8farhanmaulana@gmail.com', 'MentalCare');
+            $email->setFrom(config('Email')->fromEmail, config('Email')->fromName);
             $email->setTo($toEmail);
             $email->setSubject('Kode OTP Registrasi MentalCare');
 
