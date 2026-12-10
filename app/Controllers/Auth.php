@@ -4,7 +4,6 @@ namespace App\Controllers;
 
 use App\Models\UserModel;
 use App\Models\UserActivityModel;
-use App\Models\GoogleModel;
 use Google_Client;
 
 class Auth extends BaseController

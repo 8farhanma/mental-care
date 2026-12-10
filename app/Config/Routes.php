@@ -51,11 +51,6 @@ $routes->post('admin/disable-2fa', 'TwoFAController::disable');
 $routes->get('/logout', 'Auth::logout');
 $routes->get('logoutExpertSystem', 'Auth::logoutExpertSystem');
 
-// $routes->get('login-user', 'Auth::showLoginUser');
-// $routes->post('/login-user', 'Auth::loginUser');
-// $routes->get('register', 'Auth::register');
-// $routes->post('register', 'Auth::register');
-
 // Login User
 $routes->get('login-user', 'Auth::showLoginUser');
 $routes->post('login-user', 'Auth::loginUser');
@@ -120,9 +115,6 @@ $routes->group('admin', ['filter' => 'auth'], function ($routes) {
     $routes->post('master_laporan/delete/(:num)', 'MasterLaporanController::delete/$1');
 
 
-    // Data Importer
-    $routes->get('importer', 'DataImporter::index');
-    $routes->post('importer/upload', 'DataImporter::upload');
     $routes->get('master_laporan/unduhDiagnosis/(:any)', 'MasterLaporanController::unduhDiagnosis/$1');
 
     // Routes Admin & User
@@ -160,8 +152,7 @@ $routes->group('user', ['filter' => 'auth'], function ($routes) {
     $routes->get('diagnosis/cetak_diagnosis', 'MasterDiagnosisController::cetakDiagnosis');
     $routes->get('diagnosis/wellness', 'MasterDiagnosisController::wellness');
     $routes->get('diagnosis/error', 'MasterDiagnosisController::errorPage');
-    $routes->get('error-page', 'MasterDiagnosisController::errorPage');  
-    // $routes->get('diagnosis/hasil/(:num)', 'MasterDiagnosisController::hasil/$1');
+    $routes->get('error-page', 'MasterDiagnosisController::errorPage');
 
 });
 
