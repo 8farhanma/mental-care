@@ -1,8 +1,15 @@
 {
-    "name": "codeigniter4/appstarter",
+    "name": "8farhanma/mental-care",
     "type": "project",
-    "description": "CodeIgniter4 starter app",
-    "homepage": "https://codeigniter.com",
+    "description": "MentalCare: a web-based expert system that screens depression levels using the Certainty Factor method (CodeIgniter 4).",
+    "keywords": [
+        "codeigniter4",
+        "expert-system",
+        "certainty-factor",
+        "mental-health",
+        "depression"
+    ],
+    "homepage": "https://github.com/8farhanma/mental-care",
     "license": "MIT",
     "require": {
         "php": "^7.4 || ^8.0",
@@ -41,8 +48,7 @@
         "test": "phpunit"
     },
     "support": {
-        "forum": "https://forum.codeigniter.com/",
-        "source": "https://github.com/codeigniter4/CodeIgniter4",
-        "slack": "https://codeigniterchat.slack.com"
+        "source": "https://github.com/8farhanma/mental-care",
+        "issues": "https://github.com/8farhanma/mental-care/issues"
     }
 }
