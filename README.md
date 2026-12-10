@@ -2,6 +2,7 @@
 
 A web-based expert system that screens for depression levels using the Certainty Factor method.
 
+[![CI](https://github.com/8farhanma/mental-care/actions/workflows/ci.yml/badge.svg)](https://github.com/8farhanma/mental-care/actions/workflows/ci.yml)
 [![PHP](https://img.shields.io/badge/PHP-8.2-777BB4?logo=php&logoColor=white)](https://www.php.net/)
 [![CodeIgniter 4](https://img.shields.io/badge/CodeIgniter-4-EF4223?logo=codeigniter&logoColor=white)](https://codeigniter.com/)
 [![MySQL](https://img.shields.io/badge/MySQL-MariaDB-4479A1?logo=mysql&logoColor=white)](https://www.mysql.com/)
@@ -216,6 +217,8 @@ composer test
 # or
 php vendor/bin/phpunit
 ```
+
+The same checks (Composer validation, a PHP lint of every file and the PHPUnit suite) run automatically on GitHub Actions for every push and pull request.
 
 ## Screenshots
 
