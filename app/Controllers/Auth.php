@@ -6,7 +6,6 @@ use App\Models\UserModel;
 use App\Models\UserActivityModel;
 use App\Models\GoogleModel;
 use Google_Client;
-use GuzzleHttp\Exception\ConnectException;
 
 class Auth extends BaseController
 {
@@ -213,7 +212,9 @@ class Auth extends BaseController
                     'user_id'         => $user['id_user'],
                     'email'           => $user['email'],
                     'nama_lengkap'    => $user['nama_lengkap'],
-                    'role'            => $user['role']
+                    'role'            => $user['role'],
+                    // Kept so logout can revoke exactly this Google token
+                    'google_access_token' => $token['access_token'] ?? null,
                 ]);
 
                 $alertMessage = "Selamat datang, " . $user['nama_lengkap'] . "!";
@@ -241,17 +242,31 @@ class Auth extends BaseController
             ]);
         }
 
-        try {
-            $client = $this->initializeGoogleClient();
-            $client->revokeToken();
-        } catch (ConnectException $e) {
-            // Log error but continue logout process
-            log_message('error', 'Failed to revoke Google token due to connection error: ' . $e->getMessage());
-        }
+        $this->revokeGoogleToken($session);
 
         $session->destroy();
 
         return redirect()->to('/');
+    }
+
+    /**
+     * Revoke the Google access token stored in the session, if any.
+     * Best effort only: any failure is logged and must never block logout.
+     */
+    private function revokeGoogleToken($session): void
+    {
+        $accessToken = $session->get('google_access_token');
+        if (empty($accessToken)) {
+            // Not a Google login (e.g. admin username/password): nothing to revoke
+            return;
+        }
+
+        try {
+            $client = $this->initializeGoogleClient();
+            $client->revokeToken($accessToken);
+        } catch (\Throwable $e) {
+            log_message('error', 'Failed to revoke Google token: ' . $e->getMessage());
+        }
     }
 
     public function logoutExpertSystem()
@@ -267,6 +282,9 @@ class Auth extends BaseController
                 'activity_description' => 'Pengguna logout dari sistem pakar.'
             ]);
         }
+
+        // This route is public, so a Google-logged-in user can reach it too
+        $this->revokeGoogleToken($session);
 
         $session->destroy();
 
