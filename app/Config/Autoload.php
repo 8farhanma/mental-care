@@ -42,8 +42,7 @@ class Autoload extends AutoloadConfig
     public $psr4 = [
         APP_NAMESPACE => APPPATH, // For custom app namespace
         'Config'      => APPPATH . 'Config',
-        'form'        => APPPATH . 'Helpers', //memuat helper form secara otomatis pada setiap request
-        // 'Dompdf\\'    => ROOTPATH . 'vendor/dompdf/dompdf/src', // memuat Dompdf
+        'form'        => APPPATH . 'Helpers', // Loads the form helper automatically on every request
     ];
 
     /**
