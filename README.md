@@ -2,7 +2,7 @@
 
 A web-based expert system that screens for depression levels using the Certainty Factor method.
 
-[![PHP](https://img.shields.io/badge/PHP-8.1%2B-777BB4?logo=php&logoColor=white)](https://www.php.net/)
+[![PHP](https://img.shields.io/badge/PHP-8.2-777BB4?logo=php&logoColor=white)](https://www.php.net/)
 [![CodeIgniter 4](https://img.shields.io/badge/CodeIgniter-4-EF4223?logo=codeigniter&logoColor=white)](https://codeigniter.com/)
 [![MySQL](https://img.shields.io/badge/MySQL-MariaDB-4479A1?logo=mysql&logoColor=white)](https://www.mysql.com/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
@@ -137,12 +137,9 @@ These steps target Windows with [Laragon](https://laragon.org/), but work on any
 
 ### Prerequisites
 
-- PHP 8.1 or newer with the `intl`, `mbstring` and `mysqli` extensions enabled
+- PHP 8.2 (8.3 works locally with `composer install --ignore-platform-req=php` until the dependency upgrade), with the `intl`, `mbstring` and `mysqli` extensions enabled
 - [Composer](https://getcomposer.org/)
 - MySQL or MariaDB
-
-> **Note:** until the dependencies are upgraded, PHP 8.3 needs
-> `composer install --ignore-platform-req=php` instead of a plain `composer install`.
 
 ### Installation
 
