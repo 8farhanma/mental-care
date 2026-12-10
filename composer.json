@@ -12,17 +12,14 @@
     "homepage": "https://github.com/8farhanma/mental-care",
     "license": "MIT",
     "require": {
-        "php": "^7.4 || ^8.0",
+        "php": "^8.2",
         "codeigniter4/framework": "^4.0",
         "dompdf/dompdf": "^2.0",
         "endroid/qr-code": "^6.0",
         "google/apiclient": "2.14",
-        "hybridauth/hybridauth": "^3.10",
-        "league/csv": "^9.8",
         "phpmailer/phpmailer": "^6.8",
         "phpoffice/phpspreadsheet": "^1.28",
-        "spomky-labs/otphp": "^11.2",
-        "statickidz/php-google-translate-free": "^1.2"
+        "spomky-labs/otphp": "^11.2"
     },
     "require-dev": {
         "fakerphp/faker": "^1.9",
@@ -31,6 +28,9 @@
     },
     "config": {
         "optimize-autoloader": true,
+        "platform": {
+            "php": "8.2.0"
+        },
         "preferred-install": "dist",
         "sort-packages": true
     },
@@ -45,7 +45,13 @@
         }
     },
     "scripts": {
+        "pre-autoload-dump": "Google\\Task\\Composer::cleanup",
         "test": "phpunit"
+    },
+    "extra": {
+        "google/apiclient-services": [
+            "Oauth2"
+        ]
     },
     "support": {
         "source": "https://github.com/8farhanma/mental-care",

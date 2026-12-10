@@ -138,7 +138,7 @@ These steps target Windows with [Laragon](https://laragon.org/), but work on any
 
 ### Prerequisites
 
-- PHP 8.2 (8.3 works locally with `composer install --ignore-platform-req=php` until the dependency upgrade), with the `intl`, `mbstring` and `mysqli` extensions enabled
+- PHP 8.2 or newer (Composer resolves dependencies for PHP 8.2 via `config.platform`), with the `intl`, `mbstring` and `mysqli` extensions enabled
 - [Composer](https://getcomposer.org/)
 - MySQL or MariaDB
 
