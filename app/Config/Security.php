@@ -70,8 +70,12 @@ class Security extends BaseConfig
      * --------------------------------------------------------------------------
      *
      * Regenerate CSRF Token on every submission.
+     *
+     * Disabled because several pages send more than one AJAX request with the
+     * token rendered into the page (MentalBot chat, FAQ delete modal, resend
+     * OTP). With regeneration on, every request after the first would fail.
      */
-    public bool $regenerate = true;
+    public bool $regenerate = false;
 
     /**
      * --------------------------------------------------------------------------
