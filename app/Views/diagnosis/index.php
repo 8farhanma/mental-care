@@ -59,6 +59,7 @@ true
             </div>
 
             <!-- Begin Page Content -->
+            <?= $this->include('components/alerts') ?>
             <div class="container-fluid">
                 <div class="card shadow mb-4">
                     <form id="formDiagnosis" action="<?= site_url('user/hasil_diagnosis') ?>" method="post">
@@ -77,7 +78,7 @@ true
                                     <input type="text" class="form-control" id="nama" placeholder="Nama Lengkap" maxlength="50" name="nama" value="<?= session()->get('nama_lengkap') ?>" readonly required>
                                 </div>
                                 <div class="form-group mb-3">
-                                    <input type="text" class="form-control" id="pekerjaan" placeholder="Status Pekerjaan" name="pekerjaan" required>
+                                    <input type="text" class="form-control" id="pekerjaan" placeholder="Status Pekerjaan" name="pekerjaan" maxlength="25" required>
                                 </div>
                                 <div class="row">
                                     <div class="form-group mb-3">

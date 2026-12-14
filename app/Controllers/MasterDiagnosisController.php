@@ -34,19 +34,25 @@ class MasterDiagnosisController extends BaseController
         $cfUserModel = new CFUserModel();
         $diagnosisGejalaModel = new DiagnosisGejalaModel();
 
-        $namaLengkap = $this->request->getVar('nama');
-        $jk = $this->request->getVar('jk');
-        $pekerjaan = $this->request->getVar('pekerjaan');
-        $tglDiagnosis = $this->request->getVar('tgl_diagnosis');
-        $listSelectedGejala = $this->request->getVar('selectedGejala');
-        $listCF = $this->request->getVar('cf');
-        $p_1 = $this->request->getVar('p_1');
-        $p_3_value = $this->request->getVar('p_3');
-        $p_2_radio = $this->request->getVar('p_2_radio');
-        $p_2 = ($p_2_radio === 'Ya') ? $this->request->getVar('p_2_detail') : 'Tidak';
+        // Server-side validation: the browser checks these too, but a request
+        // that skips them must get a message, not a database error.
+        $errors = $this->validateDiagnosisForm();
+        if ($errors !== []) {
+            return redirect()->to('user/cek_diagnosis')->withInput()->with('error', $errors);
+        }
 
-        $p_3_value = $this->request->getVar('p_3');
-        $p_3 = ($p_3_value === 'lainnya') ? $this->request->getVar('p_3_lainnya') : $p_3_value;
+        $namaLengkap = $this->request->getPost('nama');
+        $jk = $this->request->getPost('jk');
+        $pekerjaan = $this->request->getPost('pekerjaan');
+        $tglDiagnosis = $this->request->getPost('tgl_diagnosis');
+        $listSelectedGejala = (array) ($this->request->getPost('selectedGejala') ?? []);
+        $listCF = (array) ($this->request->getPost('cf') ?? []);
+        $p_1 = $this->request->getPost('p_1');
+        $p_2_radio = $this->request->getPost('p_2_radio');
+        $p_2 = ($p_2_radio === 'Ya') ? $this->request->getPost('p_2_detail') : 'Tidak';
+
+        $p_3_value = $this->request->getPost('p_3');
+        $p_3 = ($p_3_value === 'lainnya') ? $this->request->getPost('p_3_lainnya') : $p_3_value;
 
         if (count($listSelectedGejala) < 2 || empty($listCF)) {
             return redirect()->to('user/diagnosis/wellness');
@@ -342,6 +348,57 @@ class MasterDiagnosisController extends BaseController
         $data['title'] = 'Error';
 
         return view('diagnosis/error', $data);
+    }
+
+    /**
+     * Validate the diagnosis form. Limits match the tbl_diagnosis columns.
+     *
+     * @return array<string, string> Error messages keyed by field; empty when valid
+     */
+    private function validateDiagnosisForm(): array
+    {
+        $rules = [
+            'nama' => [
+                'rules'  => 'required|max_length[100]',
+                'errors' => ['required' => 'Nama harus diisi.', 'max_length' => 'Nama maksimal 100 karakter.'],
+            ],
+            'jk' => [
+                'rules'  => 'required|in_list[Laki - Laki,Perempuan]',
+                'errors' => ['required' => 'Jenis kelamin harus dipilih.', 'in_list' => 'Jenis kelamin tidak valid.'],
+            ],
+            'pekerjaan' => [
+                'rules'  => 'required|max_length[25]',
+                'errors' => ['required' => 'Status pekerjaan harus diisi.', 'max_length' => 'Status pekerjaan maksimal 25 karakter.'],
+            ],
+            'tgl_diagnosis' => [
+                'rules'  => 'required|valid_date[Y-m-d]',
+                'errors' => ['required' => 'Tanggal diagnosis harus diisi.', 'valid_date' => 'Tanggal diagnosis tidak valid.'],
+            ],
+            'p_1' => [
+                'rules'  => 'required|max_length[100]',
+                'errors' => ['required' => 'Usia harus dipilih.', 'max_length' => 'Usia tidak valid.'],
+            ],
+            'p_2_radio' => [
+                'rules'  => 'required|in_list[Ya,Tidak]',
+                'errors' => ['required' => 'Pertanyaan pengobatan harus dijawab.', 'in_list' => 'Jawaban pengobatan tidak valid.'],
+            ],
+            'p_3' => [
+                'rules'  => 'required|max_length[255]',
+                'errors' => ['required' => 'Masalah yang dialami harus dipilih.', 'max_length' => 'Masalah yang dialami terlalu panjang.'],
+            ],
+        ];
+
+        $errors = $this->validate($rules) ? [] : $this->validator->getErrors();
+
+        if ($this->request->getPost('p_2_radio') === 'Ya' && trim((string) $this->request->getPost('p_2_detail')) === '') {
+            $errors['p_2_detail'] = 'Jelaskan pengobatan yang sedang dijalani.';
+        }
+
+        if ($this->request->getPost('p_3') === 'lainnya' && trim((string) $this->request->getPost('p_3_lainnya')) === '') {
+            $errors['p_3_lainnya'] = 'Tuliskan masalah yang dialami.';
+        }
+
+        return $errors;
     }
 
     public function cetakDiagnosis()
