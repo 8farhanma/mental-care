@@ -176,13 +176,27 @@ class Auth extends BaseController
             return redirect()->to('login-user')->with('error', 'Login dengan Google belum dikonfigurasi.');
         }
 
+        // A random state ties the callback to this browser session (OAuth CSRF protection)
+        $state = bin2hex(random_bytes(16));
+        session()->set('google_oauth_state', $state);
+
         $client = $this->initializeGoogleClient();
+        $client->setState($state);
         $authUrl = $client->createAuthUrl();
+
         return redirect()->to($authUrl);
     }
 
     public function googleCallback()
     {
+        // The state must match the one stored when the login started
+        $expectedState = (string) session()->get('google_oauth_state');
+        session()->remove('google_oauth_state');
+        $state = (string) $this->request->getGet('state');
+        if ($expectedState === '' || ! hash_equals($expectedState, $state)) {
+            return redirect()->to('login-user')->with('error', 'Sesi login Google tidak valid. Silakan coba lagi.');
+        }
+
         $client = $this->initializeGoogleClient();
         $code = $this->request->getGet('code');
 

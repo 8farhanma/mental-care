@@ -111,7 +111,7 @@
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-secondary" data-dismiss="modal">Batal</button>
-                <a href="<?= base_url('admin/master_token/truncateDataToken') ?>" class="btn btn-danger">Hapus Semua</a>
+                <form action="<?= base_url('admin/master_token/truncateDataToken') ?>" method="post" class="d-inline"><?= csrf_field() ?><button type="submit" class="btn btn-danger">Hapus Semua</button></form>
             </div>
         </div>
     </div>

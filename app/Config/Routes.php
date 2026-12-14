@@ -107,10 +107,10 @@ $routes->group('admin', ['filter' => 'auth'], static function ($routes) {
     // Registration OTP codes and password-reset tokens
     $routes->get('master_otp', 'OTPController::index');
     $routes->delete('master_otp/(:num)', 'OTPController::delete/$1');
-    $routes->get('master_otp/truncateData', 'OTPController::truncateData');
+    $routes->post('master_otp/truncateData', 'OTPController::truncateData');
     $routes->get('master_token', 'OTPController::indexToken');
     $routes->delete('master_token/(:num)', 'OTPController::hapus/$1');
-    $routes->get('master_token/truncateDataToken', 'OTPController::truncateDataToken');
+    $routes->post('master_token/truncateDataToken', 'OTPController::truncateDataToken');
 });
 
 // Depression screening (role: user)

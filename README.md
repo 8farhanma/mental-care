@@ -185,7 +185,7 @@ These steps target Windows with [Laragon](https://laragon.org/), but work on any
    php spark db:seed FaqSeeder
    ```
 
-   Optionally, `php spark db:seed UserSeeder` adds a demo user account (`UserTest@gmail.com` / `User.123`) so you can try the diagnosis without setting up email for registration. Use it for local development only.
+   Optionally, set `DEMO_USER_PASSWORD` in `.env` and run `php spark db:seed UserSeeder` to add a demo user (`demo@mentalcare.test`) so you can try the diagnosis without setting up email for registration. Use it for local development only.
 
 7. **Start the development server**
 
@@ -212,6 +212,7 @@ All settings are read from `.env`. Secrets live only in `.env`, which is git-ign
 | Login with Google | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | Create an OAuth client ID (web application) in the [Google Cloud Console](https://console.cloud.google.com/apis/credentials) and add `{baseURL}login-google/callback` as an authorized redirect URI, for example `http://localhost:8080/login-google/callback`. |
 | MentalBot | `GROQ_API_KEY`, `GROQ_MODEL` (optional) | Get a key at <https://console.groq.com/keys>. `GROQ_MODEL` defaults to `openai/gpt-oss-20b`. |
 | Admin seed | `ADMIN_SEED_PASSWORD` | Required by `AdminSeeder`. |
+| Demo user seed | `DEMO_USER_PASSWORD` | Optional. Required by `UserSeeder`. |
 
 ## Running tests
 
