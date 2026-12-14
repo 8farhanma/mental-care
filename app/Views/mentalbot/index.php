@@ -315,14 +315,19 @@
                 },
                 body: JSON.stringify({ question: question })
             })
-            .then(response => response.json())
+            .then(response => response.json().then(data => {
+                // Error responses ({ messages: { error } }) have no answer: show the fallback message
+                if (!response.ok || typeof data.answer !== 'string') {
+                    throw new Error((data.messages && data.messages.error) || 'Request failed');
+                }
+                return data;
+            }))
             .then(data => {
                 chatBox.removeChild(typingIndicator);
                 const botMessageElement = appendMessage('', 'bot-message');
                 const contentElement = document.createElement('div');
                 contentElement.classList.add('message-content');
                 botMessageElement.appendChild(contentElement);
-                console.log('Raw response from AI:', data.answer); // Debugging line
                 typeWriterEffect(contentElement, data.answer);
             })
             .catch(error => {

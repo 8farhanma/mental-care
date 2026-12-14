@@ -22,7 +22,7 @@ class RegisterController extends BaseController
         }
 
         // Handle form submission
-        if ($this->request->getMethod() === 'post') {
+        if ($this->request->is('post')) {
             $model = new UserModel();
 
             // Validasi form
@@ -154,7 +154,7 @@ class RegisterController extends BaseController
         }
 
         // Handle form submission
-        if ($this->request->getMethod() === 'post') {
+        if ($this->request->is('post')) {
             $otp = $this->request->getPost('otp');
 
             if ($this->verifyOTPFromDB($otp, $registrationEmail)) {

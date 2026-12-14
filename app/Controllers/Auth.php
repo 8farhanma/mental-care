@@ -170,6 +170,12 @@ class Auth extends BaseController
 
     public function loginGoogle()
     {
+        if (empty(getenv('GOOGLE_CLIENT_ID')) || empty(getenv('GOOGLE_CLIENT_SECRET'))) {
+            log_message('error', 'GOOGLE_CLIENT_ID or GOOGLE_CLIENT_SECRET is not set in the .env file.');
+
+            return redirect()->to('login-user')->with('error', 'Login dengan Google belum dikonfigurasi.');
+        }
+
         $client = $this->initializeGoogleClient();
         $authUrl = $client->createAuthUrl();
         return redirect()->to($authUrl);

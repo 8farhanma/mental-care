@@ -124,7 +124,7 @@ class MentalBot extends BaseController
             } else {
                 // Log the API error, if any
                 log_message('error', 'Groq API request failed with status ' . $response->getStatusCode() . ': ' . $response->getBody());
-                return $this->fail('Gagal terhubung ke layanan AI. Status: ' . $response->getReason(), $response->getStatusCode());
+                return $this->fail('Gagal terhubung ke layanan AI. Status: ' . $response->getReasonPhrase(), $response->getStatusCode());
             }
         } catch (\Exception $e) {
             log_message('error', 'Exception during Groq API call: ' . $e->getMessage());
