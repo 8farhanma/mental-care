@@ -18,7 +18,7 @@
         "endroid/qr-code": "^6.0",
         "google/apiclient": "^2.18",
         "phpmailer/phpmailer": "^7.4",
-        "phpoffice/phpspreadsheet": "^1.30",
+        "phpoffice/phpspreadsheet": "^5.13",
         "spomky-labs/otphp": "^11.4.4"
     },
     "require-dev": {

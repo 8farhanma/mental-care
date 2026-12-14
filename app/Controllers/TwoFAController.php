@@ -2,6 +2,7 @@
 
 namespace App\Controllers;
 
+use App\Libraries\SystemClock;
 use App\Models\UserModel;
 use OTPHP\TOTP;
 use Endroid\QrCode\QrCode;
@@ -34,13 +35,13 @@ class TwoFAController extends BaseController
 
         // Create secret and store temporarily
         if (!$session->has('temp_totp_secret')) {
-            $totp = TOTP::create();
+            $totp = TOTP::generate(new SystemClock());
             $label = $admin['username'] ?? $admin['email'] ?? 'admin';
             $totp->setLabel($label);
             $totp->setIssuer('MentalCare');
             $session->set('temp_totp_secret', $totp->getSecret());
         } else {
-            $totp = TOTP::create($session->get('temp_totp_secret'));
+            $totp = TOTP::createFromSecret($session->get('temp_totp_secret'), new SystemClock());
             $label = $admin['username'] ?? $admin['email'] ?? 'admin';
             $totp->setLabel($label);
             $totp->setIssuer('MentalCare');
@@ -64,12 +65,12 @@ class TwoFAController extends BaseController
     public function enableVerify()
     {
         $session = session();
-        $code = trim($this->request->getPost('code'));
+        $code = trim((string) $this->request->getPost('code'));
         $secret = $session->get('temp_totp_secret');
         if (!$secret) {
             return redirect()->to('admin/enable-2fa');
         }
-        $totp = TOTP::create($secret);
+        $totp = TOTP::createFromSecret($secret, new SystemClock());
         if ($totp->verify($code, null, 1)) {
             // Save to DB
             $this->userModel->update($session->get('user_id'), [
@@ -99,12 +100,12 @@ class TwoFAController extends BaseController
     {
         $session = session();
         $userId = $session->get('pending_2fa_user');
-        $code   = trim($this->request->getPost('code'));
-        $user   = $this->userModel->getUserById($userId);
-        if (!$user) {
+        $code   = trim((string) $this->request->getPost('code'));
+        $user   = $userId ? $this->userModel->getUserById($userId) : null;
+        if (! $user || empty($user['totp_secret'])) {
             return redirect()->to('AdministratorSign-In');
         }
-        $totp = TOTP::create($user['totp_secret']);
+        $totp = TOTP::createFromSecret((string) $user['totp_secret'], new SystemClock());
         if ($totp->verify($code, null, 1)) {
             // success
             $session->remove('pending_2fa_user');
