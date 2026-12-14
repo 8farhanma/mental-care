@@ -38,8 +38,8 @@
                     <?php foreach ($dataOtp as $item) : ?>
                         <tr>
                             <td><?= $counter++ ?></td>
-                            <td><code><?= $item['otp'] ?></code></td>
-                            <td><?= $item['email'] ?></td>
+                            <td><code><?= esc($item['otp']) ?></code></td>
+                            <td><?= esc($item['email']) ?></td>
                             <td><?= date('d/m/Y H:i', strtotime($item['created_at'])) ?></td>
                             <td class="text-center">
                                 <button type="button" class="btn btn-circle btn-sm btn-danger" 

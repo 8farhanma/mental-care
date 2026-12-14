@@ -14,15 +14,15 @@
                     <tbody>
                         <tr>
                             <th>Nama</th>
-                            <td><?= $diagnosis['nama'] ?></td>
+                            <td><?= esc($diagnosis['nama']) ?></td>
                         </tr>
                         <tr>
                             <th>Jenis Kelamin</th>
-                            <td><?= $diagnosis['jk'] ?></td>
+                            <td><?= esc($diagnosis['jk']) ?></td>
                         </tr>
                         <tr>
                             <th>Pekerjaan</th>
-                            <td><?= $diagnosis['pekerjaan'] ?></td>
+                            <td><?= esc($diagnosis['pekerjaan']) ?></td>
                         </tr>
 
                         <tr>
@@ -31,15 +31,15 @@
                         </tr>
                         <tr>
                             <th>Tingkat Depresi</th>
-                            <td><?= $penyakit['kode_penyakit']; ?> <?= $penyakit['nama_penyakit']; ?></td>
+                            <td><?= esc($penyakit['kode_penyakit']) ?> <?= esc($penyakit['nama_penyakit']) ?></td>
                         </tr>
                         <tr>
                             <th>CF Akhir</th>
-                            <td><?= $diagnosis['cf_akhir'] ?></td>
+                            <td><?= esc($diagnosis['cf_akhir']) ?></td>
                         </tr>
                         <tr>
                             <th>Persentase</th>
-                            <td><?= $diagnosis['presentase'] ?>%</td>
+                            <td><?= esc($diagnosis['presentase']) ?>%</td>
                         </tr>
                     </tbody>
                 </table>
@@ -93,19 +93,19 @@
                     <tbody>
                         <tr>
                             <th>Kode Penyakit</th>
-                            <td><?= $penyakit['kode_penyakit']; ?></td>
+                            <td><?= esc($penyakit['kode_penyakit']) ?></td>
                         </tr>
                         <tr>
                             <th>Nama Penyakit</th>
-                            <td><?= $penyakit['nama_penyakit']; ?></td>
+                            <td><?= esc($penyakit['nama_penyakit']) ?></td>
                         </tr>
                         <tr>
                             <th>Deskripsi Penyakit</th>
-                            <td><?= $penyakit['deskripsi_penyakit']; ?></td>
+                            <td><?= esc($penyakit['deskripsi_penyakit']) ?></td>
                         </tr>
                         <tr>
-                            <th>Solusi Penanganan <?= $penyakit['kode_penyakit']; ?></th>
-                            <td><?= $penyakit['solusi_penyakit']; ?></td>
+                            <th>Solusi Penanganan <?= esc($penyakit['kode_penyakit']) ?></th>
+                            <td><?= esc($penyakit['solusi_penyakit']) ?></td>
                         </tr>
                     </tbody>
                 </table>
@@ -136,9 +136,9 @@
                     <tfoot>
                         <tr>
                             <th colspan="2">CF Terbesar</th>
-                            <th><?= $penyakit['kode_penyakit'] ?> | <?= $penyakit['nama_penyakit'] ?></th>
-                            <th><?= $diagnosis['cf_akhir'] ?></th>
-                            <th><?= $diagnosis['presentase'] ?>%</th>
+                            <th><?= esc($penyakit['kode_penyakit']) ?> | <?= esc($penyakit['nama_penyakit']) ?></th>
+                            <th><?= esc($diagnosis['cf_akhir']) ?></th>
+                            <th><?= esc($diagnosis['presentase']) ?>%</th>
                         </tr>
                     </tfoot>
                     <tbody>
@@ -146,9 +146,9 @@
                         <?php foreach ($diagnosisGejala as $data) : ?>
                             <tr>
                                 <td><?= $i++ ?></td>
-                                <td><?= $data['kode_penyakit']; ?></td>
-                                <td><?= $data['nama_penyakit']; ?></td>
-                                <td><?= $data['cf_hasil']; ?></td>
+                                <td><?= esc($data['kode_penyakit']) ?></td>
+                                <td><?= esc($data['nama_penyakit']) ?></td>
+                                <td><?= esc($data['cf_hasil']) ?></td>
                                 <td><?= $data['cf_hasil'] * 100; ?>%</td>
                             </tr>
                         <?php endforeach; ?>
@@ -187,11 +187,11 @@
                     <tfoot>
                         <tr>
                             <th colspan="8">CF Combine</th>
-                            <th><?= $diagnosis['cf_akhir'] ?></th>
+                            <th><?= esc($diagnosis['cf_akhir']) ?></th>
                         </tr>
                         <tr>
                             <th colspan="8">Persentase</th>
-                            <th><?= $diagnosis['presentase'] ?>%</th>
+                            <th><?= esc($diagnosis['presentase']) ?>%</th>
                         </tr>
                     </tfoot>
                     <tbody>
@@ -199,12 +199,12 @@
                         <?php foreach ($diagnosisGejala as $data) : ?>
                             <tr>
                                 <td><?= $i++ ?></td>
-                                <td><?= $data['kode_gejala'] ?></td>
-                                <td><?= $data['nama_gejala'] ?></td>
-                                <td><?= $data['kode_penyakit'] ?></td>
-                                <td><?= $data['nama_penyakit'] ?></td>
-                                <td><?= $data['nama_nilai'] ?></td>
-                                <td><?= $data['cf'] ?></td>
+                                <td><?= esc($data['kode_gejala']) ?></td>
+                                <td><?= esc($data['nama_gejala']) ?></td>
+                                <td><?= esc($data['kode_penyakit']) ?></td>
+                                <td><?= esc($data['nama_penyakit']) ?></td>
+                                <td><?= esc($data['nama_nilai']) ?></td>
+                                <td><?= esc($data['cf']) ?></td>
                                 <td><?= $data['cf_pakar'] ?? '0' ?></td>
                                 <td><?= $data['cf'] * ($data['cf_pakar'] ?? 0) ?></td>
                             </tr>

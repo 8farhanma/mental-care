@@ -173,8 +173,8 @@
                     <?php foreach ($gejala as $item) : ?>
                     <tr>
                         <td><?= $counter++ ?></td>
-                        <td><a href="<?= base_url('admin/master_gejala') ?>"><?= $item['kode_gejala'] ?></a></td>
-                        <td><?= $item['nama_gejala'] ?></td>
+                        <td><a href="<?= base_url('admin/master_gejala') ?>"><?= esc($item['kode_gejala']) ?></a></td>
+                        <td><?= esc($item['nama_gejala']) ?></td>
                     </tr>
                     <?php endforeach; ?>
                 </tbody>
@@ -204,8 +204,8 @@
                     <?php foreach ($penyakit as $item) : ?>
                     <tr>
                         <td><?= $counter++ ?></td>
-                        <td><a href="<?= base_url('admin/master_penyakit') ?>"><?= $item['kode_penyakit'] ?></a></td>
-                        <td><?= $item['nama_penyakit'] ?></td>
+                        <td><a href="<?= base_url('admin/master_penyakit') ?>"><?= esc($item['kode_penyakit']) ?></a></td>
+                        <td><?= esc($item['nama_penyakit']) ?></td>
                     </tr>
                     <?php endforeach; ?>
                 </tbody>

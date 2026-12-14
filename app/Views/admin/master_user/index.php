@@ -34,8 +34,8 @@
                         <?php foreach ($dataUsers as $item) : ?>
                             <tr>
                                 <td><?= $counter++ ?></td>
-                                <td><?= $item['nama_lengkap'] ?></td>
-                                <td><?= $item['email'] ?></td>
+                                <td><?= esc($item['nama_lengkap']) ?></td>
+                                <td><?= esc($item['email']) ?></td>
                                 <td><?= $item['role'] == 1 ? 'Admin' : 'User' ?></td>                                
                                 <td class="text-center">
                                     <?php if ($item['role'] == 2): ?>

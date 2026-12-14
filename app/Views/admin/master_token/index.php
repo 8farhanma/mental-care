@@ -39,14 +39,14 @@
                     <?php foreach ($dataToken as $item) : ?>
                         <tr>
                             <td><?= $counter++ ?></td>
-                            <td><?= $item['user']['email'] ?? 'N/A' ?></td>
+                            <td><?= esc($item['user']['email'] ?? 'N/A') ?></td>
                             <td class="text-center">
                                 <div class="d-flex align-items-center justify-content-between">
                                     <span class="token-placeholder small text-muted font-italic">
                                         Klik tombol untuk melihat token
                                     </span>
                                     <button class="btn btn-sm btn-outline-primary btn-show-token" 
-                                            data-token="<?= $item['token'] ?>">
+                                            data-token="<?= esc($item['token']) ?>">
                                         <i class="fas fa-eye"></i> Lihat Token
                                     </button>
                                 </div>

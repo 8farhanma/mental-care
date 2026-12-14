@@ -34,7 +34,7 @@ true
             <div class="col-lg-8 d-flex flex-column justify-content-center pt-4 pt-lg-0 order-2 order-lg-1"
             data-aos="fade-up" data-aos-delay="200">
             <h1>Cek Tingkat Depresimu</h1>
-            <h2 class="mb-4">Selamat Datang <?= session()->get('nama_lengkap') ?><br> Silahkan Pilih <strong class="mental-brand" style="color: #D56062">Gejala</strong>
+            <h2 class="mb-4">Selamat Datang <?= esc(session()->get('nama_lengkap')) ?><br> Silahkan Pilih <strong class="mental-brand" style="color: #D56062">Gejala</strong>
             Yang Kamu Alami!</h2>
             <div class="d-flex justify-content-center justify-content-lg-start mt-3">
                 <a href="#cek" class="btn-get-started scrollto">Pilih Gejala</a>
@@ -63,6 +63,7 @@ true
             <div class="container-fluid">
                 <div class="card shadow mb-4">
                     <form id="formDiagnosis" action="<?= site_url('user/hasil_diagnosis') ?>" method="post">
+                        <?= csrf_field() ?>
                         <!-- Form Step 1 - Biodata -->
                         <div id="step1">
                             <div class="card-header">
@@ -75,7 +76,7 @@ true
                             </div>
                             <div class="card-body">
                                 <div class="form-group mb-3">
-                                    <input type="text" class="form-control" id="nama" placeholder="Nama Lengkap" maxlength="50" name="nama" value="<?= session()->get('nama_lengkap') ?>" readonly required>
+                                    <input type="text" class="form-control" id="nama" placeholder="Nama Lengkap" maxlength="50" name="nama" value="<?= esc(session()->get('nama_lengkap')) ?>" readonly required>
                                 </div>
                                 <div class="form-group mb-3">
                                     <input type="text" class="form-control" id="pekerjaan" placeholder="Status Pekerjaan" name="pekerjaan" maxlength="25" required>
@@ -216,9 +217,9 @@ true
                                                     <?php foreach ($result as $gejala) : ?>
                                                         <div class="gejala-item card card-body mb-2">
                                                             <div class="form-check">
-                                                                <input class="form-check-input gejala-checkbox" type="checkbox" name="selectedGejala[]" value="<?= $gejala['id_gejala'] ?>" id="check<?= $gejala['id_gejala'] ?>" data-gejala-name="<?= $gejala['nama_gejala'] ?>">
+                                                                <input class="form-check-input gejala-checkbox" type="checkbox" name="selectedGejala[]" value="<?= $gejala['id_gejala'] ?>" id="check<?= $gejala['id_gejala'] ?>" data-gejala-name="<?= esc($gejala['nama_gejala']) ?>">
                                                                 <label class="form-check-label" for="check<?= $gejala['id_gejala'] ?>">
-                                                                    <strong><?= $gejala['kode_gejala'] ?>:</strong> Apakah <?= $gejala['nama_gejala'] ?>?
+                                                                    <strong><?= esc($gejala['kode_gejala']) ?>:</strong> Apakah <?= esc($gejala['nama_gejala']) ?>?
                                                                 </label>
                                                             </div>
                                                             <div class="cf-options-container mt-3" id="cf-container-<?= $gejala['id_gejala'] ?>" style="display: none;">
@@ -253,11 +254,11 @@ true
                                                                                name="cf[<?= $gejala['id_gejala'] ?>]"
                                                                                id="cf_<?= $gejala['id_gejala'] ?>_<?= $item['id_cf_user'] ?>"
                                                                                value="<?= $item['id_cf_user'] ?>"
-                                                                               data-cf-name="<?= $item['nama_nilai'] ?>"
+                                                                               data-cf-name="<?= esc($item['nama_nilai']) ?>"
                                                                                data-color-class="<?= $colorClass ?>"
                                                                                disabled
                                                                                required>
-                                                                        <label class="form-check-label" for="cf_<?= $gejala['id_gejala'] ?>_<?= $item['id_cf_user'] ?>"><?= $item['nama_nilai'] ?></label>
+                                                                        <label class="form-check-label" for="cf_<?= $gejala['id_gejala'] ?>_<?= $item['id_cf_user'] ?>"><?= esc($item['nama_nilai']) ?></label>
                                                                     </div>
                                                                     <?php endforeach; ?>
                                                                 </div>

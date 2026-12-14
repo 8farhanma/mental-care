@@ -19,7 +19,7 @@
                     <?php foreach ($penyakit as $p) : ?>
                     <option value="<?= $p['id_penyakit'] ?>"
                         <?= ($aturan['id_penyakit'] == $p['id_penyakit']) ? 'selected' : '' ?>>
-                        <?= $p['kode_penyakit'] . ' - ' . $p['nama_penyakit']; ?></option>
+                        <?= esc($p['kode_penyakit'] . ' - ' . $p['nama_penyakit']); ?></option>
                     <?php endforeach; ?>
                 </select>
             </div>
@@ -29,7 +29,7 @@
                     <?php foreach ($gejala as $g) : ?>
                     <option value="<?= $g['id_gejala'] ?>"
                         <?= ($aturan['id_gejala'] == $g['id_gejala']) ? 'selected' : '' ?>>
-                        <?= $g['kode_gejala'] . ' - ' . $g['nama_gejala']; ?>
+                        <?= esc($g['kode_gejala'] . ' - ' . $g['nama_gejala']); ?>
                     </option>
                     <?php endforeach; ?>
                 </select>

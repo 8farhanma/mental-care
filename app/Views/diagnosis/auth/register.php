@@ -41,9 +41,10 @@ true
                                         <h6 class="font-weight-bold mb-2">Mohon perbaiki kesalahan berikut:</h6>
                                         <ul class="mb-0 pl-3">
                                         <?php
-                                        $errors = session()->getFlashdata('error');
+                                        // Validation errors arrive as an array, other failures as one message
+                                        $errors = (array) session()->getFlashdata('error');
                                         foreach ($errors as $field => $error) {
-                                            echo '<li>' . $error;
+                                            echo '<li>' . esc($error);
                                             // Add a specific hint for each failed criterion
                                             if (strpos($error, 'Email') !== false) {
                                                 echo ' <small class="text-muted d-block">Contoh format email yang benar: nama@domain.com</small>';
@@ -59,7 +60,7 @@ true
                                     </div>
                                 <?php endif; ?>
                                 <?php if (session()->getFlashdata('errorr')) : ?>
-                                    <div class="alert alert-danger"><?= session()->getFlashdata('errorr') ?></div>
+                                    <div class="alert alert-danger"><?= esc(session()->getFlashdata('errorr')) ?></div>
                                 <?php endif; ?>
                                 <?php if (!isset($showOtpForm)) : ?>
                                     <form method="POST" action="<?= base_url('register') ?>">
