@@ -95,7 +95,7 @@ true
         font-family: 'Jost', sans-serif;
     }
 
-    /* Hover effect untuk link Lupa Password */
+    /* Hover effect for the forgot-password link */
     .hover-effect {
         transition: all 0.3s ease;
     }
@@ -104,7 +104,7 @@ true
         text-decoration: underline !important;
     }
     
-    /* Hover effect untuk tombol Login */
+    /* Hover effect for the login button */
     .login-btn {
         transition: all 0.3s ease;
     }
@@ -114,7 +114,7 @@ true
         box-shadow: 0 4px 8px rgba(213, 96, 98, 0.3);
     }
     
-    /* Hover effect untuk tombol Sign up */
+    /* Hover effect for the sign-up button */
     .signup-btn {
         transition: all 0.3s ease;
     }
@@ -124,7 +124,7 @@ true
         box-shadow: 0 4px 8px rgba(13, 110, 253, 0.3);
     }
     
-    /* Hover effect untuk tombol Google */
+    /* Hover effect for the Google button */
     .google-btn {
         transition: all 0.3s ease;
     }

@@ -3,16 +3,16 @@
 namespace App\Traits;
 
 /**
- * Trait untuk memulihkan data yang di-soft delete (set kolom deleted_at = NULL).
- * Tambahkan `use SoftRestoreTrait;` di model yang memakai soft delete.
+ * Restores soft-deleted rows (sets deleted_at back to NULL).
+ * Add `use SoftRestoreTrait;` to any model that uses soft deletes.
  */
 trait SoftRestoreTrait
 {
     /**
-     * Pulihkan satu ID atau daftar ID.
+     * Restore one ID or a list of IDs.
      *
      * @param int|array $id Primary key value(s)
-     * @return bool True jika berhasil.
+     * @return bool True on success.
      */
     public function restore($id): bool
     {

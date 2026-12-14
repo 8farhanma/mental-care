@@ -52,7 +52,7 @@ class MasterDiagnosisController extends BaseController
             return redirect()->to('user/diagnosis/wellness');
         }
 
-        // Cek jika semua CF yang dipilih memiliki nilai 0
+        // Check whether every selected certainty factor is 0
         $allCfAreZero = true;
         foreach ($listCF as $id_gejala => $id_cf_user) {
             $cfValue = $cfUserModel->find($id_cf_user);
@@ -66,7 +66,7 @@ class MasterDiagnosisController extends BaseController
             return redirect()->to('user/diagnosis/wellness');
         }
 
-        // Debug input data
+        // Debug: input data
         log_message('debug', 'Selected Gejala: ' . print_r($listSelectedGejala, true));
         log_message('debug', 'List CF: ' . print_r($listCF, true));
 
@@ -75,7 +75,7 @@ class MasterDiagnosisController extends BaseController
         $mergedDataCf = array(); 
 
         foreach ($listSelectedGejala as $idGejala) {
-            // Gunakan $idGejala sebagai kunci untuk mengakses array $listCF
+            // Use $idGejala as the key into $listCF
             if (isset($listCF[$idGejala]) && !empty($listCF[$idGejala])) {
                 $cfUserID = $listCF[$idGejala];
                 $cfKepercayaan = $cfUserModel->where('id_cf_user', $cfUserID)->first();
@@ -90,7 +90,7 @@ class MasterDiagnosisController extends BaseController
             }
         }
 
-        // Debug merged data
+        // Debug: merged data
         log_message('debug', 'Merged Data CF: ' . print_r($mergedDataCf, true));
 
         $selectedGejalaCount = count($listSelectedGejala);
@@ -104,7 +104,7 @@ class MasterDiagnosisController extends BaseController
             $val = $mergedDataCf[$i];
             $relation = $aturanModel->where('id_gejala', $val['id_gejala'])->findAll();
             
-            // Debug relasi
+            // Debug: rule relations
             log_message('debug', 'Checking relation for gejala ' . $val['id_gejala'] . ': ' . print_r($relation, true));
             
             $gejala = $gejalaModel->where('id_gejala', $val['id_gejala'])->first();
@@ -125,7 +125,7 @@ class MasterDiagnosisController extends BaseController
                 foreach ($relation as $r) {
                     $penyakit = $penyakitModel->find($r['id_penyakit']);
                     
-                    // Debug penyakit
+                    // Debug: depression level
                     log_message('debug', 'Found penyakit for relation: ' . print_r($penyakit, true));
                     
                     if ($penyakit) {
@@ -148,7 +148,7 @@ class MasterDiagnosisController extends BaseController
 
                         array_push($cf, $value);
                         
-                        // Debug: setelah menambahkan ke array cf
+                        // Debug: after adding to the CF array
                         log_message('debug', 'Added to CF array: ' . print_r($value, true));
                     }
                 }
@@ -167,7 +167,7 @@ class MasterDiagnosisController extends BaseController
             $groupByPenyakit[$pen['id_penyakit']][] = $pen;
         }
 
-        // Debug grouped data
+        // Debug: grouped data
         log_message('debug', 'Grouped By Penyakit: ' . print_r($groupByPenyakit, true));
 
         $new = array();
@@ -212,7 +212,7 @@ class MasterDiagnosisController extends BaseController
             }
         }
 
-        // Validasi hasil perhitungan
+        // Validate the calculation result
         if ($maxCfValue <= 0 || $idPenyakitTerbesar <= 0) {
             log_message('error', 'Tidak ada nilai CF yang valid. Max CF: ' . $maxCfValue . ', ID Penyakit: ' . $idPenyakitTerbesar);
             return redirect()->to('user/diagnosis/error-page')->with('error', 'Tidak ada hasil diagnosis yang valid');
@@ -337,6 +337,13 @@ class MasterDiagnosisController extends BaseController
         return view('diagnosis/wellness', $data);
     }
 
+    public function errorPage()
+    {
+        $data['title'] = 'Error';
+
+        return view('diagnosis/error', $data);
+    }
+
     public function cetakDiagnosis()
     {
         $diagnosisModel = new DiagnosisModel();
@@ -375,9 +382,4 @@ class MasterDiagnosisController extends BaseController
         return $response;
     }
 
-    // public function errorPage()
-    // {
-    //     $data['title'] = 'Error';
-    //     return view('diagnosis/error', $data);
-    // }
 }

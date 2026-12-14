@@ -28,7 +28,7 @@
 
 <body>
     <?php
-    // Set zona waktu sesuai dengan waktu yang diinginkan
+    // Use the Indonesian (WIB) time zone
     date_default_timezone_set('Asia/Jakarta');
     ?>
     <h1 align="center">Laporan Data Diagnosis</h1>

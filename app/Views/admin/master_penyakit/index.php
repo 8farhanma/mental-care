@@ -182,7 +182,7 @@
     </div>
 </div>
 
-<!-- Konfirmasi Hapus Semua Data -->
+<!-- Delete-all confirmation -->
 <div class="modal fade" id="konfirmasiTruncate" tabindex="-1" role="dialog" aria-labelledby="confirmTruncateModalLabel"
 aria-hidden="true">
     <div class="modal-dialog" role="document">

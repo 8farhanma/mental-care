@@ -25,28 +25,28 @@ class UserModel extends Model
             ->update();
     }
 
-    // Fungsi untuk mendapatkan data pengguna berdasarkan email
+    // Find a user by email
     public function getUserByEmail($email)
     {
         return $this->where('email', $email)->first();
     }
 
-    // Fungsi untuk mendapatkan data pengguna berdasarkan username
+    // Find a user by username
     public function getUserByUsername($username)
     {
         return $this->where('username', $username)->first();
     }
 
-    // Fungsi untuk mendapatkan data pengguna berdasarkan ID
+    // Find a user by ID
     public function getUserById($id)
     {
         return $this->find($id);
     }
 
-    // Fungsi untuk login gabungan (admin/user)
+    // Shared login check for admins and users
     public function login($identity, $password, $role = null)
     {
-        // Bisa login pakai username atau email
+        // Accept either a username or an email
         $user = $this->where(
             is_numeric($identity) ? 'id_user' : (filter_var($identity, FILTER_VALIDATE_EMAIL) ? 'email' : 'username'),
             $identity

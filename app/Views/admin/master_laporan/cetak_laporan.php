@@ -29,7 +29,7 @@
 
 <body>
     <?php
-    // Set zona waktu sesuai dengan waktu yang diinginkan
+    // Use the Indonesian (WIB) time zone
     date_default_timezone_set('Asia/Jakarta');
     ?>
     <h1 align="center">Laporan Data Diagnosis</h1>
@@ -61,14 +61,14 @@
         </tbody>
     </table>
 
-    <!-- Tombol Kembali -->
+    <!-- Back button -->
     <div class="text-center mt-4 btn-print">
         <a href="<?= base_url('admin/master_laporan') ?>" class="btn btn-secondary">
             Kembali ke Daftar Laporan
         </a>
     </div>
 
-            <!-- CSS untuk menyembunyikan button saat cetak -->
+            <!-- Hide the buttons when printing -->
             <style>
             @media print {
                 .btn-print {

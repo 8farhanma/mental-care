@@ -56,9 +56,9 @@ class MasterGejalaController extends BaseController
             'nama_gejala' => $this->request->getPost('nama_gejala'),
         ];
 
-        // Cek apakah kode_gejala sudah ada sebelumnya
+        // Check whether the symptom code already exists
         $existingKodeGejala = $model->where('kode_gejala', $data['kode_gejala'])->countAllResults();
-        // Cek apakah nama_gejala sudah ada sebelumnya
+        // Check whether the symptom name already exists
         $existingNamaGejala = $model->where('nama_gejala', $data['nama_gejala'])->countAllResults();
 
         if ($existingKodeGejala > 0 && $existingNamaGejala > 0) {
@@ -69,7 +69,7 @@ class MasterGejalaController extends BaseController
             return redirect()->to('admin/master_gejala')->withInput()->with('error', 'Nama gejala sudah ada.');
         }
 
-        // Cek apakah ada kesamaan pada kode_gejala dan nama_gejala
+        // Check whether the same code and name pair already exists
         $existingBoth = $model->where('nama_gejala', $data['nama_gejala'])
         ->where('kode_gejala', $data['kode_gejala'])
         ->countAllResults();
@@ -112,9 +112,9 @@ class MasterGejalaController extends BaseController
         $model = new GejalaModel();
         $data['gejala'] = $model->find($id);
 
-        // if (!$data['gejala']) {
-        //     return redirect()->to('/master_gejala')->with('error', 'Data gejala tidak ditemukan.');
-        // }
+        if (! $data['gejala']) {
+            return redirect()->to('admin/master_gejala')->with('error', 'Data gejala tidak ditemukan.');
+        }
 
         $data['title'] = 'Edit Gejala';
 

@@ -7,9 +7,9 @@
 <!-- Content Row -->
 <div class="row">
 
-    <!-- Baris 1: Data Inti -->
+    <!-- Row 1: core data -->
 
-    <!-- Data Gejala -->
+    <!-- Symptoms -->
     <div class="col-xl-3 col-md-6 mb-4">
         <div class="card border-left-primary shadow h-100 py-2">
             <div class="card-body">
@@ -26,7 +26,7 @@
         </div>
     </div>
 
-    <!-- Data Penyakit -->
+    <!-- Depression levels -->
     <div class="col-xl-3 col-md-6 mb-4">
         <div class="card border-left-danger shadow h-100 py-2">
             <div class="card-body">
@@ -43,7 +43,7 @@
         </div>
     </div>
 
-    <!-- Data Aturan -->
+    <!-- Rules -->
     <div class="col-xl-3 col-md-6 mb-4">
         <div class="card border-left-warning shadow h-100 py-2">
             <div class="card-body">
@@ -60,7 +60,7 @@
         </div>
     </div>
 
-    <!-- Laporan Diagnosis -->
+    <!-- Diagnosis reports -->
     <div class="col-xl-3 col-md-6 mb-4">
         <div class="card border-left-success shadow h-100 py-2">
             <div class="card-body">
@@ -79,9 +79,9 @@
 </div>
 
 <div class="row">
-    <!-- Baris 2: Data Pendukung -->
+    <!-- Row 2: supporting data -->
 
-    <!-- Data FAQ -->
+    <!-- FAQ -->
     <div class="col-xl-3 col-md-6 mb-4">
         <div class="card border-left-secondary shadow h-100 py-2">
             <div class="card-body">
@@ -98,7 +98,7 @@
         </div>
     </div>
 
-    <!-- Data Pengguna -->
+    <!-- Users -->
     <div class="col-xl-3 col-md-6 mb-4">
         <div class="card border-left-info shadow h-100 py-2">
             <div class="card-body">
@@ -115,7 +115,7 @@
         </div>
     </div>
 
-    <!-- Data OTP -->
+    <!-- OTP codes -->
     <div class="col-xl-3 col-md-6 mb-4">
         <div class="card border-left-dark shadow h-100 py-2">
             <div class="card-body">
@@ -132,7 +132,7 @@
         </div>
     </div>
 
-    <!-- Data Token -->
+    <!-- Password-reset tokens -->
     <div class="col-xl-3 col-md-6 mb-4">
         <div class="card border-left-dark shadow h-100 py-2">
             <div class="card-body">

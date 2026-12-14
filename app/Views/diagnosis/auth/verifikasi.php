@@ -1,6 +1,6 @@
 <?= $this->extend('layout/auth') ?>
 <?= $this->section('content') ?>
-<!-- CSS untuk animasi khusus OTP -->
+<!-- OTP input animations -->
 <style>
     .otp-input {
         transition: all 0.3s ease;
@@ -150,7 +150,7 @@
             if (submitBtn) submitBtn.disabled = true;
             if (resendBtn) resendBtn.style.display = 'none';
             if (resendTimer) resendTimer.style.display = 'none';
-            // Redirect ke halaman register setelah 4 detik
+            // Back to the registration page after 4 seconds
             setTimeout(function() {
                 window.location.href = '<?= base_url('register') ?>';
             }, 4000);

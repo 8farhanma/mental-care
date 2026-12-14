@@ -53,7 +53,6 @@
             <div class="form-group">
                 <label for="md">Nilai MD</label>
                 <select class="form-control" id="md" name="md" required>
-                    <!-- <option value="">Pilih Nilai MD</option> -->
                     <option value="">Pilih Nilai MD</option>
                     <option value="0">0</option>
                     <option value="0.1">0.1</option>

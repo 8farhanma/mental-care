@@ -69,7 +69,7 @@ class MasterPenyakitController extends BaseController
             return redirect()->to('admin/master_penyakit')->withInput()->with('error', 'Nama penyakit sudah ada.');
         }
 
-        // Cek apakah ada kesamaan pada kode_penyakit dan nama_penyakit
+        // Check whether the same code and name pair already exists
         $existingBoth = $model->where('nama_penyakit', $data['nama_penyakit'])
         ->where('kode_penyakit', $data['kode_penyakit'])
         ->countAllResults();
@@ -104,9 +104,9 @@ class MasterPenyakitController extends BaseController
         $model = new PenyakitModel();
         $data['penyakit'] = $model->find($id);
 
-        // if (!$data['penyakit']) {
-        //     return redirect()->to('/master_penyakit')->with('error', 'Data penyakit tidak ditemukan.');
-        // }
+        if (! $data['penyakit']) {
+            return redirect()->to('admin/master_penyakit')->with('error', 'Data penyakit tidak ditemukan.');
+        }
 
         $data['title'] = 'Edit Penyakit';
 

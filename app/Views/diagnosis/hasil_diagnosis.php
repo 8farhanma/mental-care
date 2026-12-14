@@ -79,7 +79,7 @@
                         </div>
                         <div class="card-body">
                             <div class="accordion" id="accordionExample">
-                                <!-- Collapse 2 - Pilih Gejala -->
+                                <!-- Collapsible section -->
                                 <div class="accordion-item">
                                     <h2 class="accordion-header" id="headingOne">
                                         <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="false" aria-controls="collapseOne"><i class="fas fa-comments"></i> &nbsp Pertanyaan Tentang Anda
@@ -125,7 +125,7 @@
                     </div>
                     <div class="mt-3">
                         <div class="accordion" id="accordionExample">
-                            <!-- Collapse 2 - Pilih Gejala -->
+                            <!-- Collapsible section -->
                             <div class="accordion-item">
                                 <h2 class="accordion-header" id="headingTwo">
                                     <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo"><i class="fas fa-briefcase-medical"></i> &nbsp Tingkat Depresi Anda
@@ -172,7 +172,7 @@
                     </div>
                     <div class="mt-3">
                         <div class="accordion" id="accordionExample">
-                            <!-- Collapse 2 - Pilih Gejala -->
+                            <!-- Collapsible section -->
                             <div class="accordion-item">
                                 <h2 class="accordion-header" id="headingTwo">
                                     <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree"><i class="fas fa-info-circle"></i> &nbsp Detail Perhitungan
@@ -292,7 +292,7 @@
     <!-- End Cta Section -->
 </main><!-- End #main -->
 
-<!-- Modal Konfirmasi Logout -->
+<!-- Logout confirmation modal -->
 <div class="modal fade" id="logoutModal" tabindex="-1" aria-labelledby="logoutModalLabel" aria-hidden="true">
     <div class="modal-dialog">
         <div class="modal-content">

@@ -79,7 +79,7 @@
     </div>
 </div>
 
-<!-- Table Detail Penyakit -->
+<!-- Depression level details -->
 <div class="card shadow mb-4">
     <div class="card-header" id="detail-penyakit-header" data-toggle="collapse" data-target="#detail-penyakit-collapse">
         <h5 class="m-0 font-weight-bold text-primary m-2">

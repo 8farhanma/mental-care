@@ -23,7 +23,7 @@ class MasterUserController extends BaseController
     public function truncateDataUser()
     {
         $userModel = new UserModel();
-        // Hapus hanya pengguna dengan role = 2 (User) tanpa menghapus Admin (role = 1)
+        // Delete only users (role 2), never admins (role 1)
         $userModel->where('role', 2)->delete();
 
         session()->setFlashdata('success', 'Keseluruhan data user (non-admin) berhasil dihapus.');
@@ -35,7 +35,7 @@ class MasterUserController extends BaseController
     {
         $userModel = new UserModel();
 
-        // Soft delete user dengan role 2 (User)
+        // Soft delete a user (role 2)
         $user = $userModel->where('id_user', $id_user)->where('role', 2)->first();
         if ($user) {
             $userModel->delete($id_user);

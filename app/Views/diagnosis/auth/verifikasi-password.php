@@ -73,7 +73,7 @@
 
 <?= $this->section('page_scripts') ?>
 <script>
-// Fungsi toggle password tetap sama
+// Show/hide password toggle
 function togglePassword(inputId, eyeIconId, eyeSlashIconId) {
     const input = document.getElementById(inputId);
     const eyeIcon = document.getElementById(eyeIconId);
@@ -145,7 +145,7 @@ $(document).ready(function() {
         let isPasswordValid = true;
         let isConfirmPasswordValid = true;
 
-        // Validasi Kekuatan Password
+        // Password strength check
         if (passVal) {
             isPasswordValid = checkPasswordStrength(passVal);
             if (isPasswordValid) {
@@ -162,7 +162,7 @@ $(document).ready(function() {
             isPasswordValid = false;
         }
 
-        // Validasi Konfirmasi Password
+        // Password confirmation check
         if (confirmPassVal) {
             if (passVal !== confirmPassVal) {
                 confirmPasswordInput.removeClass('is-valid').addClass('is-invalid');

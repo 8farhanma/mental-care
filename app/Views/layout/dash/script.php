@@ -19,7 +19,7 @@
 
         // Initialize DataTables for both tables if they exist
         if ($.fn.dataTable) {
-            // Initialize Gejala table
+            // Initialise the symptoms table
             if ($('#gejalaTable').length > 0) {
                 var gejalaTable = $('#gejalaTable').DataTable({
                     responsive: true,
@@ -35,7 +35,7 @@
                 });
             }
 
-            // Initialize Penyakit table
+            // Initialise the depression levels table
             if ($('#penyakitTable').length > 0) {
                 var penyakitTable = $('#penyakitTable').DataTable({
                     responsive: true,

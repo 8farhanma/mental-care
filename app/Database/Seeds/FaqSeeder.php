@@ -29,10 +29,10 @@ class FaqSeeder extends Seeder
                 'pertanyaan' => 'Kapan sebaiknya saya mencari bantuan professional saat mengalami depresi?',
                 'jawaban' => 'Sebaiknya Anda mencari bantuan profesional segera jika mengalami gejala depresi yang mengganggu kehidupan sehari-hari Anda, berlangsung lebih dari beberapa minggu, atau jika ada pemikiran atau rencana bunuh diri.',
             ],
-            // Tambahkan data pertanyaan dan jawaban lainnya sesuai kebutuhan
+            // Add more questions and answers as needed
         ];
 
-        // Insert data ke dalam tabel tbl_faq
+        // Insert the rows into tbl_faq
         $this->db->table('tbl_faq')->insertBatch($data);
     }
 }

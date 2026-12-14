@@ -34,7 +34,6 @@
                 <h2 class="mb-4">Selamat! Anda tidak menunjukkan gejala depresi saat ini. Mari jaga kesehatan mental Anda dengan program preventif kami.</h2>
                 <div class="d-flex justify-content-center justify-content-lg-start mt-3">
                     <a href="#wellness" class="btn-get-started scrollto">Lihat Program Wellness <i class="fas fa-chevron-down"></i></a>
-                    <!-- <a href="#" onclick="history.back('/')" class="btn-watch-video ms-4"><i class="fas fa-chevron-left"></i> Kembali</a> -->
                 </div>
             </div>
             <div class="col-lg-4 order-1 order-lg-2 hero-img" data-aos="zoom-in" data-aos-delay="200">

@@ -8,7 +8,7 @@ class GejalaSeeder extends Seeder
 {
     public function run()
     {
-        // Referensi Jurnal International DSM-5
+        // Based on the DSM-5 criteria
         $data = [
             [
                 'kode_gejala' => 'G01',

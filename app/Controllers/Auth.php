@@ -46,7 +46,7 @@ class Auth extends BaseController
         $inputUsername = $this->request->getPost('username');
         $password      = $this->request->getPost('password');
 
-        // Throttling untuk admin: 5 percobaan gagal, tunggu 5 menit
+        // Admin throttling: after 5 failed attempts, wait 5 minutes
         $session = session();
         $failedAttemptsAdmin = $session->get('admin_failed_attempts') ?? 0;
         if ($failedAttemptsAdmin >= 5) {
@@ -60,15 +60,15 @@ class Auth extends BaseController
             }
         }
 
-        // Gunakan helper login() agar validasi terpusat
+        // Use the model's login() helper so validation lives in one place
         $user = $model->login($inputUsername, $password, 1);
 
         if ($user) {
             $session = session();
-            // Reset percobaan gagal
+            // Reset the failed-attempt counter
             $session->remove('admin_failed_attempts');
             $session->remove('admin_last_failed_attempt');
-            // Jika admin memiliki 2FA aktif, arahkan ke verifikasi
+            // If the admin has 2FA enabled, go to the verification step
             if (!empty($user['is_2fa_enabled'] ?? null)) {
                 $session->set('pending_2fa_user', $user['id_user']);
                 return redirect()->to('admin/verify-2fa');
@@ -85,7 +85,7 @@ class Auth extends BaseController
             $alertMessage = "Selamat datang, " . $user['nama_lengkap'] . "!";
             return redirect()->to('admin')->with('logSuccess', $alertMessage);
         } else {
-            // Tambah hitungan gagal
+            // Count the failed attempt
             $failedAttemptsAdmin++;
             $session->set('admin_failed_attempts', $failedAttemptsAdmin);
             $session->set('admin_last_failed_attempt', time());
@@ -107,12 +107,12 @@ class Auth extends BaseController
         $inputEmail = $this->request->getPost('email');
         $password = $this->request->getPost('password');
 
-        // Validasi input kosong
+        // Reject empty input
         if (empty($inputEmail) || empty($password)) {
             return redirect()->to('login-user')->withInput()->with('error', 'Email dan password harus diisi');
         }
 
-        // Validasi format email
+        // Validate the email format
         if (!filter_var($inputEmail, FILTER_VALIDATE_EMAIL)) {
             return redirect()->to('login-user')->withInput()->with('error', 'Format email tidak valid');
         }
@@ -129,7 +129,7 @@ class Auth extends BaseController
             }
         }
 
-        // Gabungan login user: email & role=2
+        // User login: email and role 2
         $user = $model->login($inputEmail, $password, 2);
         if (!$user) {
             $failedAttempts++;
@@ -144,7 +144,7 @@ class Auth extends BaseController
             }
         }
 
-        // Login berhasil
+        // Login succeeded
         session()->remove('failed_attempts');
         session()->remove('last_failed_attempt');
 

@@ -25,11 +25,11 @@ class PurgeSoftDeletes extends BaseCommand
             \App\Models\FaqModel::class,
             \App\Models\GejalaModel::class,
             \App\Models\PenyakitModel::class,
-            // Tambahkan model lain di sini jika diperlukan
+            // Add other soft-deleting models here if needed
         ];
 
-        // Tentukan usia (hari) sebelum hard delete
-        // Prioritas: argumen posisi > option CLI > default 30
+        // Age in days before a soft-deleted row is permanently deleted
+        // Precedence: positional argument > CLI option > default of 30
         $ageInDays = isset($params[0]) ? (int) $params[0] : (int) (CLI::getOption('days') ?? 30);
         if ($ageInDays < 0) {
             CLI::error('Nilai days tidak valid. Harus >= 0');
@@ -51,13 +51,13 @@ class PurgeSoftDeletes extends BaseCommand
                 continue;
             }
 
-            // Hitung dahulu berapa baris yang akan di‐purge
+            // Count the rows that will be purged first
             $countPurged = $model->builder()
                                  ->where('deleted_at IS NOT NULL')
                                  ->where('deleted_at <', date('Y-m-d H:i:s', strtotime("-{$ageInDays} days")))
                                  ->countAllResults(false);
 
-            // Jalankan purge
+            // Run the purge
             $model->purgeDeleted($ageInDays);
 
             $totalPurged += $countPurged;

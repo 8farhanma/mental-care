@@ -43,7 +43,7 @@
                         <?php if (!empty($activities)) : ?>
                             <?php foreach ($activities as $activity) : ?>
                                 <tr>
-                                    <td></td> <!-- Dikosongkan untuk penomoran dinamis oleh DataTables -->
+                                    <td></td> <!-- Left empty: DataTables fills in the row number -->
                                     <td><?= esc($activity['activity_description']); ?></td>
                                     <td data-order="<?= esc($activity['created_at']); ?>"><?= format_indo($activity['created_at']); ?></td>
                                 </tr>
@@ -71,7 +71,7 @@ $(document).ready(function() {
             },
             pageLength: 5,
             lengthMenu: [[5, 10, 25, 50, -1], [5, 10, 25, 50, "Semua"]],
-            order: [[ 2, 'desc' ]], // Sort by 'Waktu' column descending
+            order: [[ 2, 'desc' ]], // Sort by the time column, newest first
             columnDefs: [{
                 "searchable": false,
                 "orderable": false,
@@ -79,7 +79,7 @@ $(document).ready(function() {
             }]
         });
 
-        // Listener untuk penomoran ulang saat sorting atau searching
+        // Renumber the rows after sorting or searching
         table.on('order.dt search.dt', function () {
             table.column(0, {search:'applied', order:'applied'}).nodes().each(function (cell, i) {
                 cell.innerHTML = i + 1;

@@ -135,33 +135,33 @@
         let tooltipTimeout;
         const tooltip = document.getElementById('shortcutTooltip');
 
-        // Fungsi untuk menampilkan tooltip
+        // Show the shortcut tooltip
         function showTooltip() {
             if (tooltip) {
                 tooltip.style.display = 'block';
                 clearTimeout(tooltipTimeout);
                 tooltipTimeout = setTimeout(() => {
                     tooltip.style.display = 'none';
-                }, 2000); // Tooltip akan hilang setelah 2 detik
+                }, 2000); // Hide the tooltip after 2 seconds
             }
         }
 
-        // Event listener untuk keyboard shortcuts
+        // Keyboard shortcut listener
         document.addEventListener('keydown', function(e) {
-            // Hanya aktifkan jika Ctrl ditekan
+            // Only react while Ctrl is held
             if (e.ctrlKey) {
                 switch(e.key.toLowerCase()) {
-                    case 'l': // Ctrl + L untuk Login
+                    case 'l': // Ctrl + L: log in
                         e.preventDefault();
                         showTooltip();
                         window.location.href = '<?= base_url('login-user') ?>';
                         break;
-                    case 'r': // Ctrl + R untuk Register
+                    case 'r': // Ctrl + R: register
                         e.preventDefault();
                         showTooltip();
                         window.location.href = '<?= base_url('register') ?>';
                         break;
-                    case 'f': // Ctrl + F untuk Forgot Password
+                    case 'f': // Ctrl + F: forgot password
                         e.preventDefault();
                         showTooltip();
                         window.location.href = '<?= base_url('forgot-password') ?>';
@@ -170,7 +170,7 @@
             }
         });
 
-        // Tampilkan tooltip saat mouse hover di pojok kanan bawah
+        // Show the tooltip when the mouse is in the bottom-right corner
         const corner = document.createElement('div');
         corner.style.position = 'fixed';
         corner.style.bottom = '0';

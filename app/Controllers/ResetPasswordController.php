@@ -127,13 +127,13 @@ class ResetPasswordController extends BaseController
         $newPassword = $this->request->getPost('new_password');
         $confirmPassword = $this->request->getPost('confirm_password');
 
-        // Validasi password match
+        // The two passwords must match
         if ($newPassword !== $confirmPassword) {
             return redirect()->to('/reset-password/' . $token)
                            ->with('error', 'Password dan konfirmasi password tidak cocok.');
         }
 
-        // Validasi form
+        // Validate the form
         $rules = [
             'new_password' => [
                 'rules' => 'required|min_length[8]|regex_match[/^(?=.*[A-Z])(?=.*\d)(?=.*[@\.\,\!\#\$\%\^\&\*\(\)\-\_\+\=\?\:\;\<\>\{\}\[\]])/]',
@@ -157,7 +157,7 @@ class ResetPasswordController extends BaseController
                            ->with('error', $this->validator->listErrors());
         }
 
-        // Cek validitas token
+        // Check that the token exists
         $resetModel = new ResetPasswordModel();
         $resetData = $resetModel->getResetDataByToken($token);
 
@@ -166,7 +166,7 @@ class ResetPasswordController extends BaseController
                            ->with('error', 'Token tidak valid atau sudah digunakan!');
         }
 
-        // Cek expired token
+        // Check that the token has not expired
         date_default_timezone_set('Asia/Jakarta');
         $expiresAt = strtotime($resetData['expires_at']);
         $currentTimestamp = time();
@@ -185,12 +185,12 @@ class ResetPasswordController extends BaseController
                            ->with('error', 'User tidak ditemukan!');
         }
 
-        // Update password dan hapus token
+        // Update the password and delete the token
         $userModel->update($user['id_user'], [
             'password' => password_hash($newPassword, PASSWORD_DEFAULT)
         ]);
 
-        // Catat aktivitas reset password
+        // Log the password reset in the activity log
         $activityLogModel = new UserActivityModel();
         $activityLogModel->insert([
             'id_user' => $user['id_user'],

@@ -60,7 +60,7 @@ class MasterLaporanController extends BaseController
     public function delete($id_diagnosis)
     {
         $diagnosisModel = new DiagnosisModel();
-        // Soft delete hanya pada tabel diagnosis
+        // Soft delete only the diagnosis row
         $diagnosisModel->delete($id_diagnosis);
 
         return redirect()->to('/admin/master_laporan')->with('success', 'Data laporan berhasil dipindahkan ke Recycle Bin.');
@@ -73,19 +73,19 @@ class MasterLaporanController extends BaseController
         $diagnosisModel = new DiagnosisModel();
         $diagnosisGejalaModel = new DiagnosisGejalaModel();
 
-        // Ambil semua data diagnosis yang belum dihapus
+        // Load every diagnosis that is not deleted yet
         $diagnoses = $diagnosisModel->where('deleted_at', null)->findAll();
 
         if (empty($diagnoses)) {
             return redirect()->to('admin/master_laporan')->with('info', 'Tidak ada data laporan yang dapat dipindahkan ke Recycle Bin.');
         }
 
-        // Hapus data diagnosis_gejala terlebih dahulu untuk setiap diagnosis
+        // Delete the diagnosis_gejala rows of each diagnosis first
         foreach ($diagnoses as $diagnosis) {
             $diagnosisGejalaModel->where('id_diagnosis', $diagnosis['id_diagnosis'])->delete();
         }
 
-        // Soft delete semua diagnosis yang belum dihapus
+        // Soft delete every diagnosis that is not deleted yet
         $diagnosisModel->where('deleted_at', null)->delete();
 
         return redirect()->to('admin/master_laporan')->with('success', 'Semua data laporan berhasil dipindahkan ke Recycle Bin.');
@@ -94,7 +94,6 @@ class MasterLaporanController extends BaseController
     public function cetakExcel()
     {
         $diagnosisModel = new DiagnosisModel();
-        // $penyakitModel = new PenyakitModel();
 
         $laporan = $diagnosisModel->select('tbl_diagnosis.*, tbl_penyakit.nama_penyakit')
         ->join('tbl_penyakit', 'tbl_penyakit.id_penyakit = tbl_diagnosis.id_penyakit', 'left')

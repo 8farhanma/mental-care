@@ -4,7 +4,7 @@
 
 <?= $this->include('components/alerts') ?>
 
-<!-- Data Laporan Diagnosis -->
+<!-- Diagnosis reports -->
 <div class="card shadow mb-4">
 <div class="card-header d-flex justify-content-between align-items-center">
 <h5 class="m-0 font-weight-bold text-primary">
@@ -168,12 +168,12 @@ $(document).ready(function() {
             responsive: true,
             columns: [
                 { width: '5%' },          // No
-                null,                     // Nama
+                null,                     // Name
                 { width: '10%' },         // Pekerjaan
-                { width: '15%', type: 'date-eu' }, // Tanggal
-                { width: '15%' },         // Penyakit
+                { width: '15%', type: 'date-eu' }, // Date
+                { width: '15%' },         // Depression level
                 { width: '10%' },         // CF Akhir
-                { width: '10%' },         // Presentase
+                { width: '10%' },         // Percentage
                 { width: '10%', orderable: false } // Aksi
             ],
             autoWidth: false,

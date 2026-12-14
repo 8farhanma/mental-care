@@ -59,7 +59,7 @@
         </div>
     </div>
 
-    <!-- Modal Konfirmasi Truncate Data -->
+    <!-- Delete-all-users confirmation modal -->
     <div class="modal fade" id="konfirmasiTruncate" tabindex="-1" role="dialog" aria-labelledby="confirmTruncateModalLabel"
     aria-hidden="true">
     <div class="modal-dialog" role="document">

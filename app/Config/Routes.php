@@ -119,6 +119,5 @@ $routes->group('user', ['filter' => 'auth'], static function ($routes) {
     $routes->post('hasil_diagnosis', 'MasterDiagnosisController::hitung');
     $routes->get('diagnosis/cetak_diagnosis', 'MasterDiagnosisController::cetakDiagnosis');
     $routes->get('diagnosis/wellness', 'MasterDiagnosisController::wellness');
-    $routes->get('diagnosis/error', 'MasterDiagnosisController::errorPage');
-    $routes->get('error-page', 'MasterDiagnosisController::errorPage');
+    $routes->get('diagnosis/error-page', 'MasterDiagnosisController::errorPage');
 });

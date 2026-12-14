@@ -97,7 +97,7 @@ true
                             </div>
                         </div>
 
-                        <!-- Form Step 2 - Pertanyaan Internal -->
+                        <!-- Form step 2: background questions -->
                         <div id="step2">
                             <div class="card-header">
                                 <a type="button" class="btn btn-outline-danger btn-sm mt-1" style="float: right;" data-bs-toggle="modal" data-bs-target="#panduan">
@@ -108,7 +108,7 @@ true
                                 </h5>
                             </div>
                             <div class="card-body">
-                                <!-- p_1: Usia -->
+                                <!-- p_1: age -->
                                 <div class="form-group mt-4">
                                     <label for="p_1" class="mb-2">Berapa rentang usia anda?</label>
                                     <select class="form-select" aria-label="Default select example" name="p_1" id="p_1" required>
@@ -157,7 +157,7 @@ true
                             </div>
                         </div>
 
-                        <!-- Form Step 3 - Pilih Gejala -->
+                        <!-- Form step 3: choose symptoms -->
                         <div id="step3">
                             <div class="card-header">
                                 <a type="button" class="btn btn-outline-danger btn-sm mt-1" style="float: right;" data-bs-toggle="modal" data-bs-target="#panduan">
@@ -177,7 +177,7 @@ true
                                         </h2>
                                         <div id="collapseTwo" class="accordion-collapse collapse show" aria-labelledby="headingTwo" data-bs-parent="#accordionExample">
                                             <div class="accordion-body">
-                                                <!-- Stack untuk Undo -->
+                                                <!-- Undo stack -->
                                                 <div class="d-flex justify-content-between align-items-center mb-3">
                                                     <div>
                                                         <!-- <button type="button" class="btn btn-outline-primary btn-sm" id="undoButton" onclick="undoLastAction()">
@@ -195,7 +195,7 @@ true
                                                     <small class="text-muted" id="lastAction"></small>
                                                 </div>
 
-                                                <!-- Ringkasan Gejala Terpilih -->
+                                                <!-- Selected symptoms summary -->
                                                 <div class="selected-symptoms-card card mb-3">
                                                     <div class="card-header bg-light">
                                                         <h6 class="mb-0">
@@ -204,7 +204,7 @@ true
                                                     </div>
                                                     <div class="card-body p-0">
                                                         <ul id="selectedSymptomsList" class="list-group list-group-flush">
-                                                            <!-- Diisi secara dinamis -->
+                                                            <!-- Filled in dynamically -->
                                                         </ul>
                                                         <div id="noSymptomsSelected" class="text-center py-3 text-muted">
                                                             <i class="fas fa-info-circle"></i> Belum ada gejala yang dipilih
@@ -224,7 +224,7 @@ true
                                                                 <label class="mb-2 d-block">Tingkat Keyakinan:</label>
                                                                 <div class="cf-radio-group">
                                                                     <?php
-                                                                    // Definisikan pemetaan dari kata kunci di nama keyakinan ke kelas warna
+                                                                    // Map keywords in the certainty label to a colour class
                                                                     $colorMap = [
                                                                         'Sangat Pasti'      => 'bg-danger',
                                                                         'Pasti'             => 'bg-warning',
@@ -236,13 +236,13 @@ true
 
                                                                     foreach ($listCFUser as $item) :
                                                                         $namaNilai = $item['nama_nilai'];
-                                                                        $colorClass = 'bg-dark'; // Warna default jika tidak ada yang cocok
+                                                                        $colorClass = 'bg-dark'; // Default colour when nothing matches
 
-                                                                        // Cari padanan warna yang paling cocok berdasarkan kata kunci
+                                                                        // Pick the first colour whose keyword matches
                                                                         foreach ($colorMap as $key => $color) {
                                                                             if (stripos($namaNilai, $key) !== false) {
                                                                                 $colorClass = $color;
-                                                                                break; // Hentikan setelah menemukan kecocokan pertama
+                                                                                break; // Stop at the first match
                                                                             }
                                                                         }
                                                                     ?>
@@ -284,7 +284,7 @@ true
     </div>
 </div>
 
-<!-- Modal Konfirmasi Reset -->
+<!-- Reset confirmation modal -->
 <div class="modal fade" id="resetConfirmModal" tabindex="-1" aria-labelledby="resetConfirmModalLabel" aria-hidden="true">
     <div class="modal-dialog">
         <div class="modal-content">
@@ -304,7 +304,7 @@ true
     </div>
 </div>
 
-<!-- Modal Konfirmasi Logout -->
+<!-- Logout confirmation modal -->
 <div class="modal fade" id="logoutModal" tabindex="-1" aria-labelledby="logoutModalLabel" aria-hidden="true">
     <div class="modal-dialog">
         <div class="modal-content">
@@ -325,12 +325,12 @@ true
 </div>
 
 <style>
-    /* Ukuran teks default */
+    /* Default text size */
     :root {
         --base-font-size: 16px;
     }
 
-    /* Ukuran teks untuk berbagai elemen */
+    /* Text sizes for different elements */
     body.font-small {
         --base-font-size: 14px;
     }
@@ -343,7 +343,7 @@ true
         --base-font-size: 18px;
     }
 
-    /* Terapkan ukuran teks ke elemen-elemen dengan font family yang sesuai */
+    /* Apply the text size and font family to the elements */
     .form-control,
     .form-select,
     .btn,
@@ -361,7 +361,7 @@ true
         font-family: "Jost", sans-serif !important;
     }
 
-    /* Heading menggunakan font dan skala relatif yang sesuai */
+    /* Headings use a relative scale */
     h1, h2, h5 { 
         font-family: "Jost", sans-serif !important;
     }
@@ -369,18 +369,18 @@ true
     h2 { font-size: calc(var(--base-font-size) * 2) !important; }
     h5 { font-size: calc(var(--base-font-size) * 1.25) !important; }
 
-    /* Teks kecil menggunakan skala relatif */
+    /* Small text uses a relative scale */
     .small, small {
         font-size: calc(var(--base-font-size) * 0.875) !important;
         font-family: "Open Sans", sans-serif !important;
     }
 
-    /* Animasi transisi untuk perubahan ukuran teks */
+    /* Smooth transition when the text size changes */
     * {
         transition: font-size 0.3s ease;
     }
 
-    /* Style untuk dropdown ukuran teks */
+    /* Text-size dropdown */
     .dropdown-menu {
         min-width: 120px;
         font-family: "Open Sans", sans-serif !important;
@@ -395,7 +395,7 @@ true
         background-color: #f8f9fa;
     }
 
-    /* Warna brand MentalCare */
+    /* MentalCare brand colours */
     .mental-brand {
         color: #D56062 !important;
     }
@@ -404,7 +404,7 @@ true
         color: #A9A9A9 !important;
     }
 
-    /* Style untuk ringkasan gejala */
+    /* Selected symptoms summary */
     .selected-symptoms-card {
         border: 1px solid rgba(0, 0, 0, 0.125);
         border-radius: 0.25rem;
@@ -449,7 +449,7 @@ true
         color: #6c757d;
     }
 
-    /* Animasi untuk item baru */
+    /* Animation for newly added items */
     @keyframes fadeIn {
         from { opacity: 0; transform: translateY(-10px); }
         to { opacity: 1; transform: translateY(0); }
@@ -473,7 +473,7 @@ $(document).ready(function() {
     const resetModal = new bootstrap.Modal($('#resetConfirmModal')[0]);
     const FORM_STATE_KEY = 'diagnosisFormState';
 
-    // --- Manajemen State dengan sessionStorage ---
+    // --- State management with sessionStorage ---
     function saveFormState() {
         const state = {
             currentStep: currentStep,
@@ -678,18 +678,18 @@ $(document).ready(function() {
             if (radioGroup.filter(':checked').length === 0) {
                 allCfSelected = false;
                 const gejalaName = $(this).data('gejala-name');
-                e.preventDefault(); // Hentikan submit jika validasi gagal
+                e.preventDefault(); // Stop the submit when validation fails
                 Swal.fire('Validasi Gagal', `Harap pilih tingkat keyakinan untuk gejala: "${gejalaName}"`, 'error');
-                return false; // Keluar dari loop
+                return false; // Leave the loop
             }
         });
 
-        // Jika validasi gagal, form sudah dihentikan oleh e.preventDefault() di atas.
+        // When validation fails, e.preventDefault() above has already stopped the form.
         if (!allCfSelected) {
             return;
         }
 
-        // Jika semua validasi lolos, bersihkan session storage dan biarkan form dikirim.
+        // When everything is valid, clear sessionStorage and let the form submit.
         clearFormState();
     });
 });
