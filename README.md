@@ -3,8 +3,8 @@
 A web-based expert system that screens for depression levels using the Certainty Factor method.
 
 [![CI](https://github.com/8farhanma/mental-care/actions/workflows/ci.yml/badge.svg)](https://github.com/8farhanma/mental-care/actions/workflows/ci.yml)
-[![PHP](https://img.shields.io/badge/PHP-8.2-777BB4?logo=php&logoColor=white)](https://www.php.net/)
-[![CodeIgniter 4](https://img.shields.io/badge/CodeIgniter-4-EF4223?logo=codeigniter&logoColor=white)](https://codeigniter.com/)
+[![PHP](https://img.shields.io/badge/PHP-8.2%2B-777BB4?logo=php&logoColor=white)](https://www.php.net/)
+[![CodeIgniter 4.7](https://img.shields.io/badge/CodeIgniter-4.7-EF4223?logo=codeigniter&logoColor=white)](https://codeigniter.com/)
 [![MySQL](https://img.shields.io/badge/MySQL-MariaDB-4479A1?logo=mysql&logoColor=white)](https://www.mysql.com/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
@@ -21,7 +21,7 @@ The application UI is in Indonesian because it was built for Indonesian users.
 ## Highlights
 
 - Rule-based inference engine implementing the Certainty Factor method, with a per-symptom calculation breakdown shown to the user.
-- Security features: email OTP registration, TOTP two-factor authentication for admins, login throttling, and secrets kept out of source control.
+- Security features: role-based access control, CSRF protection, email OTP registration, TOTP two-factor authentication for admins, login throttling, and secrets kept out of source control.
 - Full admin back office: knowledge-base CRUD, reports exported to PDF/Excel, soft delete with recycle bin, and per-user activity logs.
 - Built with a documented software engineering process (SRS, SDD, test plan, test cases and black-box results).
 
@@ -36,6 +36,7 @@ The application UI is in Indonesian because it was built for Indonesian users.
 - [Getting started](#getting-started)
 - [Configuration](#configuration)
 - [Running tests](#running-tests)
+- [Deployment notes](#deployment-notes)
 - [Screenshots](#screenshots)
 - [Project documentation](#project-documentation)
 - [License](#license)
@@ -98,7 +99,7 @@ The user must select at least two symptoms; if fewer are selected, or every answ
 
 | Layer              | Technology |
 | ------------------ | ---------- |
-| Backend            | PHP, [CodeIgniter 4](https://codeigniter.com/) |
+| Backend            | PHP 8.2+, [CodeIgniter 4.7](https://codeigniter.com/) |
 | Database           | MySQL / MariaDB |
 | Frontend           | Bootstrap, jQuery, DataTables, Font Awesome |
 | Templates          | [SB Admin 2](https://startbootstrap.com/theme/sb-admin-2) (admin dashboard), [Arsha](https://bootstrapmade.com/arsha-free-bootstrap-html-template-corporate/) (landing page) |
@@ -106,7 +107,7 @@ The user must select at least two symptoms; if fewer are selected, or every answ
 | Authentication     | [Google API Client](https://github.com/googleapis/google-api-php-client) (Login with Google), [OTPHP](https://github.com/Spomky-Labs/otphp) + [endroid/qr-code](https://github.com/endroid/qr-code) (admin TOTP) |
 | Documents          | [Dompdf](https://github.com/dompdf/dompdf) (PDF), [PhpSpreadsheet](https://github.com/PHPOffice/PhpSpreadsheet) (Excel) |
 | AI chatbot         | [Groq API](https://console.groq.com/) (OpenAI-compatible chat completions) |
-| Testing            | PHPUnit |
+| Testing            | PHPUnit 11, GitHub Actions (PHP 8.2, 8.3, 8.4) |
 
 ## Project structure
 
@@ -119,16 +120,16 @@ mental-care/
 │   ├── Database/
 │   │   ├── Migrations/ # Table definitions
 │   │   └── Seeds/      # Admin account, knowledge base, CF scale and FAQ data
-│   ├── Filters/        # Auth filter for /admin and /user routes
+│   ├── Filters/        # Role-based auth filter for /admin and /user routes
 │   ├── Helpers/
 │   ├── Language/
-│   ├── Libraries/
+│   ├── Libraries/      # PSR-20 system clock used by the TOTP library
 │   ├── Models/         # One model per table (soft deletes enabled)
 │   ├── Traits/
 │   └── Views/          # Landing page, auth, diagnosis, admin and MentalBot views
 ├── public/             # Web root: index.php, CSS/JS, templates and vendor assets
 ├── screenshots/        # Images used in this README
-├── tests/              # PHPUnit tests
+├── tests/              # PHPUnit tests (feature tests in tests/feature)
 └── writable/           # Cache, logs, sessions, uploads (runtime files are not committed)
 ```
 
@@ -184,6 +185,8 @@ These steps target Windows with [Laragon](https://laragon.org/), but work on any
    php spark db:seed FaqSeeder
    ```
 
+   Optionally, `php spark db:seed UserSeeder` adds a demo user account (`UserTest@gmail.com` / `User.123`) so you can try the diagnosis without setting up email for registration. Use it for local development only.
+
 7. **Start the development server**
 
    ```bash
@@ -215,10 +218,19 @@ All settings are read from `.env`. Secrets live only in `.env`, which is git-ign
 ```bash
 composer test
 # or
-php vendor/bin/phpunit
+php vendor/bin/phpunit --no-coverage
 ```
 
-The same checks (Composer validation, a PHP lint of every file and the PHPUnit suite) run automatically on GitHub Actions for every push and pull request.
+The feature tests in `tests/feature` cover role-based access to the admin panel and the user area, the 2FA redirect, CSRF rejection, registration form validation and the MentalBot error responses. They need no database.
+
+The same checks (Composer validation, a PHP lint of every file and the PHPUnit suite) run automatically on GitHub Actions on PHP 8.2, 8.3 and 8.4 for every push and pull request.
+
+## Deployment notes
+
+- Point the web server's document root at the `public/` folder, set `CI_ENVIRONMENT = production` and `app.baseURL` to the public URL in `.env`.
+- If the app has to live in a sub-folder on Apache, set `RewriteBase` in `public/.htaccess` to that folder.
+- CSRF protection is on for every POST request. Forms use `csrf_field()` and JavaScript requests send the `X-CSRF-TOKEN` header.
+- `php spark maintenance:purge-deleted 30` permanently removes records that have been in the recycle bin for more than 30 days.
 
 ## Screenshots
 
@@ -242,6 +254,16 @@ The same checks (Composer validation, a PHP lint of every file and the PHPUnit s
 | ![Admin condition management](screenshots/data-penyakit.png) | ![Admin rule management with MB, MD and CF values](screenshots/data-aturan.png) |
 
 </details>
+
+<!--
+  Screenshot placeholders: capture these screens, save them in screenshots/
+  with the file names below, then move the rows into the table above.
+
+| **Admin 2FA setup** | **Recycle bin** |
+| ![Admin two-factor authentication setup with QR code](screenshots/admin-2fa.png) | ![Recycle bin with restore and permanent delete](screenshots/recycle-bin.png) |
+| **Diagnosis reports** | **User activity log** |
+| ![Diagnosis reports with PDF and Excel export](screenshots/reports.png) | ![Per-user activity log](screenshots/activity-log.png) |
+-->
 
 ## Project documentation
 
