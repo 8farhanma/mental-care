@@ -214,7 +214,7 @@ class MasterDiagnosisController extends BaseController
 
         // Validate the calculation result
         if ($maxCfValue <= 0 || $idPenyakitTerbesar <= 0) {
-            log_message('error', 'Tidak ada nilai CF yang valid. Max CF: ' . $maxCfValue . ', ID Penyakit: ' . $idPenyakitTerbesar);
+            log_message('error', 'No valid CF value. Max CF: ' . $maxCfValue . ', depression level ID: ' . $idPenyakitTerbesar);
             return redirect()->to('user/diagnosis/error-page')->with('error', 'Tidak ada hasil diagnosis yang valid');
         }
 
@@ -226,7 +226,7 @@ class MasterDiagnosisController extends BaseController
         log_message('debug', 'Penyakit Data: ' . print_r($penyakitData, true));
 
         if ($penyakitData === null) {
-            log_message('error', 'Data penyakit tidak ditemukan untuk ID: ' . $idPenyakitTerbesar);
+            log_message('error', 'Depression level not found for ID: ' . $idPenyakitTerbesar);
             return redirect()->to('user/diagnosis/error-page')->with('error', 'Data penyakit tidak ditemukan');
         }
 

@@ -172,7 +172,7 @@ class RegisterController extends BaseController
                             ->with('success', 'Selamat! Akun Anda berhasil dibuat. Silakan login untuk mengakses layanan MentalCare.');
                     }
                 } catch (\Exception $e) {
-                    log_message('error', 'Error saat menyimpan data pengguna: ' . $e->getMessage());
+                    log_message('error', 'Failed to save the new user: ' . $e->getMessage());
                     return redirect()->back()
                         ->with('error', 'Maaf, terjadi kesalahan saat membuat akun. Silakan coba lagi.');
                 }
@@ -249,14 +249,14 @@ class RegisterController extends BaseController
             $email->setMailType('html');
 
             if ($email->send()) {
-                log_message('info', 'OTP berhasil dikirim ke: ' . $toEmail);
+                log_message('info', 'OTP sent to: ' . $toEmail);
                 return true;
             } else {
-                log_message('error', 'Gagal mengirim OTP: ' . $email->printDebugger(['headers']));
+                log_message('error', 'Failed to send OTP: ' . $email->printDebugger(['headers']));
                 return false;
             }
         } catch (\Exception $e) {
-            log_message('error', 'Error saat mengirim OTP: ' . $e->getMessage());
+            log_message('error', 'Error while sending OTP: ' . $e->getMessage());
             return false;
         }
     }
@@ -297,7 +297,7 @@ class RegisterController extends BaseController
             
             return false;
         } catch (\Exception $e) {
-            log_message('error', 'Error saat verifikasi OTP: ' . $e->getMessage());
+            log_message('error', 'Error while verifying OTP: ' . $e->getMessage());
             return false;
         }
     }
@@ -308,7 +308,7 @@ class RegisterController extends BaseController
             $model = new OTPModel();
             return $model->where('otp', $otp)->delete();
         } catch (\Exception $e) {
-            log_message('error', 'Error saat menghapus OTP: ' . $e->getMessage());
+            log_message('error', 'Error while deleting OTP: ' . $e->getMessage());
             return false;
         }
     }
