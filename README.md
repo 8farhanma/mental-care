@@ -129,7 +129,7 @@ mental-care/
 │   └── Views/          # Landing page, auth, diagnosis, admin and MentalBot views
 ├── public/             # Web root: index.php, CSS/JS, templates and vendor assets
 ├── screenshots/        # Images used in this README
-├── tests/              # PHPUnit tests (feature tests in tests/feature)
+├── tests/              # PHPUnit tests (tests/feature) and Playwright browser tests (tests/e2e)
 └── writable/           # Cache, logs, sessions, uploads (runtime files are not committed)
 ```
 
@@ -222,7 +222,27 @@ composer test
 php vendor/bin/phpunit --no-coverage
 ```
 
-The feature tests in `tests/feature` cover role-based access to the admin panel and the user area, the 2FA redirect, CSRF rejection, registration form validation and the MentalBot error responses. They need no database.
+The feature tests in `tests/feature` cover role-based access to the admin panel and the user area, the 2FA redirect, CSRF rejection, registration and diagnosis form validation, POST-only bulk deletes, the Google login `state` check, output escaping and the MentalBot error responses. They need no database.
+
+### Browser tests (Playwright)
+
+`tests/e2e` holds click-through tests that drive a real Chromium browser with CSRF protection on:
+
+- every admin confirmation popup: delete, recycle-bin restore and permanent delete, the AJAX FAQ delete and the "Hapus Semua" bulk deletes, plus the create and edit forms;
+- the diagnosis form from the user side, through to the admin's report popup;
+- the MentalBot chat (without `GROQ_API_KEY` it checks the error message);
+- registration with "Kirim ulang" (resend OTP) twice, then verification with the newest code.
+
+They need Node.js 18 or newer, the `mysql` client on your `PATH` and a migrated, seeded **throwaway** database. The tests create and delete data and empty the OTP and reset-token tables, so they refuse to run unless `database.default.database` in `.env` ends in `_dev`, `_test` or `_e2e`. Playwright starts `php spark serve` on the port from `app.baseURL`, plus a small local SMTP sink, so no e-mail leaves your machine.
+
+```bash
+cd tests/e2e
+npm install
+npx playwright install chromium
+E2E_ADMIN_PASSWORD='password of the seeded "admin" account' npx playwright test
+```
+
+Stop any server already running on that port first. On failure, `npx playwright show-report` opens screenshots and traces.
 
 The same checks (Composer validation, a PHP lint of every file and the PHPUnit suite) run automatically on GitHub Actions on PHP 8.2, 8.3 and 8.4 for every push and pull request.
 
