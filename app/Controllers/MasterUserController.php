@@ -8,18 +8,6 @@ use App\Models\UserActivityModel;
 
 class MasterUserController extends BaseController
 {
-    public function index()
-    {
-        $model = new UserModel();
-        $dataAdmin = $model->findAll();
-
-        $data = [
-            'title' => 'Master Akun',
-            'dataAdmin' => $dataAdmin
-        ];
-        return view('admin/master_admin/index', $data);
-    }
-
     public function indexUser()
     {
         $model = new UserModel();
@@ -32,16 +20,6 @@ class MasterUserController extends BaseController
         return view('admin/master_user/index', $data);
     }
 
-    public function truncateData()
-    {
-        $adminModel = new UserModel();
-        $adminModel->truncate(); 
-
-        session()->setFlashdata('success', 'Keseluruhan data admin berhasil dihapus.');
-
-        return redirect()->back();
-    }
-
     public function truncateDataUser()
     {
         $userModel = new UserModel();
@@ -51,16 +29,6 @@ class MasterUserController extends BaseController
         session()->setFlashdata('success', 'Keseluruhan data user (non-admin) berhasil dihapus.');
 
         return redirect()->back();
-    }
-
-    public function delete($id_admin)
-    {
-        $userModel = new UserModel();
-        // $diagnosisGejalaModel = new DiagnosisGejalaModel();
-
-        $userModel->delete($id_admin);
-
-        return redirect()->to('admin/master_admin')->with('success', 'Data Admin berhasil dihapus.');
     }
 
     public function hapus($id_user)

@@ -12,7 +12,7 @@
     <hr class="sidebar-divider my-0">
 
     <!-- Nav Item - Dashboard -->
-    <li class="nav-item <?= service('request')->uri->getPath() == 'admin' || service('request')->uri->getPath() == '/admin/' ? 'active' : '' ?>">
+    <li class="nav-item <?= uri_string() === 'admin' ? 'active' : '' ?>">
         <a href="<?= base_url('/admin') ?>" class="nav-link">
             <i class="fas fa-home"></i>
             <span class="mx-1">Dashboard</span>
@@ -27,31 +27,31 @@
         Manajemen Data
     </div>
 
-    <li class="nav-item <?= strpos(service('request')->uri->getPath(), 'admin/master_user') !== false ? 'active' : '' ?>">
+    <li class="nav-item <?= strpos(uri_string(), 'admin/master_user') !== false ? 'active' : '' ?>">
         <a href="<?= base_url('admin/master_user') ?>" class="nav-link">
             <i class="fas fa-user-graduate"></i>
             <span class="mx-2">Data Pengguna</span>
         </a>
     </li>
-    <li class="nav-item <?= strpos(service('request')->uri->getPath(), 'admin/master_gejala') !== false ? 'active' : '' ?>">
+    <li class="nav-item <?= strpos(uri_string(), 'admin/master_gejala') !== false ? 'active' : '' ?>">
         <a href="<?= base_url('admin/master_gejala') ?>" class="nav-link">
             <i class="fas fa-notes-medical"></i>
             <span class="mx-2">Data Gejala</span>
         </a>
     </li>
-    <li class="nav-item <?= strpos(service('request')->uri->getPath(), 'admin/master_penyakit') !== false ? 'active' : '' ?>">
+    <li class="nav-item <?= strpos(uri_string(), 'admin/master_penyakit') !== false ? 'active' : '' ?>">
         <a href="<?= base_url('admin/master_penyakit') ?>" class="nav-link">
             <i class="fas fa-briefcase-medical"></i>
             <span class="mx-1">Data Penyakit</span>
         </a>
     </li>
-    <li class="nav-item <?= strpos(service('request')->uri->getPath(), 'admin/master_aturan') !== false ? 'active' : '' ?>">
+    <li class="nav-item <?= strpos(uri_string(), 'admin/master_aturan') !== false ? 'active' : '' ?>">
         <a href="<?= base_url('admin/master_aturan') ?>" class="nav-link">
             <i class="fas fa-book-medical"></i>
             <span class="mx-2">Data Aturan</span>
         </a>
     </li>
-    <li class="nav-item <?= strpos(service('request')->uri->getPath(), 'admin/master_faq') !== false ? 'active' : '' ?>">
+    <li class="nav-item <?= strpos(uri_string(), 'admin/master_faq') !== false ? 'active' : '' ?>">
         <a href="<?= base_url('admin/master_faq') ?>" class="nav-link">
             <i class="fas fa-question"></i>
             <span class="mx-2">Data Faq</span>
@@ -66,13 +66,13 @@
         Laporan & Alat
     </div>
 
-    <li class="nav-item <?= strpos(service('request')->uri->getPath(), 'admin/master_laporan') !== false ? 'active' : '' ?>">
+    <li class="nav-item <?= strpos(uri_string(), 'admin/master_laporan') !== false ? 'active' : '' ?>">
         <a class="nav-link" href="<?= base_url('admin/master_laporan') ?>">
             <i class="fas fa-chart-bar"></i>
             <span class="mx-2">Laporan Diagnosis</span>
         </a>
     </li>
-    <li class="nav-item <?= strpos(service('request')->uri->getPath(), 'admin/recycle_bin') !== false ? 'active' : '' ?>">
+    <li class="nav-item <?= strpos(uri_string(), 'admin/recycle_bin') !== false ? 'active' : '' ?>">
         <a href="<?= base_url('admin/recycle_bin') ?>" class="nav-link">
             <i class="fas fa-trash-restore"></i>
             <span class="mx-2">Keranjang Sampah</span>
@@ -88,7 +88,7 @@
     </div>
 
     <?php if (!session()->get('is_2fa_enabled')) : ?>
-    <li class="nav-item <?= service('request')->uri->getPath() == 'admin/enable-2fa' ? 'active' : '' ?>">
+    <li class="nav-item <?= uri_string() == 'admin/enable-2fa' ? 'active' : '' ?>">
         <a href="<?= base_url('admin/enable-2fa') ?>" class="nav-link">
             <i class="fas fa-shield-alt"></i>
             <span class="mx-2">Aktifkan 2FA</span>
