@@ -12,7 +12,7 @@ class PurgeSoftDeletes extends BaseCommand
     protected $description = 'Hard delete records that have been soft deleted for more than a specified number of days (default 30).';
     protected $usage       = 'maintenance:purge-deleted [days] [--days number]';
     protected $arguments   = [
-        'days' => 'Usia (hari) sebelum hard delete. Opsional, default 30. Bisa juga via --days=number',
+        'days' => 'Days a record must have been soft deleted before it is purged. Optional, default 30. Can also be passed as --days=number',
     ];
 
     public function run(array $params)
@@ -25,21 +25,21 @@ class PurgeSoftDeletes extends BaseCommand
             \App\Models\FaqModel::class,
             \App\Models\GejalaModel::class,
             \App\Models\PenyakitModel::class,
-            // Tambahkan model lain di sini jika diperlukan
+            // Add other soft-deleting models here if needed
         ];
 
-        // Tentukan usia (hari) sebelum hard delete
-        // Prioritas: argumen posisi > option CLI > default 30
+        // Age in days before a soft-deleted row is permanently deleted
+        // Precedence: positional argument > CLI option > default of 30
         $ageInDays = isset($params[0]) ? (int) $params[0] : (int) (CLI::getOption('days') ?? 30);
         if ($ageInDays < 0) {
-            CLI::error('Nilai days tidak valid. Harus >= 0');
+            CLI::error('Invalid number of days. It must be 0 or more.');
             return;
         }
         $totalPurged = 0;
 
         foreach ($models as $modelClass) {
             if (!class_exists($modelClass)) {
-                CLI::error("Model {$modelClass} tidak ditemukan, dilewati.");
+                CLI::error("Model {$modelClass} not found, skipped.");
                 continue;
             }
 
@@ -47,23 +47,23 @@ class PurgeSoftDeletes extends BaseCommand
             $model = new $modelClass();
 
             if (!property_exists($model, 'useSoftDeletes') || $model->useSoftDeletes !== true) {
-                CLI::write("Model {$modelClass} tidak menggunakan soft deletes, dilewati.");
+                CLI::write("Model {$modelClass} does not use soft deletes, skipped.");
                 continue;
             }
 
-            // Hitung dahulu berapa baris yang akan di‐purge
+            // Count the rows that will be purged first
             $countPurged = $model->builder()
                                  ->where('deleted_at IS NOT NULL')
                                  ->where('deleted_at <', date('Y-m-d H:i:s', strtotime("-{$ageInDays} days")))
                                  ->countAllResults(false);
 
-            // Jalankan purge
+            // Run the purge
             $model->purgeDeleted($ageInDays);
 
             $totalPurged += $countPurged;
-            CLI::write("{$countPurged} baris dari {$modelClass} berhasil dihapus permanen.");
+            CLI::write("{$countPurged} rows permanently deleted from {$modelClass}.");
         }
 
-        CLI::write("\nPurge selesai. Total baris dihapus permanen: {$totalPurged}");
+        CLI::write("\nPurge finished. Rows permanently deleted: {$totalPurged}");
     }
 }

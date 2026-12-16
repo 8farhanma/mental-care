@@ -24,7 +24,7 @@
     <!-- jQuery -->
     <script src="https://code.jquery.com/jquery-3.6.1.min.js" integrity="sha256-o88AwQnZB+VDvE9tvIXrMQaPlFFSUTR+nldQm1LuPXQ=" crossorigin="anonymous"></script>
 
-    <!-- Tambahkan style untuk tooltip shortcuts -->
+    <!-- Keyboard-shortcut tooltip styles -->
     <style>
         .shortcut-tooltip {
             position: fixed;
@@ -39,7 +39,7 @@
             display: none;
         }
 
-        /* Style untuk alert */
+        /* Alert styles */
         .alert {
             border: none;
             border-radius: 8px;
@@ -57,7 +57,7 @@
 <body class="bg-gradient-grey">
 
     <?= $this->renderSection('content') ?>
-    <!-- Tambahkan div untuk tooltip shortcuts -->
+    <!-- Keyboard-shortcut tooltip -->
     <?php if (isset($this->sections['enable_shortcuts']) && $this->sections['enable_shortcuts']): ?>
     <div id="shortcutTooltip" class="shortcut-tooltip">
         Shortcuts: <br>
@@ -75,40 +75,40 @@
 
     <?= $this->renderSection('page_scripts') ?>
 
-    <!-- Tambahkan script untuk keyboard shortcuts -->
+    <!-- Keyboard shortcuts -->
     <script>
     document.addEventListener('DOMContentLoaded', function() {
         <?php if (isset($this->sections['enable_shortcuts']) && $this->sections['enable_shortcuts']): ?>
         let tooltipTimeout;
         const tooltip = document.getElementById('shortcutTooltip');
 
-        // Fungsi untuk menampilkan tooltip
+        // Show the shortcut tooltip
         function showTooltip() {
             if (tooltip) {
                 tooltip.style.display = 'block';
                 clearTimeout(tooltipTimeout);
                 tooltipTimeout = setTimeout(() => {
                     tooltip.style.display = 'none';
-                }, 2000); // Tooltip akan hilang setelah 2 detik
+                }, 2000); // Hide the tooltip after 2 seconds
             }
         }
 
-        // Event listener untuk keyboard shortcuts
+        // Keyboard shortcut listener
         document.addEventListener('keydown', function(e) {
-            // Hanya aktifkan jika Ctrl ditekan
+            // Only react while Ctrl is held
             if (e.ctrlKey) {
                 switch(e.key.toLowerCase()) {
-                    case 'l': // Ctrl + L untuk Login
+                    case 'l': // Ctrl + L: log in
                         e.preventDefault();
                         showTooltip();
                         window.location.href = '<?= base_url('login-user') ?>';
                         break;
-                    case 'r': // Ctrl + R untuk Register
+                    case 'r': // Ctrl + R: register
                         e.preventDefault();
                         showTooltip();
                         window.location.href = '<?= base_url('register') ?>';
                         break;
-                    case 'f': // Ctrl + F untuk Forgot Password
+                    case 'f': // Ctrl + F: forgot password
                         e.preventDefault();
                         showTooltip();
                         window.location.href = '<?= base_url('forgot-password') ?>';
@@ -117,7 +117,7 @@
             }
         });
 
-        // Tampilkan tooltip saat mouse hover di pojok kanan bawah
+        // Show the tooltip when the mouse is in the bottom-right corner
         const corner = document.createElement('div');
         corner.style.position = 'fixed';
         corner.style.bottom = '0';
@@ -139,7 +139,7 @@
         // Inisialisasi alert dismissible
         var alerts = document.querySelectorAll('.alert');
         alerts.forEach(function(alert) {
-            // Auto hide alert setelah 5 detik
+            // Hide alerts after 5 seconds
             setTimeout(function() {
                 if (alert && alert.classList.contains('show')) {
                     alert.classList.remove('show');

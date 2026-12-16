@@ -34,25 +34,31 @@ class MasterDiagnosisController extends BaseController
         $cfUserModel = new CFUserModel();
         $diagnosisGejalaModel = new DiagnosisGejalaModel();
 
-        $namaLengkap = $this->request->getVar('nama');
-        $jk = $this->request->getVar('jk');
-        $pekerjaan = $this->request->getVar('pekerjaan');
-        $tglDiagnosis = $this->request->getVar('tgl_diagnosis');
-        $listSelectedGejala = $this->request->getVar('selectedGejala');
-        $listCF = $this->request->getVar('cf');
-        $p_1 = $this->request->getVar('p_1');
-        $p_3_value = $this->request->getVar('p_3');
-        $p_2_radio = $this->request->getVar('p_2_radio');
-        $p_2 = ($p_2_radio === 'Ya') ? $this->request->getVar('p_2_detail') : 'Tidak';
+        // Server-side validation: the browser checks these too, but a request
+        // that skips them must get a message, not a database error.
+        $errors = $this->validateDiagnosisForm();
+        if ($errors !== []) {
+            return redirect()->to('user/cek_diagnosis')->withInput()->with('error', $errors);
+        }
 
-        $p_3_value = $this->request->getVar('p_3');
-        $p_3 = ($p_3_value === 'lainnya') ? $this->request->getVar('p_3_lainnya') : $p_3_value;
+        $namaLengkap = $this->request->getPost('nama');
+        $jk = $this->request->getPost('jk');
+        $pekerjaan = $this->request->getPost('pekerjaan');
+        $tglDiagnosis = $this->request->getPost('tgl_diagnosis');
+        $listSelectedGejala = (array) ($this->request->getPost('selectedGejala') ?? []);
+        $listCF = (array) ($this->request->getPost('cf') ?? []);
+        $p_1 = $this->request->getPost('p_1');
+        $p_2_radio = $this->request->getPost('p_2_radio');
+        $p_2 = ($p_2_radio === 'Ya') ? $this->request->getPost('p_2_detail') : 'Tidak';
+
+        $p_3_value = $this->request->getPost('p_3');
+        $p_3 = ($p_3_value === 'lainnya') ? $this->request->getPost('p_3_lainnya') : $p_3_value;
 
         if (count($listSelectedGejala) < 2 || empty($listCF)) {
             return redirect()->to('user/diagnosis/wellness');
         }
 
-        // Cek jika semua CF yang dipilih memiliki nilai 0
+        // Check whether every selected certainty factor is 0
         $allCfAreZero = true;
         foreach ($listCF as $id_gejala => $id_cf_user) {
             $cfValue = $cfUserModel->find($id_cf_user);
@@ -66,7 +72,7 @@ class MasterDiagnosisController extends BaseController
             return redirect()->to('user/diagnosis/wellness');
         }
 
-        // Debug input data
+        // Debug: input data
         log_message('debug', 'Selected Gejala: ' . print_r($listSelectedGejala, true));
         log_message('debug', 'List CF: ' . print_r($listCF, true));
 
@@ -75,7 +81,7 @@ class MasterDiagnosisController extends BaseController
         $mergedDataCf = array(); 
 
         foreach ($listSelectedGejala as $idGejala) {
-            // Gunakan $idGejala sebagai kunci untuk mengakses array $listCF
+            // Use $idGejala as the key into $listCF
             if (isset($listCF[$idGejala]) && !empty($listCF[$idGejala])) {
                 $cfUserID = $listCF[$idGejala];
                 $cfKepercayaan = $cfUserModel->where('id_cf_user', $cfUserID)->first();
@@ -90,7 +96,7 @@ class MasterDiagnosisController extends BaseController
             }
         }
 
-        // Debug merged data
+        // Debug: merged data
         log_message('debug', 'Merged Data CF: ' . print_r($mergedDataCf, true));
 
         $selectedGejalaCount = count($listSelectedGejala);
@@ -104,7 +110,7 @@ class MasterDiagnosisController extends BaseController
             $val = $mergedDataCf[$i];
             $relation = $aturanModel->where('id_gejala', $val['id_gejala'])->findAll();
             
-            // Debug relasi
+            // Debug: rule relations
             log_message('debug', 'Checking relation for gejala ' . $val['id_gejala'] . ': ' . print_r($relation, true));
             
             $gejala = $gejalaModel->where('id_gejala', $val['id_gejala'])->first();
@@ -125,7 +131,7 @@ class MasterDiagnosisController extends BaseController
                 foreach ($relation as $r) {
                     $penyakit = $penyakitModel->find($r['id_penyakit']);
                     
-                    // Debug penyakit
+                    // Debug: depression level
                     log_message('debug', 'Found penyakit for relation: ' . print_r($penyakit, true));
                     
                     if ($penyakit) {
@@ -148,7 +154,7 @@ class MasterDiagnosisController extends BaseController
 
                         array_push($cf, $value);
                         
-                        // Debug: setelah menambahkan ke array cf
+                        // Debug: after adding to the CF array
                         log_message('debug', 'Added to CF array: ' . print_r($value, true));
                     }
                 }
@@ -167,7 +173,7 @@ class MasterDiagnosisController extends BaseController
             $groupByPenyakit[$pen['id_penyakit']][] = $pen;
         }
 
-        // Debug grouped data
+        // Debug: grouped data
         log_message('debug', 'Grouped By Penyakit: ' . print_r($groupByPenyakit, true));
 
         $new = array();
@@ -212,9 +218,9 @@ class MasterDiagnosisController extends BaseController
             }
         }
 
-        // Validasi hasil perhitungan
+        // Validate the calculation result
         if ($maxCfValue <= 0 || $idPenyakitTerbesar <= 0) {
-            log_message('error', 'Tidak ada nilai CF yang valid. Max CF: ' . $maxCfValue . ', ID Penyakit: ' . $idPenyakitTerbesar);
+            log_message('error', 'No valid CF value. Max CF: ' . $maxCfValue . ', depression level ID: ' . $idPenyakitTerbesar);
             return redirect()->to('user/diagnosis/error-page')->with('error', 'Tidak ada hasil diagnosis yang valid');
         }
 
@@ -226,7 +232,7 @@ class MasterDiagnosisController extends BaseController
         log_message('debug', 'Penyakit Data: ' . print_r($penyakitData, true));
 
         if ($penyakitData === null) {
-            log_message('error', 'Data penyakit tidak ditemukan untuk ID: ' . $idPenyakitTerbesar);
+            log_message('error', 'Depression level not found for ID: ' . $idPenyakitTerbesar);
             return redirect()->to('user/diagnosis/error-page')->with('error', 'Data penyakit tidak ditemukan');
         }
 
@@ -337,6 +343,64 @@ class MasterDiagnosisController extends BaseController
         return view('diagnosis/wellness', $data);
     }
 
+    public function errorPage()
+    {
+        $data['title'] = 'Error';
+
+        return view('diagnosis/error', $data);
+    }
+
+    /**
+     * Validate the diagnosis form. Limits match the tbl_diagnosis columns.
+     *
+     * @return array<string, string> Error messages keyed by field; empty when valid
+     */
+    private function validateDiagnosisForm(): array
+    {
+        $rules = [
+            'nama' => [
+                'rules'  => 'required|max_length[100]',
+                'errors' => ['required' => 'Nama harus diisi.', 'max_length' => 'Nama maksimal 100 karakter.'],
+            ],
+            'jk' => [
+                'rules'  => 'required|in_list[Laki - Laki,Perempuan]',
+                'errors' => ['required' => 'Jenis kelamin harus dipilih.', 'in_list' => 'Jenis kelamin tidak valid.'],
+            ],
+            'pekerjaan' => [
+                'rules'  => 'required|max_length[25]',
+                'errors' => ['required' => 'Status pekerjaan harus diisi.', 'max_length' => 'Status pekerjaan maksimal 25 karakter.'],
+            ],
+            'tgl_diagnosis' => [
+                'rules'  => 'required|valid_date[Y-m-d]',
+                'errors' => ['required' => 'Tanggal diagnosis harus diisi.', 'valid_date' => 'Tanggal diagnosis tidak valid.'],
+            ],
+            'p_1' => [
+                'rules'  => 'required|max_length[100]',
+                'errors' => ['required' => 'Usia harus dipilih.', 'max_length' => 'Usia tidak valid.'],
+            ],
+            'p_2_radio' => [
+                'rules'  => 'required|in_list[Ya,Tidak]',
+                'errors' => ['required' => 'Pertanyaan pengobatan harus dijawab.', 'in_list' => 'Jawaban pengobatan tidak valid.'],
+            ],
+            'p_3' => [
+                'rules'  => 'required|max_length[255]',
+                'errors' => ['required' => 'Masalah yang dialami harus dipilih.', 'max_length' => 'Masalah yang dialami terlalu panjang.'],
+            ],
+        ];
+
+        $errors = $this->validate($rules) ? [] : $this->validator->getErrors();
+
+        if ($this->request->getPost('p_2_radio') === 'Ya' && trim((string) $this->request->getPost('p_2_detail')) === '') {
+            $errors['p_2_detail'] = 'Jelaskan pengobatan yang sedang dijalani.';
+        }
+
+        if ($this->request->getPost('p_3') === 'lainnya' && trim((string) $this->request->getPost('p_3_lainnya')) === '') {
+            $errors['p_3_lainnya'] = 'Tuliskan masalah yang dialami.';
+        }
+
+        return $errors;
+    }
+
     public function cetakDiagnosis()
     {
         $diagnosisModel = new DiagnosisModel();
@@ -375,9 +439,4 @@ class MasterDiagnosisController extends BaseController
         return $response;
     }
 
-    // public function errorPage()
-    // {
-    //     $data['title'] = 'Error';
-    //     return view('diagnosis/error', $data);
-    // }
 }

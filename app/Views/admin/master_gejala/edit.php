@@ -19,15 +19,15 @@
                 <?= csrf_field() ?>
                 <div class="form-group">
                     <label for="kode_gejala">Kode Gejala</label>
-                    <input type="text" class="form-control" name="kode_gejala" value="<?= $gejala['kode_gejala'] ?>"
+                    <input type="text" class="form-control" name="kode_gejala" value="<?= esc($gejala['kode_gejala']) ?>"
                         readonly>
                 </div>
                 <div class="form-group">
                     <label for="nama_gejala">Nama Gejala</label>
-                    <input type="text" class="form-control" name="nama_gejala" value="<?= $gejala['nama_gejala'] ?>">
+                    <input type="text" class="form-control" name="nama_gejala" value="<?= esc($gejala['nama_gejala']) ?>">
                 </div>
                 <a href="<?= base_url('admin/master_gejala') ?>" type="submit" class="btn btn-warning">Batal</a>
-                <button type="submit" class="btn btn-primary">Simpan</></button>
+                <button type="submit" class="btn btn-primary">Simpan</button>
             </form>
         </div>
     </div>

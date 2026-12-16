@@ -60,7 +60,7 @@ class MasterAturanController extends BaseController
             'cf' => $this->request->getPost('mb') - $this->request->getPost('md'),
         ];
 
-        // Cek apakah kombinasi kode_penyakit dan kode_gejala uwis ana
+        // Check whether this depression level + symptom combination already exists
         $existingData = $aturanModel->where('id_penyakit', $data['id_penyakit'])
         ->where('id_gejala', $data['id_gejala'])
         ->first();
@@ -84,11 +84,14 @@ class MasterAturanController extends BaseController
         $gejalaModel = new GejalaModel();
 
         $aturanData = $aturanModel->find($id);
-        
-        // Mengurutkan data penyakit berdasarkan kode_penyakit
+        if (! $aturanData) {
+            return redirect()->to('admin/master_aturan')->with('error', 'Data aturan tidak ditemukan.');
+        }
+
+        // Sort depression levels by code
         $penyakitData = $penyakitModel->orderBy('kode_penyakit', 'ASC')->findAll();
 
-        // Mengurutkan data gejala berdasarkan kode_gejala
+        // Sort symptoms by code
         $gejalaData = $gejalaModel->orderBy('kode_gejala', 'ASC')->findAll();
 
         $data = [
@@ -106,7 +109,7 @@ class MasterAturanController extends BaseController
     {
         $aturanModel = new AturanModel();
 
-        // Mendapatkan data aturan yang ada sebelumnya
+        // Load the existing rule
         $existingData = $aturanModel->find($id);
 
         $data = [
@@ -117,7 +120,7 @@ class MasterAturanController extends BaseController
             'cf' => $this->request->getPost('mb') - $this->request->getPost('md'),
         ];
 
-        // Cek kombinasi kode penyakit dan kode gejala agar tidak ada yang sama
+        // Make sure the depression level + symptom combination stays unique
         $existingCombination = $aturanModel->where('id_penyakit', $data['id_penyakit'])
         ->where('id_gejala', $data['id_gejala'])
         ->where('id_aturan !=', $id)
@@ -129,7 +132,7 @@ class MasterAturanController extends BaseController
             ->with('error', 'Kombinasi data aturan dari kode_penyakit dan kode_gejala sudah ada!');
         }
 
-        // Cek data jika tidak ada perubahan
+        // Stop if nothing changed
         if (!$existingData || !$this->isDataChanged($this->request->getPost(), $existingData)) {
             return redirect()->to('admin/master_aturan')->withInput()->with('error', 'Tidak ada perubahan data gejala.');
         }
@@ -139,10 +142,10 @@ class MasterAturanController extends BaseController
         return redirect()->to(base_url('/admin/master_aturan'))->with('success', 'Aturan berhasil diperbarui.');
     }
 
-    // Fungsi untuk memeriksa perubahan data
+    // Check whether any field changed
     private function isDataChanged($newData, $existingData)
     {
-        // Bandingkan nilai-nilai dari data baru dengan data yang ada sebelumnya
+        // Compare the submitted values with the stored ones
         return $newData['penyakit'] !== $existingData['id_penyakit'] ||
         $newData['gejala'] !== $existingData['id_gejala'] ||
         $newData['mb'] !== $existingData['mb'] ||

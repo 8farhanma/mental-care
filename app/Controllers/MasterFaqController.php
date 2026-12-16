@@ -89,10 +89,10 @@ class MasterFaqController extends BaseController
     {
         $model = new FaqModel();
 
-        // Ambil data faq sebelumnya
+        // Load the existing FAQ entry
         $existingData = $model->find($id);
 
-        // Validasi perubahan data
+        // Check whether anything changed
         if (!$existingData || !$this->isDataChanged($this->request->getPost(), $existingData)) {
             return redirect()->to('admin/master_faq')->withInput()->with('error', 'Tidak ada perubahan data faq.');
         }

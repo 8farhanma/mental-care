@@ -1,14 +1,14 @@
-<!-- Alerts Unutuk menampilkan pemberitahuan sukses/gagal -->
+<!-- Alerts: success and error notifications -->
 <?php 
 /**
- * Komponen Alert untuk MentalCare
+ * MentalCare alert component
  * 
- * File ini berisi fungsi-fungsi untuk menampilkan alert/notifikasi
- * dengan format yang konsisten di seluruh aplikasi.
+ * Functions that render alerts and notifications
+ * with the same look across the whole app.
  */
 
 /**
- * Menampilkan alert berdasarkan session flashdata
+ * Render alerts from session flashdata
  * 
  * @return void
  */
@@ -21,7 +21,7 @@ function showAlerts()
     foreach ($types as $type) {
         $message = $session->getFlashdata($type);
         if ($message) {
-            // Konversi 'error' dan 'errorr' menjadi 'danger' untuk Bootstrap
+            // Map 'error' and 'errorr' to Bootstrap's 'danger'
             $alertType = ($type === 'error' || $type === 'errorr') ? 'danger' : $type;
             
             // Custom icon & style
@@ -50,7 +50,7 @@ function showAlerts()
                 echo '<div id="'.$alertId.'" class="alert alert-' . $alertType . ' alert-dismissible fade show custom-alert-ui" role="alert">' . $icon;
             }
             
-            // Jika pesan berbentuk array (dari validasi), tampilkan sebagai list
+            // Validation errors arrive as an array: render them as a list
             if (is_array($message)) {
                 echo '<ul class="mb-0 ps-3">';
                 foreach ($message as $error) {
@@ -58,7 +58,7 @@ function showAlerts()
                 }
                 echo '</ul>';
             } else {
-                // Pastikan hanya pesan yang bersih yang tampil, tanpa karakter tambahan
+                // Show only the plain message text
                 echo esc($message);
             }
             
@@ -66,7 +66,7 @@ function showAlerts()
                 echo '<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>';
             }
             echo '</div>';
-            // Auto-dismiss seragam untuk semua alert
+            // Auto-dismiss every alert the same way
             ?>
             <script>
             setTimeout(function() {
@@ -77,9 +77,9 @@ function showAlerts()
                         if(alertBox) {
                             alertBox.style.display = 'none';
                         }
-                    }, 550); // Waktu untuk animasi fade-out
+                    }, 550); // Fade-out animation time
                 }
-            }, 5000); // Waktu tunda 5 detik untuk semua alert
+            }, 5000); // Hide every alert after 5 seconds
             </script>
             <?php
         }
@@ -87,11 +87,11 @@ function showAlerts()
 }
 
 /**
- * Menampilkan alert manual (tidak dari session)
+ * Render an alert directly (not from the session)
  * 
- * @param string $message Pesan yang akan ditampilkan
+ * @param string $message Message to show
  * @param string $type Tipe alert (success, info, warning, danger)
- * @param bool $dismissible Apakah alert bisa ditutup
+ * @param bool $dismissible Whether the alert can be closed
  * @return void
  */
 function showAlert($message, $type = 'info', $dismissible = true)
@@ -114,7 +114,7 @@ showAlerts();
 ?>
 
 <style>
-/* Custom Alert UI - Modern, Kontras, dan Auto-dismiss */
+/* Custom alert UI: high contrast, auto-dismiss */
 .custom-alert-ui {
     border-width: 2px;
     border-radius: 0.9rem;

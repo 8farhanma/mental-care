@@ -19,24 +19,24 @@
                 <div class="form-group">
                     <label for="kode_penyakit">Kode Penyakit</label>
                     <input type="text" class="form-control" name="kode_penyakit"
-                        value="<?= $penyakit['kode_penyakit'] ?>" readonly>
+                        value="<?= esc($penyakit['kode_penyakit']) ?>" readonly>
                 </div>
                 <div class="form-group">
                     <label for="nama_penyakit">Nama Penyakit</label>
                     <input type="text" class="form-control" name="nama_penyakit"
-                        value="<?= $penyakit['nama_penyakit'] ?>">
+                        value="<?= esc($penyakit['nama_penyakit']) ?>">
                 </div>
                 <div class="form-group">
                     <label for="deskripsi_penyakit">Deskripsi</label>
                     <textarea class="form-control"
-                        name="deskripsi_penyakit"><?= $penyakit['deskripsi_penyakit'] ?></textarea>
+                        name="deskripsi_penyakit"><?= esc($penyakit['deskripsi_penyakit']) ?></textarea>
                 </div>
                 <div class="form-group">
                     <label for="solusi_penyakit">Solusi</label>
-                    <textarea class="form-control" name="solusi_penyakit"><?= $penyakit['solusi_penyakit'] ?></textarea>
+                    <textarea class="form-control" name="solusi_penyakit"><?= esc($penyakit['solusi_penyakit']) ?></textarea>
                 </div>
                 <a href="<?= base_url('admin/master_penyakit') ?>" type="submit" class="btn btn-warning">Batal</a>
-                <button type="submit" class="btn btn-primary">Simpan</></button>
+                <button type="submit" class="btn btn-primary">Simpan</button>
             </form>
         </div>
     </div>

@@ -18,7 +18,7 @@
                 <select class="form-control" id="penyakit" name="penyakit" required>
                     <option value="">Pilih Penyakit</option>
                     <?php foreach ($penyakit as $p) : ?>
-                    <option value="<?= $p['id_penyakit']; ?>"><?= $p['kode_penyakit'] . ' - ' . $p['nama_penyakit']; ?>
+                    <option value="<?= $p['id_penyakit']; ?>"><?= esc($p['kode_penyakit'] . ' - ' . $p['nama_penyakit']); ?>
                     </option>
                     <?php endforeach; ?>
                 </select>
@@ -28,7 +28,7 @@
                 <select class="form-control" id="gejala" name="gejala" required>
                     <option value="">Pilih Gejala</option>
                     <?php foreach ($gejala as $g) : ?>
-                    <option value="<?= $g['id_gejala']; ?>"><?= $g['kode_gejala'] . ' - ' . $g['nama_gejala']; ?>
+                    <option value="<?= $g['id_gejala']; ?>"><?= esc($g['kode_gejala'] . ' - ' . $g['nama_gejala']); ?>
                     </option>
                     <?php endforeach; ?>
                 </select>
@@ -53,7 +53,6 @@
             <div class="form-group">
                 <label for="md">Nilai MD</label>
                 <select class="form-control" id="md" name="md" required>
-                    <!-- <option value="">Pilih Nilai MD</option> -->
                     <option value="">Pilih Nilai MD</option>
                     <option value="0">0</option>
                     <option value="0.1">0.1</option>

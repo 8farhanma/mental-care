@@ -19,15 +19,15 @@
                 <?= csrf_field() ?>
                 <div class="form-group">
                     <label for="pertanyaan">Pertanyaan</label>
-                    <input type="text" class="form-control" name="pertanyaan" value="<?= $faq['pertanyaan'] ?>"
+                    <input type="text" class="form-control" name="pertanyaan" value="<?= esc($faq['pertanyaan']) ?>"
                         required>
                 </div>
                 <div class="form-group">
                     <label for="jawaban">Jawaban</label>
-                    <textarea class="form-control" name="jawaban"><?= $faq['jawaban'] ?></textarea>
+                    <textarea class="form-control" name="jawaban"><?= esc($faq['jawaban']) ?></textarea>
                 </div>
                 <a href="<?= base_url('admin/master_faq') ?>" type="submit" class="btn btn-warning">Batal</a>
-                <button type="submit" class="btn btn-primary">Simpan</></button>
+                <button type="submit" class="btn btn-primary">Simpan</button>
             </form>
         </div>
     </div>

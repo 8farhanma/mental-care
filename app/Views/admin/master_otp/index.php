@@ -38,8 +38,8 @@
                     <?php foreach ($dataOtp as $item) : ?>
                         <tr>
                             <td><?= $counter++ ?></td>
-                            <td><code><?= $item['otp'] ?></code></td>
-                            <td><?= $item['email'] ?></td>
+                            <td><code><?= esc($item['otp']) ?></code></td>
+                            <td><?= esc($item['email']) ?></td>
                             <td><?= date('d/m/Y H:i', strtotime($item['created_at'])) ?></td>
                             <td class="text-center">
                                 <button type="button" class="btn btn-circle btn-sm btn-danger" 
@@ -99,7 +99,7 @@
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-secondary" data-dismiss="modal">Batal</button>
-                <a href="<?= base_url('admin/master_otp/truncateData') ?>" class="btn btn-danger">Hapus Semua</a>
+                <form action="<?= base_url('admin/master_otp/truncateData') ?>" method="post" class="d-inline"><?= csrf_field() ?><button type="submit" class="btn btn-danger">Hapus Semua</button></form>
             </div>
         </div>
     </div>

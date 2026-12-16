@@ -40,7 +40,7 @@
                         <div class="icon"><i class="bx bx-plus-medical" style="color: #51AAEF;"></i></div>
                         <h4><a href="#informasi">Gejala Terpilih</a></h4>
                         <p class="mb-2">Berdasarkan perhitungan sistem, jumlah gejala yang anda pilih adalah :</p>
-                        <h2><?= $resultDiagnosis['jumlah_gejala']; ?> Gejala</h2>
+                        <h2><?= esc($resultDiagnosis['jumlah_gejala']) ?> Gejala</h2>
                     </div>
                 </div>
 
@@ -49,7 +49,7 @@
                         <div class="icon"><i class="bx bx-plus-medical" style="color: #54DA5D;"></i></div>
                         <h4><a href="#informasi">Gejala Tak Terpilih</a></h4>
                         <p class="mb-2">Berdasarkan perhitungan sistem, jumlah gejala yang tidak anda pilih adalah :</p>
-                        <h2><?= $resultDiagnosis['jumlah_gejala_tidak_terpilih']; ?> Gejala</h2>
+                        <h2><?= esc($resultDiagnosis['jumlah_gejala_tidak_terpilih']) ?> Gejala</h2>
                     </div>
                 </div>
 
@@ -67,7 +67,7 @@
                         <div class="icon"><i class="bx bx-plus-medical" style="color: #DD3A3A;"></i></div>
                         <h4><a href="#informasi">Persentase</a></h4>
                         <p align="center" class="mb-2">Berdasarkan perhitungan sistem, persentase dari CF Akhir anda adalah :</p>
-                        <h2 align="center"><?= $resultDiagnosis['presentase']; ?> %</h2>
+                        <h2 align="center"><?= esc($resultDiagnosis['presentase']) ?> %</h2>
                     </div>
                 </div>
                 <div class="container-fluid py-4">
@@ -79,7 +79,7 @@
                         </div>
                         <div class="card-body">
                             <div class="accordion" id="accordionExample">
-                                <!-- Collapse 2 - Pilih Gejala -->
+                                <!-- Collapsible section -->
                                 <div class="accordion-item">
                                     <h2 class="accordion-header" id="headingOne">
                                         <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="false" aria-controls="collapseOne"><i class="fas fa-comments"></i> &nbsp Pertanyaan Tentang Anda
@@ -125,7 +125,7 @@
                     </div>
                     <div class="mt-3">
                         <div class="accordion" id="accordionExample">
-                            <!-- Collapse 2 - Pilih Gejala -->
+                            <!-- Collapsible section -->
                             <div class="accordion-item">
                                 <h2 class="accordion-header" id="headingTwo">
                                     <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo"><i class="fas fa-briefcase-medical"></i> &nbsp Tingkat Depresi Anda
@@ -156,10 +156,10 @@
                                                 <tbody>
                                                     <?php foreach ($idPenyakitArray as $item) : ?>
                                                         <tr>
-                                                            <td><?= $item['kode_penyakit']; ?></td>
-                                                            <td><?= $item['nama_penyakit']; ?></td>
+                                                            <td><?= esc($item['kode_penyakit']) ?></td>
+                                                            <td><?= esc($item['nama_penyakit']) ?></td>
                                                             <td><?= sprintf("%.4g", $item['cf_hasil']); ?></td>
-                                                            <td><?= $item['persentase']; ?>%</td>
+                                                            <td><?= esc($item['persentase']) ?>%</td>
                                                         </tr>
                                                     <?php endforeach; ?>
                                                 </tbody>
@@ -172,7 +172,7 @@
                     </div>
                     <div class="mt-3">
                         <div class="accordion" id="accordionExample">
-                            <!-- Collapse 2 - Pilih Gejala -->
+                            <!-- Collapsible section -->
                             <div class="accordion-item">
                                 <h2 class="accordion-header" id="headingTwo">
                                     <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree"><i class="fas fa-info-circle"></i> &nbsp Detail Perhitungan
@@ -199,9 +199,9 @@
                                                     <?php foreach ($resultDiagnosis['gejala'] as $gejala) : ?>
                                                         <tr>
                                                             <td><?= $i++; ?></td>
-                                                            <td><?= $gejala['kode_gejala']; ?></td>
-                                                            <td><?= $gejala['nama_gejala']; ?></td>
-                                                            <td><?= $gejala['tingkat_kepercayaan']; ?> (<?= $gejala['cf_user']; ?>)</td>
+                                                            <td><?= esc($gejala['kode_gejala']) ?></td>
+                                                            <td><?= esc($gejala['nama_gejala']) ?></td>
+                                                            <td><?= esc($gejala['tingkat_kepercayaan']) ?> (<?= esc($gejala['cf_user']) ?>)</td>
                                                             <td class="text-center">
                                                                 <?php if (!empty($gejala['kode_penyakit'])): ?>
                                                                     <?php foreach ($gejala['kode_penyakit'] as $kode): ?>
@@ -214,21 +214,21 @@
                                                             <td>
                                                                 <?php foreach ($cf as $item) : ?>
                                                                     <?php if ($item['id_gejala'] == $gejala['id_gejala']) : ?>
-                                                                        <p><?= $item['cf_pakar']; ?></p>
+                                                                        <p><?= esc($item['cf_pakar']) ?></p>
                                                                     <?php endif; ?>
                                                                 <?php endforeach; ?>
                                                             </td>
                                                             <td>
                                                                 <?php foreach ($resultDiagnosis['gejala'] as $gejalaDetail) : ?>
                                                                     <?php if ($gejalaDetail['id_gejala'] == $gejala['id_gejala']) : ?>
-                                                                        <p><?= $gejalaDetail['cf_user']; ?></p>
+                                                                        <p><?= esc($gejalaDetail['cf_user']) ?></p>
                                                                     <?php endif; ?>
                                                                 <?php endforeach; ?>
                                                             </td>
                                                             <td>
                                                                 <?php foreach ($cf as $value) : ?>
                                                                     <?php if ($value['id_gejala'] == $gejala['id_gejala']) : ?>
-                                                                        <p><?= $value['nilai_cf']; ?></p>
+                                                                        <p><?= esc($value['nilai_cf']) ?></p>
                                                                     <?php endif; ?>
                                                                 <?php endforeach; ?>
                                                             </td>
@@ -276,10 +276,10 @@
             </div>
             <div class="row">
                 <div class="col-lg-7 text-center text-lg-start">
-                    <h3><?= $resultDiagnosis['nama_penyakit']; ?> <?= $resultDiagnosis['kode_penyakit']; ?></h3>
-                    <p> <?= $resultDiagnosis['deskripsi']; ?></p><br>
-                    <h3>Solusi Penanganan <?= $resultDiagnosis['kode_penyakit']; ?></h3>
-                    <p> <?= $resultDiagnosis['solusi_penyakit']; ?></p>
+                    <h3><?= esc($resultDiagnosis['nama_penyakit']) ?> <?= esc($resultDiagnosis['kode_penyakit']) ?></h3>
+                    <p> <?= esc($resultDiagnosis['deskripsi']) ?></p><br>
+                    <h3>Solusi Penanganan <?= esc($resultDiagnosis['kode_penyakit']) ?></h3>
+                    <p> <?= esc($resultDiagnosis['solusi_penyakit']) ?></p>
                 </div>
                 <div class="col-lg-5 cta-btn-container text-center">
                     <a class="cta-btn align-middle" href="<?= base_url('user/cek_diagnosis') ?>"><i class="fas fa-chevron-left"></i> Kembali</a>
@@ -292,7 +292,7 @@
     <!-- End Cta Section -->
 </main><!-- End #main -->
 
-<!-- Modal Konfirmasi Logout -->
+<!-- Logout confirmation modal -->
 <div class="modal fade" id="logoutModal" tabindex="-1" aria-labelledby="logoutModalLabel" aria-hidden="true">
     <div class="modal-dialog">
         <div class="modal-content">

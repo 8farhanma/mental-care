@@ -34,8 +34,8 @@
                         <?php foreach ($dataUsers as $item) : ?>
                             <tr>
                                 <td><?= $counter++ ?></td>
-                                <td><?= $item['nama_lengkap'] ?></td>
-                                <td><?= $item['email'] ?></td>
+                                <td><?= esc($item['nama_lengkap']) ?></td>
+                                <td><?= esc($item['email']) ?></td>
                                 <td><?= $item['role'] == 1 ? 'Admin' : 'User' ?></td>                                
                                 <td class="text-center">
                                     <?php if ($item['role'] == 2): ?>
@@ -59,7 +59,7 @@
         </div>
     </div>
 
-    <!-- Modal Konfirmasi Truncate Data -->
+    <!-- Delete-all-users confirmation modal -->
     <div class="modal fade" id="konfirmasiTruncate" tabindex="-1" role="dialog" aria-labelledby="confirmTruncateModalLabel"
     aria-hidden="true">
     <div class="modal-dialog" role="document">

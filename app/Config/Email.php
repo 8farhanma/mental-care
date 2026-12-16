@@ -6,7 +6,7 @@ use CodeIgniter\Config\BaseConfig;
 
 class Email extends BaseConfig
 {
-    public string $fromEmail  = ''; // set via .env: email.fromEmail
+    public string $fromEmail  = '';
     public string $fromName   = 'MentalCare';
     public string $recipients = '';
 
@@ -26,19 +26,24 @@ class Email extends BaseConfig
     public string $mailPath = '/usr/sbin/sendmail';
 
     /**
-     * SMTP Server Address
+     * SMTP Server Hostname
      */
     public string $SMTPHost = 'smtp.gmail.com';
 
     /**
+     * Which SMTP authentication method to use: login, plain
+     */
+    public string $SMTPAuthMethod = 'login';
+
+    /**
      * SMTP Username
      */
-    public string $SMTPUser = ''; // set via .env: email.SMTPUser
+    public string $SMTPUser = '';
 
     /**
      * SMTP Password
      */
-    public string $SMTPPass = ''; // set via .env: email.SMTPPass
+    public string $SMTPPass = '';
 
     /**
      * SMTP Port
@@ -56,7 +61,11 @@ class Email extends BaseConfig
     public bool $SMTPKeepAlive = true;
 
     /**
-     * SMTP Encryption. Either tls or ssl
+     * SMTP Encryption.
+     *
+     * @var string '', 'tls' or 'ssl'. 'tls' will issue a STARTTLS command
+     *             to the server. 'ssl' means implicit SSL. Connection on port
+     *             465 should set this to ''.
      */
     public string $SMTPCrypto = 'tls';
 
@@ -91,12 +100,12 @@ class Email extends BaseConfig
     public int $priority = 3;
 
     /**
-     * Newline character. (Use "\r\n" to comply with RFC 822)
+     * Newline character. (Use “\r\n” to comply with RFC 822)
      */
     public string $CRLF = "\r\n";
 
     /**
-     * Newline character. (Use "\r\n" to comply with RFC 822)
+     * Newline character. (Use “\r\n” to comply with RFC 822)
      */
     public string $newline = "\r\n";
 

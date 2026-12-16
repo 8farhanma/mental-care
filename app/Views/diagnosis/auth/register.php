@@ -41,10 +41,11 @@ true
                                         <h6 class="font-weight-bold mb-2">Mohon perbaiki kesalahan berikut:</h6>
                                         <ul class="mb-0 pl-3">
                                         <?php
-                                        $errors = session()->getFlashdata('error');
+                                        // Validation errors arrive as an array, other failures as one message
+                                        $errors = (array) session()->getFlashdata('error');
                                         foreach ($errors as $field => $error) {
-                                            echo '<li>' . $error;
-                                            // Tambahkan petunjuk spesifik berdasarkan jenis error
+                                            echo '<li>' . esc($error);
+                                            // Add a specific hint for each failed criterion
                                             if (strpos($error, 'Email') !== false) {
                                                 echo ' <small class="text-muted d-block">Contoh format email yang benar: nama@domain.com</small>';
                                             } elseif (strpos($error, 'Password') !== false && strpos($error, 'minimal') !== false) {
@@ -59,7 +60,7 @@ true
                                     </div>
                                 <?php endif; ?>
                                 <?php if (session()->getFlashdata('errorr')) : ?>
-                                    <div class="alert alert-danger"><?= session()->getFlashdata('errorr') ?></div>
+                                    <div class="alert alert-danger"><?= esc(session()->getFlashdata('errorr')) ?></div>
                                 <?php endif; ?>
                                 <?php if (!isset($showOtpForm)) : ?>
                                     <form method="POST" action="<?= base_url('register') ?>">
@@ -110,7 +111,7 @@ true
                                         <a class="small hover-effect" href="<?= base_url('login-user') ?>">Sudah punya akun? Silahkan login!</a>
                                     </div>
                                 <?php else : ?>
-                                    <!-- Form verifikasi OTP -->
+                                    <!-- OTP verification form -->
                                     <form method="POST" action="<?= base_url('verify-otp') ?>">
                                         <?= csrf_field() ?>
                                         <div class="form-group">
@@ -131,7 +132,7 @@ true
     </div>
 </div>
 
-<!-- Tautan ke jQuery dan Bootstrap JS (pastikan Anda telah memuatnya di bagian <head> atau sebelum penutup </body>) -->
+<!-- jQuery and Bootstrap JS -->
 <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 <style>
@@ -142,7 +143,7 @@ true
         box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
     }
     
-    /* Hover effect untuk link */
+    /* Hover effect for links */
     .hover-effect {
         transition: all 0.3s ease;
         color: #6c757d;
@@ -152,7 +153,7 @@ true
         text-decoration: underline !important;
     }
     
-    /* Hover effect untuk tombol Register */
+    /* Hover effect for the register button */
     .login-btn {
         transition: all 0.3s ease;
     }
@@ -164,22 +165,22 @@ true
     }
 </style>
 
-<!-- Inisialisasi komponen tooltip -->
+<!-- Initialise tooltips -->
 <script>
     $(document).ready(function() {
         $('[data-toggle="tooltip"]').tooltip();
 
-        // Validasi real-time untuk Nama Lengkap
+        // Live validation of the full name
         $('#inputNamaLengkap').on('keyup blur', function(event) {
             const namaLengkap = $(this).val();
-            const namaRegex = /^[a-zA-Z\s'-]+$/; // Hanya huruf, spasi, apostrof, dan tanda hubung
+            const namaRegex = /^[a-zA-Z\s'-]+$/; // Letters, spaces, apostrophes and hyphens only
 
-            // Hapus feedback sebelumnya jika ada
+            // Remove any previous feedback
             $(this).next('.invalid-feedback, .valid-feedback').remove();
 
             if (namaLengkap.trim() === '') {
                 $(this).removeClass('is-valid is-invalid');
-                // Hanya tampilkan error jika pengguna meninggalkan field (blur)
+                // Only show the error once the user leaves the field (blur)
                 if (event.type === 'blur') {
                     $(this).addClass('is-invalid');
                     $(this).after('<div class="invalid-feedback d-block">Nama lengkap tidak boleh kosong.</div>');
@@ -199,7 +200,7 @@ true
             }
         });
         
-        // Validasi format email saat pengguna mengetik
+        // Validate the email format while typing
         $('#inputEmail').on('keyup blur', function() {
             const email = $(this).val();
             const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -212,20 +213,20 @@ true
             
             if (!emailRegex.test(email)) {
                 $(this).removeClass('is-valid').addClass('is-invalid');
-                // Hapus feedback sebelumnya jika ada
+                // Remove any previous feedback
                 $(this).next('.invalid-feedback, .valid-feedback').remove();
-                // Tambahkan pesan error baru
+                // Add the new error message
                 $(this).after('<div class="invalid-feedback d-block">Format email tidak valid. Contoh: nama@domain.com</div>');
             } else {
                 $(this).removeClass('is-invalid').addClass('is-valid');
-                // Hapus feedback sebelumnya jika ada
+                // Remove any previous feedback
                 $(this).next('.invalid-feedback, .valid-feedback').remove();
-                // Tambahkan pesan sukses
+                // Add the success message
                 $(this).after('<div class="valid-feedback d-block">Format email valid</div>');
             }
         });
         
-        // Validasi kekuatan password saat pengetikan
+        // Check password strength while typing
         $('#password').on('keyup', function() {
             const password = $(this).val();
             const passwordStrengthElement = $('#passwordStrength');
@@ -237,7 +238,7 @@ true
                 return;
             }
             
-            // Kriteria kekuatan password
+            // Password strength criteria
             const hasUpperCase = /[A-Z]/.test(password);
             const hasLowerCase = /[a-z]/.test(password);
             const hasNumbers = /\d/.test(password);
@@ -253,7 +254,7 @@ true
             if (hasSpecialChars) strength++;
             if (isLongEnough) strength++;
             
-            // Tampilkan progress bar kekuatan password
+            // Show the password strength bar
             let progressClass = 'bg-danger';
             let strengthText = 'Sangat Lemah';
             
@@ -271,11 +272,11 @@ true
                 strengthText = 'Lemah';
             }
             
-            // Tampilkan feedback
+            // Show the feedback
             feedback += '<div class="progress" style="height: 5px;"><div class="progress-bar ' + progressClass + '" style="width: ' + (strength * 20) + '%"></div></div>';
             feedback += '<small class="mt-1 d-block">' + strengthText + '</small>';
             
-            // Tampilkan petunjuk jika password belum memenuhi kriteria
+            // Show hints while the password does not meet the criteria
             if (strength < 3) {
                 feedback += '<small class="text-danger">Tambahkan: ';
                 if (!hasUpperCase) feedback += 'huruf kapital, ';
@@ -288,7 +289,7 @@ true
             
             passwordStrengthElement.html(feedback);
             
-            // Jika password terlalu lemah, tambahkan class is-invalid
+            // Mark the field invalid while the password is too weak
             if (strength < 3) {
                 $(this).addClass('is-invalid');
             } else {
@@ -318,7 +319,7 @@ true
         });
     });
     
-    // Fungsi toggle password yang lebih sederhana
+    // Show/hide password toggle
     function togglePassword(inputId, eyeIconId, eyeSlashIconId) {
         const input = document.getElementById(inputId);
         const eyeIcon = document.getElementById(eyeIconId);

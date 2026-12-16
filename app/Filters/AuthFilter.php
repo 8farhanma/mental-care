@@ -5,76 +5,88 @@ namespace App\Filters;
 use CodeIgniter\Filters\FilterInterface;
 use CodeIgniter\HTTP\RequestInterface;
 use CodeIgniter\HTTP\ResponseInterface;
-use Config\Services;
+use CodeIgniter\HTTP\SiteURI;
 
+/**
+ * Role-based access control for the `admin/*` and `user/*` route groups.
+ *
+ * - `admin/*` requires an admin session (role 1) and, when the admin has
+ *   two-factor authentication enabled, a verified 2FA code.
+ * - `user/*` requires a user session (role 2).
+ */
 class AuthFilter implements FilterInterface
 {
+    private const ROLE_ADMIN = 1;
+    private const ROLE_USER  = 2;
+
+    /**
+     * Routes that sit inside a protected group but must stay reachable,
+     * e.g. the 2FA pages that are shown before the login is complete.
+     * The controllers behind them perform their own session checks.
+     */
+    private const PUBLIC_ROUTES = [
+        'admin/verify-2fa',
+        'admin/enable-2fa',
+    ];
+
     public function before(RequestInterface $request, $arguments = null)
     {
-        $session = Services::session();
+        $session = service('session');
+        $path    = $this->routePath($request);
 
-        // Get current path
-        $currentPath = $request->uri->getPath();
-
-        // Define public routes that don't need authentication
-        $publicRoutes = [
-            'login-user',
-            'login-google',
-            'login-google/callback',
-            'register',
-            'verify-otp',
-            'forgot-password',
-            'AdministratorSign-In',
-            'admin/verify-2fa',
-            'admin/enable-2fa',
-            ''  // Root path
-        ];
-
-        // If this is a public route, allow access
-        if (in_array($currentPath, $publicRoutes)) {
-            return $request;
+        if (in_array($path, self::PUBLIC_ROUTES, true)) {
+            return null;
         }
 
-        $isAdmin = $session->get('logged_in');
-        $isUser  = $session->get('login_diagnosis');
-        $role    = $session->get('role');
+        $role    = (int) $session->get('role');
+        $section = explode('/', $path, 2)[0];
 
-        // Handle admin routes
-        if (strpos($currentPath, 'admin') === 0) {
-            // Jika 2FA belum diverifikasi
-            if ($session->get('logged_in') && $role == 1 && $session->get('is_2fa_enabled') && !$session->get('2fa_verified')) {
-                // Jika sudah berada di halaman verifikasi, biarkan
-                if (strpos($currentPath, 'admin/verify-2fa') !== 0 && strpos($currentPath, 'admin/enable-2fa') !== 0) {
-                    return redirect()->to('admin/verify-2fa');
-                }
-            }
-            if (!$isAdmin || $role != 1) {
+        if ($section === 'admin') {
+            if (! $session->get('logged_in') || $role !== self::ROLE_ADMIN) {
                 return redirect()->to('AdministratorSign-In')
                     ->with('error', 'Anda harus login sebagai admin terlebih dahulu');
             }
-            return $request;
+
+            // Admins with 2FA enabled must finish the 2FA step first
+            if ($session->get('is_2fa_enabled') && ! $session->get('2fa_verified')) {
+                return redirect()->to('admin/verify-2fa');
+            }
+
+            return null;
         }
 
-        // Handle user routes
-        if (strpos($currentPath, 'user') === 0) {
-            if (!$isUser || $role != 2) {
+        if ($section === 'user') {
+            if (! $session->get('login_diagnosis') || $role !== self::ROLE_USER) {
                 return redirect()->to('login-user')
                     ->with('error', 'Anda harus login terlebih dahulu');
             }
-            return $request;
+
+            return null;
         }
 
-        // For any other protected routes
-        if (!$isAdmin && !$isUser) {
+        // Any other route this filter is attached to needs some valid session
+        if (! $session->get('logged_in') && ! $session->get('login_diagnosis')) {
             return redirect()->to('login-user')
                 ->with('error', 'Anda harus login terlebih dahulu');
         }
 
-        return $request;
+        return null;
     }
 
     public function after(RequestInterface $request, ResponseInterface $response, $arguments = null)
     {
-        // Do nothing
+    }
+
+    /**
+     * Path relative to the site's baseURL, without leading or trailing slashes
+     * (e.g. "admin/master_user"). Since CodeIgniter 4.4, URI::getPath() returns
+     * the full path with a leading slash, so getRoutePath() must be used instead.
+     */
+    private function routePath(RequestInterface $request): string
+    {
+        $uri  = $request->getUri();
+        $path = $uri instanceof SiteURI ? $uri->getRoutePath() : $uri->getPath();
+
+        return trim($path, '/');
     }
 }

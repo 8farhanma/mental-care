@@ -8,18 +8,6 @@ use App\Models\UserActivityModel;
 
 class MasterUserController extends BaseController
 {
-    public function index()
-    {
-        $model = new UserModel();
-        $dataAdmin = $model->findAll();
-
-        $data = [
-            'title' => 'Master Akun',
-            'dataAdmin' => $dataAdmin
-        ];
-        return view('admin/master_admin/index', $data);
-    }
-
     public function indexUser()
     {
         $model = new UserModel();
@@ -32,20 +20,10 @@ class MasterUserController extends BaseController
         return view('admin/master_user/index', $data);
     }
 
-    public function truncateData()
-    {
-        $adminModel = new UserModel();
-        $adminModel->truncate(); 
-
-        session()->setFlashdata('success', 'Keseluruhan data admin berhasil dihapus.');
-
-        return redirect()->back();
-    }
-
     public function truncateDataUser()
     {
         $userModel = new UserModel();
-        // Hapus hanya pengguna dengan role = 2 (User) tanpa menghapus Admin (role = 1)
+        // Delete only users (role 2), never admins (role 1)
         $userModel->where('role', 2)->delete();
 
         session()->setFlashdata('success', 'Keseluruhan data user (non-admin) berhasil dihapus.');
@@ -53,21 +31,11 @@ class MasterUserController extends BaseController
         return redirect()->back();
     }
 
-    public function delete($id_admin)
-    {
-        $userModel = new UserModel();
-        // $diagnosisGejalaModel = new DiagnosisGejalaModel();
-
-        $userModel->delete($id_admin);
-
-        return redirect()->to('admin/master_admin')->with('success', 'Data Admin berhasil dihapus.');
-    }
-
     public function hapus($id_user)
     {
         $userModel = new UserModel();
 
-        // Soft delete user dengan role 2 (User)
+        // Soft delete a user (role 2)
         $user = $userModel->where('id_user', $id_user)->where('role', 2)->first();
         if ($user) {
             $userModel->delete($id_user);

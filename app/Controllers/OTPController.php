@@ -47,7 +47,7 @@ class OTPController extends BaseController
 
         session()->setFlashdata('success', 'Keseluruhan data OTP berhasil dihapus.');
 
-        return redirect()->back();
+        return redirect()->to('admin/master_otp');
     }
 
     public function truncateDataToken()
@@ -57,7 +57,7 @@ class OTPController extends BaseController
 
         session()->setFlashdata('success', 'Keseluruhan data token berhasil dihapus.');
 
-        return redirect()->back();
+        return redirect()->to('admin/master_token');
     }
 
     public function delete($id)
@@ -69,12 +69,12 @@ class OTPController extends BaseController
         return redirect()->back()->with('success', 'Data OTP berhasil dihapus.');
     }
 
-    // public function hapus($id_reset_pass)
-    // {
-    //     $tokenModel = new ResetPasswordModel();
+    public function hapus($id_reset_pass)
+    {
+        $tokenModel = new ResetPasswordModel();
 
-    //     $tokenModel->delete($id_reset_pass);
+        $tokenModel->delete($id_reset_pass);
 
-    //     return redirect()->back()->with('success', 'Data Token berhasil dihapus.');
-    // }
+        return redirect()->back()->with('success', 'Data Token berhasil dihapus.');
+    }
 }

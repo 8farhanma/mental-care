@@ -91,7 +91,7 @@ true
         emailInput.on('keyup blur', validateEmail);
 
         form.on('submit', function(e) {
-            // Hapus alert lama
+            // Remove the previous alert
             $('.alert.alert-danger.manual-alert').remove();
 
             if (!validateEmail()) {

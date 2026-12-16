@@ -46,9 +46,9 @@
         <tbody>
             <?php foreach ($laporanDiagnosis as $row): ?>
                 <tr>
-                    <td><?= $row['nama'] ?></td>
-                    <td><?= $row['pekerjaan'] ?></td>
-                    <td><?= $row['jk'] ?></td>
+                    <td><?= esc($row['nama']) ?></td>
+                    <td><?= esc($row['pekerjaan']) ?></td>
+                    <td><?= esc($row['jk']) ?></td>
                     <td><?= date('d-m-Y', strtotime($row['tgl_diagnosis'])) ?></td>
                 </tr>
             <?php endforeach; ?>
@@ -70,15 +70,15 @@
             <?php foreach ($laporanDiagnosis as $row): ?>
                 <tr>
                     <td>Berapa rentang usia Anda?</td>
-                    <td><?= $row['p_1'] ?></td>
+                    <td><?= esc($row['p_1']) ?></td>
                 </tr>
                 <tr>
                     <td>Apakah Anda sedang menjalani pengobatan untuk kondisi medis lain saat ini?</td>
-                    <td><?= $row['p_2'] ?></td>
+                    <td><?= esc($row['p_2']) ?></td>
                 </tr>
                 <tr>
                     <td>Apakah ada masalah berikut yang menggambarkan Anda sekarang?</td>
-                    <td><?= $row['p_3'] ?></td>
+                    <td><?= esc($row['p_3']) ?></td>
                 </tr>
             <?php endforeach; ?>
         </tbody>
@@ -104,19 +104,19 @@
             <?php foreach ($laporanGejala as $key => $row): ?>
                 <tr>
                     <td><?= $key + 1 ?></td>
-                    <td><?= $row['kode_gejala'] ?></td>
-                    <td><?= $row['nama_gejala'] ?></td>
-                    <td><?= $row['kode_penyakit'] ?></td>
-                    <td><?= $row['nama_penyakit'] ?></td>
-                    <td><?= $row['nama_nilai'] ?></td>
-                    <td><?= $row['cf'] ?></td>
+                    <td><?= esc($row['kode_gejala']) ?></td>
+                    <td><?= esc($row['nama_gejala']) ?></td>
+                    <td><?= esc($row['kode_penyakit']) ?></td>
+                    <td><?= esc($row['nama_penyakit']) ?></td>
+                    <td><?= esc($row['nama_nilai']) ?></td>
+                    <td><?= esc($row['cf']) ?></td>
                 </tr>
             <?php endforeach; ?>
         </tbody>
     </table>
     
     <?php foreach ($laporanDiagnosis as $row): ?>
-        <caption>* Dari semua gejala yang Anda pilih, <strong><?= $row['nama_penyakit'] ?></strong> memiliki tingkat presentase tertinggi.</caption>
+        <caption>* Dari semua gejala yang Anda pilih, <strong><?= esc($row['nama_penyakit']) ?></strong> memiliki tingkat presentase tertinggi.</caption>
     <?php endforeach; ?>
     
     <br>
@@ -135,10 +135,10 @@
         <tbody>
             <?php foreach ($laporanDiagnosis as $row): ?>
                 <tr>
-                    <td><?= $row['kode_penyakit'] ?></td>
-                    <td><?= $row['nama_penyakit'] ?></td>
-                    <td><?= $row['cf_akhir'] ?></td>
-                    <td><?= $row['presentase'] ?>%</td>
+                    <td><?= esc($row['kode_penyakit']) ?></td>
+                    <td><?= esc($row['nama_penyakit']) ?></td>
+                    <td><?= esc($row['cf_akhir']) ?></td>
+                    <td><?= esc($row['presentase']) ?>%</td>
                 </tr>
             <?php endforeach; ?>
         </tbody>
@@ -158,8 +158,8 @@
         <tbody>
             <?php foreach ($laporanDiagnosis as $row): ?>
                 <tr>
-                    <td><?= $row['deskripsi_penyakit'] ?></td>
-                    <td><?= $row['solusi_penyakit'] ?></td>
+                    <td><?= esc($row['deskripsi_penyakit']) ?></td>
+                    <td><?= esc($row['solusi_penyakit']) ?></td>
                 </tr>
             <?php endforeach; ?>
         </tbody>

@@ -240,8 +240,8 @@ data-aos-delay="400">
     const toastLiveExample = document.getElementById('liveToast');
     const dataCountElement = document.getElementById('dataCount');
     const maxDataCount = <?php echo count($laporan); ?>;
-    const animationDuration = 5000; // Durasi animasi dalam milidetik (ms)
-    const updateInterval = 100; // Interval waktu antara dua perubahan nilai (ms)
+    const animationDuration = 5000; // Animation duration in milliseconds
+    const updateInterval = 100; // Time between two counter updates in milliseconds
 
     if (toastTrigger) {
         toastTrigger.addEventListener('click', () => {

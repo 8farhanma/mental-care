@@ -33,7 +33,7 @@
                     <?php foreach ($gejala as $item) : ?>
                     <tr>
                         <td><?= $counter++ ?></td>
-                        <td><span class="badge badge-primary"><?= $item['kode_gejala'] ?></span></td>
+                        <td><span class="badge badge-primary"><?= esc($item['kode_gejala']) ?></span></td>
                         <td><?= htmlspecialchars($item['nama_gejala']) ?></td>
                         <td class="text-center">
                             <div class="btn-group" role="group">

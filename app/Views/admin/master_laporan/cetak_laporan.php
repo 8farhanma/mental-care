@@ -29,7 +29,7 @@
 
 <body>
     <?php
-    // Set zona waktu sesuai dengan waktu yang diinginkan
+    // Use the Indonesian (WIB) time zone
     date_default_timezone_set('Asia/Jakarta');
     ?>
     <h1 align="center">Laporan Data Diagnosis</h1>
@@ -50,25 +50,25 @@
             <?php foreach ($laporan as $key => $row): ?>
             <tr>
                 <td><?= $key + 1 ?></td>
-                <td><?= $row['nama'] ?></td>
+                <td><?= esc($row['nama']) ?></td>
                 <td><?= esc($row['p_1']); ?></td>
-                <td><?= $row['tgl_diagnosis'] ?></td>
-                <td><?= $row['nama_penyakit'] ?></td>
-                <td><?= $row['cf_akhir'] ?></td>
-                <td><?= $row['presentase'] ?>%</td>
+                <td><?= esc($row['tgl_diagnosis']) ?></td>
+                <td><?= esc($row['nama_penyakit']) ?></td>
+                <td><?= esc($row['cf_akhir']) ?></td>
+                <td><?= esc($row['presentase']) ?>%</td>
             </tr>
             <?php endforeach; ?>
         </tbody>
     </table>
 
-    <!-- Tombol Kembali -->
+    <!-- Back button -->
     <div class="text-center mt-4 btn-print">
         <a href="<?= base_url('admin/master_laporan') ?>" class="btn btn-secondary">
             Kembali ke Daftar Laporan
         </a>
     </div>
 
-            <!-- CSS untuk menyembunyikan button saat cetak -->
+            <!-- Hide the buttons when printing -->
             <style>
             @media print {
                 .btn-print {

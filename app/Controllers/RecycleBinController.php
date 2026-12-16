@@ -25,7 +25,7 @@ class RecycleBinController extends BaseController
         $faqModel = new FaqModel();
         $diagnosisModel = new DiagnosisModel();
 
-        // Ambil data yang di-soft delete dari setiap model
+        // Load the soft-deleted rows of every model
         $deletedAturan = $aturanModel->onlyDeleted()->findAll();
         $deletedLaporan = $diagnosisModel->onlyDeleted()
             ->select('tbl_diagnosis.*, COALESCE(tbl_diagnosis.nama, u.nama_lengkap) as nama_pasien, p.nama_penyakit')
@@ -37,7 +37,7 @@ class RecycleBinController extends BaseController
         $deletedUsers = $userModel->onlyDeleted()->findAll();
         $deletedFaq = $faqModel->onlyDeleted()->findAll();
 
-        // Mengambil relasi untuk data aturan
+        // Load the related symptom and depression level for each rule
         foreach ($deletedAturan as $key => $aturan) {
             $deletedAturan[$key]['penyakit'] = (new PenyakitModel())->withDeleted()->find($aturan['id_penyakit']);
             $deletedAturan[$key]['gejala'] = (new GejalaModel())->withDeleted()->find($aturan['id_gejala']);

@@ -14,7 +14,7 @@ class RegisterController extends BaseController
         helper(['form']);
         $session = session();
 
-        // Jika sudah ada session registrasi yang aktif, arahkan ke verifikasi
+        // If a registration is already in progress, continue with verification
         $registrationData = $session->getTempdata('registration_data');
         if ($registrationData) {
             return redirect()->to('verify-otp')
@@ -22,10 +22,10 @@ class RegisterController extends BaseController
         }
 
         // Handle form submission
-        if ($this->request->getMethod() === 'post') {
+        if ($this->request->is('post')) {
             $model = new UserModel();
 
-            // Validasi form
+            // Validate the form
             $rules = [
                 'nama_lengkap' => 'required',
                 'email' => 'required|valid_email',
@@ -64,7 +64,7 @@ class RegisterController extends BaseController
                 'password' => password_hash($this->request->getPost('password'), PASSWORD_DEFAULT)
             ];
 
-            // Cek email sudah terdaftar
+            // Reject emails that are already registered
             $existingEmail = $model->where('email', $data['email'])->first();
             if ($existingEmail) {
                 return redirect()->back()
@@ -72,10 +72,10 @@ class RegisterController extends BaseController
                     ->with('errorr', 'Email sudah terdaftar. Silakan gunakan email lain atau login jika ini adalah email Anda.');
             }
 
-            // Generate dan kirim OTP
+            // Generate and send the OTP
             $otp = $this->generateOTP();
             if ($this->sendOTPByEmail($data['email'], $otp)) {
-                // Set session data dengan timeout 5 menit
+                // Keep the registration data in the session for 5 minutes
                 $session->setTempdata('registration_data', $data, 300);
                 $session->set('registration_email', $data['email']);
                 
@@ -103,14 +103,14 @@ class RegisterController extends BaseController
             ]);
         }
 
-        // Generate OTP baru
+        // Generate a new OTP
         $newOtp = $this->generateOTP();
 
-        // Hapus OTP lama dari database
+        // Delete the previous OTP from the database
         $model = new OTPModel();
         $model->where('email', $registrationData['email'])->delete();
 
-        // Kirim OTP baru
+        // Send the new OTP
         if ($this->sendOTPByEmail($registrationData['email'], $newOtp)) {
             // Reset session timeout
             $session->setTempdata('registration_data', $registrationData, 300);
@@ -132,11 +132,11 @@ class RegisterController extends BaseController
         helper(['form']);
         $session = session();
         
-        // Ambil data registrasi dari session
+        // Read the pending registration from the session
         $registrationData = $session->getTempdata('registration_data');
         $registrationEmail = $session->get('registration_email');
 
-        // Jika tidak ada data registrasi, kembalikan ke halaman register
+        // No pending registration: back to the registration page
         if (!$registrationData || !$registrationEmail) {
             $session->remove('registration_email');
             $session->remove('otp_attempts');
@@ -144,7 +144,7 @@ class RegisterController extends BaseController
                 ->with('errorr', 'Sesi pendaftaran telah berakhir. Silakan daftar ulang.');
         }
 
-        // Jika email tidak cocok, batalkan proses
+        // Email mismatch: cancel the registration
         if ($registrationData['email'] !== $registrationEmail) {
             $session->removeTempdata('registration_data');
             $session->remove('registration_email');
@@ -154,7 +154,7 @@ class RegisterController extends BaseController
         }
 
         // Handle form submission
-        if ($this->request->getMethod() === 'post') {
+        if ($this->request->is('post')) {
             $otp = $this->request->getPost('otp');
 
             if ($this->verifyOTPFromDB($otp, $registrationEmail)) {
@@ -162,7 +162,7 @@ class RegisterController extends BaseController
                 
                 try {
                     if ($model->insert($registrationData)) {
-                        // Hapus semua data session setelah berhasil
+                        // Clear the registration session data after success
                         $this->deleteOTPFromDB($otp);
                         $session->removeTempdata('registration_data');
                         $session->remove('registration_email');
@@ -172,18 +172,18 @@ class RegisterController extends BaseController
                             ->with('success', 'Selamat! Akun Anda berhasil dibuat. Silakan login untuk mengakses layanan MentalCare.');
                     }
                 } catch (\Exception $e) {
-                    log_message('error', 'Error saat menyimpan data pengguna: ' . $e->getMessage());
+                    log_message('error', 'Failed to save the new user: ' . $e->getMessage());
                     return redirect()->back()
                         ->with('error', 'Maaf, terjadi kesalahan saat membuat akun. Silakan coba lagi.');
                 }
             }
 
-            // Tambah hitungan percobaan OTP
+            // Count the OTP attempt
             $attempts = $session->get('otp_attempts', 0) + 1;
             $session->set('otp_attempts', $attempts);
 
             if ($attempts >= 3) {
-                // Hapus semua data session jika melebihi batas percobaan
+                // Too many attempts: clear the registration session data
                 $session->removeTempdata('registration_data');
                 $session->remove('registration_email');
                 $session->remove('otp_attempts');
@@ -203,10 +203,10 @@ class RegisterController extends BaseController
         $model = new OTPModel();
 
         try {
-            // Hapus OTP lama jika ada
+            // Delete any previous OTP
             $model->where('email', $toEmail)->delete();
 
-            // Simpan OTP baru ke database
+            // Store the new OTP
             $model->insert([
                 'email' => $toEmail,
                 'otp' => $otp,
@@ -218,7 +218,7 @@ class RegisterController extends BaseController
             $email->setTo($toEmail);
             $email->setSubject('Kode OTP Registrasi MentalCare');
 
-            // Logo dalam base64
+            // Embed the logo as base64
             $logoPath = FCPATH . 'img/logo.png';
             $logoData = base64_encode(file_get_contents($logoPath));
 
@@ -249,14 +249,14 @@ class RegisterController extends BaseController
             $email->setMailType('html');
 
             if ($email->send()) {
-                log_message('info', 'OTP berhasil dikirim ke: ' . $toEmail);
+                log_message('info', 'OTP sent to: ' . $toEmail);
                 return true;
             } else {
-                log_message('error', 'Gagal mengirim OTP: ' . $email->printDebugger(['headers']));
+                log_message('error', 'Failed to send OTP: ' . $email->printDebugger(['headers']));
                 return false;
             }
         } catch (\Exception $e) {
-            log_message('error', 'Error saat mengirim OTP: ' . $e->getMessage());
+            log_message('error', 'Error while sending OTP: ' . $e->getMessage());
             return false;
         }
     }
@@ -286,18 +286,18 @@ class RegisterController extends BaseController
                 $createdAt = strtotime($otpData['created_at']);
                 $currentTime = time();
                 
-                // Verifikasi OTP belum expired (5 menit)
+                // The OTP must be less than 5 minutes old
                 if ($currentTime - $createdAt <= 300) {
                     return true;
                 }
                 
-                // Jika OTP expired, hapus dari database
+                // Expired OTP: delete it
                 $this->deleteOTPFromDB($otp);
             }
             
             return false;
         } catch (\Exception $e) {
-            log_message('error', 'Error saat verifikasi OTP: ' . $e->getMessage());
+            log_message('error', 'Error while verifying OTP: ' . $e->getMessage());
             return false;
         }
     }
@@ -308,7 +308,7 @@ class RegisterController extends BaseController
             $model = new OTPModel();
             return $model->where('otp', $otp)->delete();
         } catch (\Exception $e) {
-            log_message('error', 'Error saat menghapus OTP: ' . $e->getMessage());
+            log_message('error', 'Error while deleting OTP: ' . $e->getMessage());
             return false;
         }
     }
