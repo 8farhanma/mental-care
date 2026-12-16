@@ -63,7 +63,7 @@ function showAlerts()
             }
             
             if ($type !== 'errorVal') {
-                echo '<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>';
+                echo '<button type="button" class="close" data-dismiss="alert" data-bs-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>';
             }
             echo '</div>';
             // Auto-dismiss every alert the same way
@@ -102,7 +102,7 @@ function showAlert($message, $type = 'info', $dismissible = true)
     echo esc($message);
     
     if ($dismissible) {
-        echo '<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>';
+        echo '<button type="button" class="close" data-dismiss="alert" data-bs-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>';
     }
     
     echo '</div>';

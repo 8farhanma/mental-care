@@ -55,7 +55,7 @@
                         oninvalid="this.setCustomValidity('Harap isi password')"
                         oninput="this.setCustomValidity('')">
                     <div class="input-group-append">
-                        <button class="btn btn-outline-primary" type="button" id="togglePassword" onclick="togglePasswordVisibility()">
+                        <button class="btn btn-outline-primary" type="button" id="togglePassword">
                             <i class="fa fa-eye-slash" id="eyeSlashIcon"></i>
                             <i class="fa fa-eye d-none" id="eyeIcon"></i>
                         </button>
@@ -149,7 +149,7 @@ function togglePasswordVisibility() {
 document.addEventListener('DOMContentLoaded', function() {
     initFormValidation();
     
-    // Initialize password toggle
+    // Initialize password toggle (its only click handler)
     const toggleBtn = document.getElementById('togglePassword');
     if (toggleBtn) {
         toggleBtn.addEventListener('click', togglePasswordVisibility);
@@ -172,7 +172,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 }
             }, 1000);
         }
-    })();
+    });
 </script>
 
 <?= $this->endSection() ?>
