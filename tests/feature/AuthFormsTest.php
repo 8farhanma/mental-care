@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use CodeIgniter\Test\CIUnitTestCase;
+use PHPUnit\Framework\Attributes\DataProvider;
 
 /**
  * Front-end behaviour of the user login and registration pages that a
@@ -63,6 +64,33 @@ final class AuthFormsTest extends CIUnitTestCase
 
         $this->assertMatchesRegularExpression('/name="nama_lengkap"[^>]*value=""/', $html);
         $this->assertMatchesRegularExpression('/name="email"[^>]*value=""/', $html);
+    }
+
+    /**
+     * @return iterable<string, array{0: string, 1: string, 2: array<string, mixed>}>
+     */
+    public static function flashMessages(): iterable
+    {
+        yield 'admin login error' => ['admin/auth/login', 'error', []];
+        yield 'user login error' => ['diagnosis/auth/login', 'error', []];
+        yield 'user login success' => ['diagnosis/auth/login', 'success', []];
+        yield 'profile success' => ['user/profile', 'success', ['user' => [
+            'nama_lengkap' => 'Uji', 'email' => 'uji@example.test', 'jenis_kelamin' => 'Perempuan', 'pekerjaan' => 'Mahasiswa',
+        ]]];
+    }
+
+    /**
+     * @param array<string, mixed> $data
+     */
+    #[DataProvider('flashMessages')]
+    public function testFlashMessagesAreEscaped(string $view, string $key, array $data): void
+    {
+        session()->setFlashdata($key, 'Halo <script>alert(1)</script> & "teman"');
+
+        $html = view($view, $data);
+
+        $this->assertStringNotContainsString('<script>alert(1)</script>', $html);
+        $this->assertStringContainsString('Halo &lt;script&gt;alert(1)&lt;/script&gt; &amp; &quot;teman&quot;', $html);
     }
 
     private function lastPositionOf(string $html, string $pattern): ?int

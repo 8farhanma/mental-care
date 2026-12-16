@@ -38,10 +38,10 @@ true
                 </div>
                 <div class="col-lg-6 p-5">
                     <?php if (session()->getFlashdata('error')) : ?>
-                        <div class="alert alert-danger" style="font-family: 'Open Sans', sans-serif;"><?= session()->getFlashdata('error') ?></div>
+                        <div class="alert alert-danger" style="font-family: 'Open Sans', sans-serif;"><?= esc(session()->getFlashdata('error')) ?></div>
                     <?php endif; ?>
                     <?php if (session()->getFlashdata('success')) : ?>
-                        <div class="alert alert-success" style="font-family: 'Open Sans', sans-serif;"><?= session()->getFlashdata('success') ?></div>
+                        <div class="alert alert-success" style="font-family: 'Open Sans', sans-serif;"><?= esc(session()->getFlashdata('success')) ?></div>
                     <?php endif; ?>
                     <div id="countdown-alert" class="alert alert-danger" style="font-family: 'Open Sans', sans-serif; display: none;">Anda harus menunggu <span id="countdown"></span> sebelum mencoba login lagi.</div>
                     <form method="post" action="<?= base_url('login-user') ?>" class="mb-4" id="login-form" novalidate>
