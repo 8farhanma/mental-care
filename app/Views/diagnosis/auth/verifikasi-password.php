@@ -90,6 +90,10 @@ function togglePassword(inputId, eyeIconId, eyeSlashIconId) {
     }
 }
 
+// The password rule from App\Libraries\PasswordPolicy, as the server checks it
+const PASSWORD_SPECIAL_CHARS = <?= json_encode(\App\Libraries\PasswordPolicy::SPECIAL_CHARS, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>;
+const PASSWORD_MIN_LENGTH = <?= \App\Libraries\PasswordPolicy::MIN_LENGTH ?>;
+
 $(document).ready(function() {
     const passwordInput = $('#password');
     const confirmPasswordInput = $('#confirm_password');
@@ -97,11 +101,16 @@ $(document).ready(function() {
     const form = $('form');
 
     function checkPasswordStrength(password) {
+        const isLongEnough = password.length >= PASSWORD_MIN_LENGTH;
+        const hasUpperCase = /[A-Z]/.test(password);
+        const hasNumbers = /[0-9]/.test(password);
+        const hasSpecialChars = [...password].some((c) => PASSWORD_SPECIAL_CHARS.includes(c));
+
         let strength = 0;
-        if (password.length >= 8) strength += 1;
-        if (password.match(/[A-Z]/)) strength += 1;
-        if (password.match(/[0-9]/)) strength += 1;
-        if (password.match(/[^A-Za-z0-9]/)) strength += 1;
+        if (isLongEnough) strength += 1;
+        if (hasUpperCase) strength += 1;
+        if (hasNumbers) strength += 1;
+        if (hasSpecialChars) strength += 1;
 
         let feedbackText = '';
         let progressBar = '<div class="progress" style="height: 5px;"><div class="progress-bar" role="progressbar"></div></div><small class="form-text mt-1"></small>';
@@ -136,7 +145,8 @@ $(document).ready(function() {
         }
         
         feedbackElement.text(feedbackText);
-        return strength >= 3;
+        // Valid only when the server will accept it
+        return strength === 4;
     }
 
     function validatePasswords() {

@@ -54,8 +54,7 @@ true
                                             if (strpos($error, 'Email') !== false) {
                                                 $hint = 'Contoh format email yang benar: nama@domain.com';
                                             } elseif (strpos($error, 'Password') !== false && strpos($error, 'karakter khusus') !== false) {
-                                                // Same set as the regex_match rule in RegisterController
-                                                $hint = 'Karakter khusus yang diterima: @ . , ! # $ % ^ & * ( ) - _ + = ? : ; < > { } [ ]';
+                                                $hint = 'Karakter khusus yang diterima: ' . \App\Libraries\PasswordPolicy::specialCharsForDisplay();
                                             } elseif (strpos($error, 'Password') !== false && strpos($error, 'minimal') !== false) {
                                                 $hint = 'Password harus memiliki minimal 8 karakter dengan huruf kapital, angka, dan karakter khusus';
                                             } elseif (strpos($error, 'tidak cocok') !== false) {
@@ -184,6 +183,10 @@ true
 
 <!-- Initialise tooltips -->
 <script>
+    // The password rule from App\Libraries\PasswordPolicy, as the server checks it
+    const PASSWORD_SPECIAL_CHARS = <?= json_encode(\App\Libraries\PasswordPolicy::SPECIAL_CHARS, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>;
+    const PASSWORD_MIN_LENGTH = <?= \App\Libraries\PasswordPolicy::MIN_LENGTH ?>;
+
     // jQuery comes from the layout's <head>; Bootstrap loads at the end of the
     // layout, before this ready handler runs.
     $(document).ready(function() {
@@ -263,8 +266,10 @@ true
             const hasUpperCase = /[A-Z]/.test(password);
             const hasLowerCase = /[a-z]/.test(password);
             const hasNumbers = /\d/.test(password);
-            const hasSpecialChars = /[!@#$%^&*(),.?":{}|<>]/.test(password);
-            const isLongEnough = password.length >= 8;
+            // Same characters as the server rule (App\Libraries\PasswordPolicy)
+            const hasSpecialChars = [...password].some((c) => PASSWORD_SPECIAL_CHARS.includes(c));
+            const isLongEnough = password.length >= PASSWORD_MIN_LENGTH;
+            const meetsRule = isLongEnough && hasUpperCase && hasNumbers && hasSpecialChars;
             
             let strength = 0;
             let feedback = '';
@@ -310,9 +315,9 @@ true
             
             passwordStrengthElement.html(feedback);
             
-            // Mark the field invalid while the password is too weak
-            if (strength < 3) {
-                $(this).addClass('is-invalid');
+            // Valid only when the server will accept it
+            if (!meetsRule) {
+                $(this).removeClass('is-valid').addClass('is-invalid');
             } else {
                 $(this).removeClass('is-invalid').addClass('is-valid');
             }
