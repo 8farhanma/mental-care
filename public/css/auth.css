@@ -1,0 +1,351 @@
+/*
+ * Look of the sign-in, registration, OTP and password pages, on top of
+ * Bootstrap 5.
+ *
+ * These pages used to load the whole SB Admin 2 theme (css/sb-admin-2.min.css,
+ * built on Bootstrap 4) after Bootstrap 5. That is 170 KB of a second
+ * framework, and its Bootstrap 4 rules overrode Bootstrap 5 ones. This file
+ * keeps only the SB Admin 2 rules that change how these pages look: the font,
+ * colours, corners and spacing, plus the few Bootstrap 4 class names their
+ * markup still uses (form-group, btn-block, input-group-append, pl-3,
+ * text-left, font-weight-bold). Values are copied from SB Admin 2.
+ */
+
+/* Page */
+html {
+    position: relative;
+    min-height: 100%;
+}
+
+body {
+    height: 100%;
+    font-family: "Nunito", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+    color: #858796;
+    text-align: left;
+}
+
+a {
+    color: #4e73df;
+    text-decoration: none;
+}
+
+a:hover {
+    color: #224abe;
+    text-decoration: underline;
+}
+
+a:not([href]):not([class]),
+a:not([href]):not([class]):hover {
+    color: inherit;
+    text-decoration: none;
+}
+
+a:focus {
+    outline: 0;
+}
+
+label {
+    margin-bottom: 0.5rem;
+}
+
+hr {
+    margin: 1rem 0;
+    box-sizing: content-box;
+    overflow: visible;
+    border-top-color: rgba(0, 0, 0, 0.1);
+}
+
+.container,
+.container-fluid {
+    padding-right: 1.5rem;
+    padding-left: 1.5rem;
+}
+
+/* Text */
+.h1, .h2, .h3, .h4, .h5, .h6,
+h1, h2, h3, h4, h5, h6 {
+    font-weight: 400;
+}
+
+.h1, h1 { font-size: 2.5rem; }
+.h2, h2 { font-size: 2rem; }
+.h4, h4 { font-size: 1.5rem; }
+.h5, h5 { font-size: 1.25rem; }
+.h6, h6 { font-size: 1rem; }
+
+.display-4 {
+    font-size: 3.5rem;
+    font-weight: 300;
+    line-height: 1.2;
+}
+
+.small,
+small {
+    font-size: 80%;
+    font-weight: 400;
+}
+
+.text-gray-900 { color: #3a3b45 !important; }
+.text-muted { color: #858796 !important; }
+.text-primary { color: #4e73df !important; }
+a.text-primary:focus,
+a.text-primary:hover { color: #224abe !important; }
+.text-danger { color: #e74a3b !important; }
+
+/* Bootstrap 4 class names still used in the markup */
+.text-left { text-align: left !important; }
+.font-weight-bold { font-weight: 700 !important; }
+.pl-3 { padding-left: 1rem !important; }
+
+/* Forms */
+.form-group {
+    margin-bottom: 1rem;
+}
+
+.form-text {
+    display: block;
+    margin-top: 0.25rem;
+}
+
+.form-control {
+    height: calc(1.5em + 0.75rem + 2px);
+    color: #6e707e;
+    border-color: #d1d3e2;
+    border-radius: 0.35rem;
+}
+
+.form-control:focus {
+    color: #6e707e;
+    border-color: #bac8f3;
+    box-shadow: 0 0 0 0.2rem rgba(78, 115, 223, 0.25);
+}
+
+.form-control::placeholder {
+    color: #858796;
+}
+
+.form-control:disabled,
+.form-control[readonly] {
+    background-color: #eaecf4;
+}
+
+.form-control-lg {
+    height: calc(1.5em + 1rem + 2px);
+    border-radius: 0.3rem;
+}
+
+.invalid-feedback {
+    font-size: 80%;
+    color: #e74a3b;
+}
+
+.valid-feedback {
+    font-size: 80%;
+    color: #1cc88a;
+}
+
+.was-validated .form-control:invalid,
+.form-control.is-invalid {
+    border-color: #e74a3b;
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='none' stroke='%23e74a3b' viewBox='0 0 12 12'%3e%3ccircle cx='6' cy='6' r='4.5'/%3e%3cpath stroke-linejoin='round' d='M5.8 3.6h.4L6 6.5z'/%3e%3ccircle cx='6' cy='8.2' r='.6' fill='%23e74a3b' stroke='none'/%3e%3c/svg%3e");
+}
+
+.was-validated .form-control:invalid:focus,
+.form-control.is-invalid:focus {
+    border-color: #e74a3b;
+    box-shadow: 0 0 0 0.2rem rgba(231, 74, 59, 0.25);
+}
+
+.was-validated .form-control:valid,
+.form-control.is-valid {
+    border-color: #1cc88a;
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8' viewBox='0 0 8 8'%3e%3cpath fill='%231cc88a' d='M2.3 6.73L.6 4.53c-.4-1.04.46-1.4 1.1-.8l1.1 1.4 3.4-3.8c.6-.63 1.6-.27 1.2.7l-4 4.6c-.43.5-.8.4-1.1.1z'/%3e%3c/svg%3e");
+}
+
+.was-validated .form-control:valid:focus,
+.form-control.is-valid:focus {
+    border-color: #1cc88a;
+    box-shadow: 0 0 0 0.2rem rgba(28, 200, 138, 0.25);
+}
+
+.input-group-append {
+    display: flex;
+    margin-left: -1px;
+}
+
+.input-group-append .btn {
+    position: relative;
+    z-index: 2;
+}
+
+.input-group-append .btn:focus {
+    z-index: 3;
+}
+
+.input-group > .input-group-append > .btn {
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+}
+
+.input-group:not(.has-validation) > .input-group-append:not(:last-child) > .btn,
+.input-group.has-validation > .input-group-append:nth-last-child(n+3) > .btn {
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+}
+
+/* Buttons: Bootstrap 5 takes every button state from these variables */
+.btn {
+    --bs-btn-font-weight: 400;
+    --bs-btn-color: #858796;
+    --bs-btn-border-radius: 0.35rem;
+    --bs-btn-hover-color: #858796;
+    --bs-btn-focus-box-shadow: 0 0 0 0.2rem rgba(var(--bs-btn-focus-shadow-rgb), 0.5);
+}
+
+.btn,
+.btn:hover,
+.btn:focus {
+    text-decoration: none;
+}
+
+.btn-lg {
+    --bs-btn-border-radius: 0.3rem;
+}
+
+.btn-block {
+    display: block;
+    width: 100%;
+}
+
+form.user .btn-user {
+    --bs-btn-font-size: 0.8rem;
+    --bs-btn-border-radius: 10rem;
+    --bs-btn-padding-y: 0.75rem;
+    --bs-btn-padding-x: 1rem;
+}
+
+.btn-primary {
+    --bs-btn-color: #fff;
+    --bs-btn-bg: #4e73df;
+    --bs-btn-border-color: #4e73df;
+    --bs-btn-hover-color: #fff;
+    --bs-btn-hover-bg: #2e59d9;
+    --bs-btn-hover-border-color: #2653d4;
+    --bs-btn-focus-shadow-rgb: 105, 136, 228;
+    --bs-btn-active-color: #fff;
+    --bs-btn-active-bg: #2653d4;
+    --bs-btn-active-border-color: #244ec9;
+    --bs-btn-disabled-color: #fff;
+    --bs-btn-disabled-bg: #4e73df;
+    --bs-btn-disabled-border-color: #4e73df;
+}
+
+.btn-light {
+    --bs-btn-color: #3a3b45;
+    --bs-btn-bg: #f8f9fc;
+    --bs-btn-border-color: #f8f9fc;
+    --bs-btn-hover-color: #3a3b45;
+    --bs-btn-hover-bg: #dde2f1;
+    --bs-btn-hover-border-color: #d4daed;
+    --bs-btn-focus-shadow-rgb: 220, 221, 225;
+    --bs-btn-active-color: #3a3b45;
+    --bs-btn-active-bg: #d4daed;
+    --bs-btn-active-border-color: #cbd3e9;
+    --bs-btn-disabled-color: #3a3b45;
+    --bs-btn-disabled-bg: #f8f9fc;
+    --bs-btn-disabled-border-color: #f8f9fc;
+}
+
+.btn-outline-primary {
+    --bs-btn-color: #4e73df;
+    --bs-btn-border-color: #4e73df;
+    --bs-btn-hover-color: #fff;
+    --bs-btn-hover-bg: #4e73df;
+    --bs-btn-hover-border-color: #4e73df;
+    --bs-btn-focus-shadow-rgb: 78, 115, 223;
+    --bs-btn-active-color: #fff;
+    --bs-btn-active-bg: #4e73df;
+    --bs-btn-active-border-color: #4e73df;
+    --bs-btn-disabled-color: #4e73df;
+    --bs-btn-disabled-bg: transparent;
+    --bs-btn-disabled-border-color: #4e73df;
+}
+
+/* Card and alert */
+.card {
+    border-color: #e3e6f0;
+    border-radius: 0.35rem;
+}
+
+.card-body {
+    padding: 1.25rem;
+}
+
+.alert {
+    padding: 0.75rem 1.25rem;
+    border-radius: 0.35rem;
+}
+
+.alert-danger {
+    color: #78261f;
+    background-color: #fadbd8;
+    border-color: #f8ccc8;
+}
+
+.alert-dismissible {
+    padding-right: 4rem;
+}
+
+.alert-success {
+    color: #0f6848;
+    background-color: #d2f4e8;
+    border-color: #bff0de;
+}
+
+.alert-info {
+    color: #1c606a;
+    background-color: #d7f1f5;
+    border-color: #c7ebf1;
+}
+
+.alert-warning {
+    color: #806520;
+    background-color: #fdf3d8;
+    border-color: #fceec9;
+}
+
+/* Bootstrap 4 close button, still used by components/alerts.php */
+.close {
+    float: right;
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1;
+    color: #000;
+    text-shadow: 0 1px 0 #fff;
+    opacity: 0.5;
+}
+
+.close:hover {
+    color: #000;
+    text-decoration: none;
+}
+
+.close:not(:disabled):not(.disabled):focus,
+.close:not(:disabled):not(.disabled):hover {
+    opacity: 0.75;
+}
+
+button.close {
+    padding: 0;
+    background-color: transparent;
+    border: 0;
+}
+
+.alert-dismissible .close {
+    position: absolute;
+    top: 0;
+    right: 0;
+    z-index: 2;
+    padding: 0.75rem 1.25rem;
+    color: inherit;
+}
