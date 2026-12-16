@@ -13,10 +13,9 @@ use CodeIgniter\Test\CIUnitTestCase;
 final class AuthFormsTest extends CIUnitTestCase
 {
     /**
-     * Regression test: the auth layout loads jQuery again after the page
-     * content (layout/dash/script.php). The validation plugin used to be
-     * loaded before that, so the last jQuery had no validate() and the
-     * login page threw "$(...).validate is not a function".
+     * Regression test: the validation plugin used to load before another
+     * copy of jQuery, so the last jQuery had no validate() and the login
+     * page threw "$(...).validate is not a function".
      */
     public function testLoginValidationPluginLoadsAfterTheLastJquery(): void
     {

@@ -80,7 +80,7 @@ true
                                             <input type="email" class="form-control form-control-user"
                                                 id="inputEmail" name="email" placeholder="Email Aktif"
                                                 value="<?= old('email') ?>"
-                                                data-toggle="tooltip" title="Anda Akan Menerima Verifikasi Kode" autocomplete="username">
+                                                data-bs-toggle="tooltip" title="Anda Akan Menerima Verifikasi Kode" autocomplete="username">
                                             <small class="form-text text-muted">Pastikan email aktif untuk menerima kode OTP</small>
                                         </div>
                                         <div class="form-group">
@@ -139,9 +139,6 @@ true
     </div>
 </div>
 
-<!-- jQuery and Bootstrap JS -->
-<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 <style>
     .tooltip-inner {
         background-color: white;
@@ -174,8 +171,12 @@ true
 
 <!-- Initialise tooltips -->
 <script>
+    // jQuery comes from the layout's <head>; Bootstrap loads at the end of the
+    // layout, before this ready handler runs.
     $(document).ready(function() {
-        $('[data-toggle="tooltip"]').tooltip();
+        document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach(function(element) {
+            bootstrap.Tooltip.getOrCreateInstance(element);
+        });
 
         // Live validation of the full name
         $('#inputNamaLengkap').on('keyup blur', function(event) {

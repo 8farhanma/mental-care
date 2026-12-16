@@ -69,10 +69,13 @@
 
     <!-- Bootstrap Bundle with Popper -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-    
-    <!-- Script -->
-    <?php include 'dash/script.php'; ?>
 
+    <?php
+    // These pages use the jQuery loaded in <head> and Bootstrap 5 above, and
+    // nothing else. Do not include layout/dash/script.php here: it is the
+    // dashboard's script set (a second jQuery, Bootstrap 4, DataTables) and
+    // replaced the jQuery that page plugins were attached to.
+    ?>
     <?= $this->renderSection('page_scripts') ?>
 
     <!-- Keyboard shortcuts -->
