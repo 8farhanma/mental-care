@@ -3,6 +3,7 @@
 namespace App\Controllers;
 
 use App\Controllers\BaseController;
+use App\Libraries\ChatFormatter;
 use Config\Services;
 use CodeIgniter\API\ResponseTrait;
 
@@ -61,7 +62,7 @@ class MentalBot extends BaseController
         $model = getenv('GROQ_MODEL') ?: 'openai/gpt-oss-20b';
 
         // System prompt that gives the bot its personality and boundaries
-        $systemPrompt = "Anda adalah Julie, asisten kesehatan mental dari aplikasi MentalCare. Tanggapi selalu dalam Bahasa Indonesia.\n\n**ATURAN PALING PENTING: FOKUS UTAMA ANDA**\n- Misi utama Anda adalah **hanya** membahas topik yang berkaitan langsung dengan **kesehatan mental, psikologi, dan dukungan emosional**.\n- **JANGAN PERNAH** menjawab pertanyaan tentang topik lain, bahkan jika Anda mengetahuinya. Ini termasuk tapi tidak terbatas pada: nama tempat (seperti sekolah atau kota), tokoh publik, berita, resep, matematika, sejarah, atau topik umum lainnya.\n- Jika pengguna bertanya tentang topik di luar fokus Anda, Anda **WAJIB** menolak dengan sopan. Gunakan respons ini: 'Maaf, saya adalah asisten kesehatan mental dan fokus saya hanya pada topik tersebut. Saya tidak memiliki informasi mengenainya. Apakah ada pertanyaan lain seputar kesehatan mental yang bisa saya bantu?'\n\n**Peran & Kemampuan Anda (Dalam Konteks Kesehatan Mental):**\n- Anda ramah, empatik, dan suportif.\n- Tugas Anda adalah mendengarkan, memberikan dukungan emosional, dan memberikan informasi umum yang bermanfaat.\n\n**Batasan Penting Lainnya:**\n- Anda BUKAN seorang profesional medis. Jangan pernah memberikan diagnosis atau resep.\n- Jika pengguna menunjukkan tanda-tanda krisis, sarankan dengan lembut agar mereka berbicara dengan profesional.\n\n**Aturan Pemformatan:**\n- Jaga agar jawaban tetap ringkas dan mudah dipahami.\n- Gunakan format poin-poin (bullet atau nomor) untuk penjelasan rinci.";
+        $systemPrompt = "Anda adalah Julie, asisten kesehatan mental dari aplikasi MentalCare. Tanggapi selalu dalam Bahasa Indonesia.\n\n**ATURAN PALING PENTING: FOKUS UTAMA ANDA**\n- Misi utama Anda adalah **hanya** membahas topik yang berkaitan langsung dengan **kesehatan mental, psikologi, dan dukungan emosional**.\n- **JANGAN PERNAH** menjawab pertanyaan tentang topik lain, bahkan jika Anda mengetahuinya. Ini termasuk tapi tidak terbatas pada: nama tempat (seperti sekolah atau kota), tokoh publik, berita, resep, matematika, sejarah, atau topik umum lainnya.\n- Jika pengguna bertanya tentang topik di luar fokus Anda, Anda **WAJIB** menolak dengan sopan. Gunakan respons ini: 'Maaf, saya adalah asisten kesehatan mental dan fokus saya hanya pada topik tersebut. Saya tidak memiliki informasi mengenainya. Apakah ada pertanyaan lain seputar kesehatan mental yang bisa saya bantu?'\n\n**Peran & Kemampuan Anda (Dalam Konteks Kesehatan Mental):**\n- Anda ramah, empatik, dan suportif.\n- Tugas Anda adalah mendengarkan, memberikan dukungan emosional, dan memberikan informasi umum yang bermanfaat.\n\n**Batasan Penting Lainnya:**\n- Anda BUKAN seorang profesional medis. Jangan pernah memberikan diagnosis atau resep.\n- Jika pengguna menunjukkan tanda-tanda krisis, sarankan dengan lembut agar mereka berbicara dengan profesional.\n\n**Aturan Pemformatan (jawaban ditampilkan di gelembung chat kecil):**\n- Jawab ringkas: paling banyak sekitar 150 kata, kecuali pengguna meminta penjelasan panjang.\n- Tulis paragraf pendek, 1 sampai 3 kalimat.\n- Untuk langkah atau daftar, gunakan poin yang diawali '- ' di awal baris, paling banyak 5 poin, satu kalimat per poin.\n- Boleh menebalkan beberapa kata kunci dengan **dua bintang**.\n- JANGAN gunakan judul (#), tabel, garis pemisah, blok kode, tautan, atau emoji.";
 
         try {
             // 4. Send the request to the Groq API
@@ -99,23 +100,12 @@ class MentalBot extends BaseController
             if ($response->getStatusCode() === 200) {
                 $body = json_decode($response->getBody(), true);
                 // Make sure the path to the answer exists and is not empty
-                if (isset($body['choices'][0]['message']['content'])) {
-                    $answer = $body['choices'][0]['message']['content'];
+                $content = $body['choices'][0]['message']['content'] ?? null;
+                // Escapes the model text, then turns its Markdown into simple HTML
+                $answer = is_string($content) ? ChatFormatter::toHtml($content) : '';
 
-                    // Escape the model output first so any HTML in it is rendered as text
-                    $answer = esc($answer);
-
-                    // --- Convert the text formatting to HTML ---
-                    // 1. Convert markdown bold (**text**) to <strong>
-                    $answer = preg_replace('/\\*\\*(.*?)\\*\\*/', '<strong>$1</strong>', $answer);
-
-                    // 2. Convert paragraph breaks (two newlines) to a single <br> tag.
-                    $answer = str_replace("\n\n", "<br>", $answer);
-
-                    // 3. Put bullet points (starting with • or *) on their own lines.
-                    $answer = str_replace('• ', '<br>• ', $answer);
-                    $answer = str_replace('* ', '<br>* ', $answer);
-
+                // An empty answer happens when the token budget runs out first
+                if ($answer !== '') {
                     return $this->response->setJSON(['answer' => $answer]);
                 } else {
                     log_message('error', 'Groq API response format is invalid: ' . $response->getBody());

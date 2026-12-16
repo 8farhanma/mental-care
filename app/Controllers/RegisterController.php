@@ -9,6 +9,10 @@ use PHPMailer\PHPMailer\PHPMailer;
 
 class RegisterController extends BaseController
 {
+    public const EMAIL_TAKEN_MESSAGE = 'Email ini sudah terdaftar. Jika sebelumnya Anda masuk dengan akun Google, '
+        . 'silakan login lewat tombol Google di halaman login. Jika tidak, login dengan email dan password Anda '
+        . 'atau gunakan email lain.';
+
     public function register()
     {
         helper(['form']);
@@ -23,7 +27,18 @@ class RegisterController extends BaseController
 
         // Handle form submission
         if ($this->request->is('post')) {
-            $model = new UserModel();
+            $model = model(UserModel::class);
+
+            // Check the address before the other rules: someone whose e-mail is
+            // already taken (often by an earlier Google sign-in) should learn that
+            // first, not after being asked to fix the password.
+            $email = (string) $this->request->getPost('email');
+            if (filter_var($email, FILTER_VALIDATE_EMAIL) !== false
+                && $model->where('email', $email)->first()) {
+                return redirect()->back()
+                    ->withInput()
+                    ->with('errorr', self::EMAIL_TAKEN_MESSAGE);
+            }
 
             // Validate the form
             $rules = [
@@ -63,14 +78,6 @@ class RegisterController extends BaseController
                 'email' => $this->request->getPost('email'),
                 'password' => password_hash($this->request->getPost('password'), PASSWORD_DEFAULT)
             ];
-
-            // Reject emails that are already registered
-            $existingEmail = $model->where('email', $data['email'])->first();
-            if ($existingEmail) {
-                return redirect()->back()
-                    ->withInput()
-                    ->with('errorr', 'Email sudah terdaftar. Silakan gunakan email lain atau login jika ini adalah email Anda.');
-            }
 
             // Generate and send the OTP
             $otp = $this->generateOTP();

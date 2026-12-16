@@ -63,8 +63,24 @@
     .bot-message .message-content {
         background-color: #f1f0f0;
         color: #333;
-        text-align: justify;
+        text-align: left;
         border-bottom-left-radius: 5px;
+    }
+    .bot-message .message-content p,
+    .bot-message .message-content ul,
+    .bot-message .message-content ol {
+        margin: 0 0 0.6em;
+    }
+    .bot-message .message-content ul,
+    .bot-message .message-content ol {
+        padding-left: 1.3em;
+    }
+    .bot-message .message-content li {
+        margin-bottom: 0.3em;
+    }
+    .bot-message .message-content > :last-child,
+    .bot-message .message-content li:last-child {
+        margin-bottom: 0;
     }
     .typing-dots span {
         animation: blink 1.4s infinite both;
@@ -174,7 +190,7 @@
         </div>
         <div class="chat-box" id="chat-box">
             <div class="chat-message bot-message">
-                Halo! Saya MentalBot. Ada yang bisa saya bantu terkait kesehatan mental Anda? Silakan ketik pertanyaan Anda di bawah.
+                <div class="message-content">Halo! Saya MentalBot. Ada yang bisa saya bantu terkait kesehatan mental Anda? Silakan ketik pertanyaan Anda di bawah.</div>
             </div>
         </div>
         <div class="recommendation-container">
@@ -199,7 +215,8 @@
         const recommendationChips = document.querySelectorAll('.recommendation-chip');
 
         let isGenerating = false;
-        let typewriterInterval;
+        let revealFrame = null;
+        let pendingRequest = null;
 
         recommendationChips.forEach(chip => {
             chip.addEventListener('click', function(e) {
@@ -228,41 +245,73 @@
             return messageElement;
         }
 
-        function typeWriterEffect(element, text) {
-            let i = 0;
-            element.innerHTML = '';
+        // Shows the answer word by word. The HTML is parsed once; only its text
+        // nodes grow, and a paragraph or list item appears when its first word
+        // does. Progress follows the clock, not the frame count, so however long
+        // the answer and however slow the frames, it is fully shown in 1.5 s.
+        const REVEAL_MS = 1500;
+
+        function revealAnswer(element, html) {
+            element.innerHTML = html;
+
+            const blocks = element.querySelectorAll('p, li');
+            blocks.forEach(block => { block.hidden = true; });
+
+            const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
+            const parts = [];
+            while (walker.nextNode()) {
+                const node = walker.currentNode;
+                parts.push({ node, words: node.textContent.split(/(\s+)/), block: node.parentElement.closest('p, li') });
+            }
+            parts.forEach(part => { part.node.textContent = ''; });
+
+            const totalWords = parts.reduce((sum, part) => sum + part.words.length, 0);
+            const startedAt = performance.now();
+            let shownWords = 0;
+            let partIndex = 0;
+            let wordIndex = 0;
+
             isGenerating = true;
             setButtonState('stop');
 
-            typewriterInterval = setInterval(() => {
-                if (i >= text.length) {
-                    stopGeneration();
-                    return;
-                }
-
-                let char = text.charAt(i);
-                if (char === '<') {
-                    let endIndex = text.indexOf('>', i);
-                    if (endIndex !== -1) {
-                        // It's an HTML tag, append it all at once
-                        element.innerHTML += text.substring(i, endIndex + 1);
-                        i = endIndex + 1;
+            function step(now) {
+                const target = Math.min(totalWords, Math.ceil(totalWords * (now - startedAt) / REVEAL_MS));
+                let budget = Math.max(1, target - shownWords);
+                shownWords += budget;
+                while (budget > 0 && partIndex < parts.length) {
+                    const part = parts[partIndex];
+                    if (wordIndex < part.words.length) {
+                        if (part.block && part.block.hidden) {
+                            part.block.hidden = false;
+                        }
+                        part.node.textContent += part.words[wordIndex++];
+                        budget--;
                     } else {
-                        // It's a stray '<', treat as normal character
-                        element.innerHTML += char;
-                        i++;
+                        partIndex++;
+                        wordIndex = 0;
                     }
-                } else {
-                    // Normal character
-                    element.innerHTML += char;
-                    i++;
                 }
                 chatBox.scrollTop = chatBox.scrollHeight;
-            }, 30);
+
+                if (partIndex >= parts.length) {
+                    stopGeneration();
+                } else {
+                    revealFrame = requestAnimationFrame(step);
+                }
+            }
+            revealFrame = requestAnimationFrame(step);
         }
 
+        // Stops the answer where it is, or cancels a question still waiting for one
         function stopGeneration() {
-            clearInterval(typewriterInterval);
+            if (revealFrame !== null) {
+                cancelAnimationFrame(revealFrame);
+                revealFrame = null;
+            }
+            if (pendingRequest) {
+                pendingRequest.abort();
+                pendingRequest = null;
+            }
             isGenerating = false;
             setButtonState('send');
         }
@@ -306,6 +355,9 @@
             isGenerating = true;
             setButtonState('stop');
 
+            const request = new AbortController();
+            pendingRequest = request;
+
             fetch('<?= site_url('mentalbot/ask') ?>', {
                 method: 'POST',
                 headers: {
@@ -313,7 +365,8 @@
                     'X-Requested-With': 'XMLHttpRequest',
                     '<?= csrf_header() ?>': '<?= csrf_hash() ?>'
                 },
-                body: JSON.stringify({ question: question })
+                body: JSON.stringify({ question: question }),
+                signal: request.signal
             })
             .then(response => response.json().then(data => {
                 // Error responses ({ messages: { error } }) have no answer: show the fallback message
@@ -323,16 +376,22 @@
                 return data;
             }))
             .then(data => {
-                chatBox.removeChild(typingIndicator);
+                pendingRequest = null;
+                typingIndicator.remove();
                 const botMessageElement = appendMessage('', 'bot-message');
                 const contentElement = document.createElement('div');
                 contentElement.classList.add('message-content');
                 botMessageElement.appendChild(contentElement);
-                typeWriterEffect(contentElement, data.answer);
+                revealAnswer(contentElement, data.answer);
             })
             .catch(error => {
+                typingIndicator.remove();
+                if (request.signal.aborted) {
+                    // The user pressed stop while waiting: no answer, no error
+                    return;
+                }
+                pendingRequest = null;
                 console.error('Error:', error);
-                chatBox.removeChild(typingIndicator);
                 const errorElement = appendMessage('', 'bot-message');
                 errorElement.innerHTML = '<div class="message-content">Maaf, terjadi kesalahan. Silakan coba lagi.</div>';
                 stopGeneration();
