@@ -34,6 +34,38 @@ final class AuthFormsTest extends CIUnitTestCase
         $this->assertSame(1, substr_count($html, 'jquery.validate.min.js'), 'the plugin is loaded once');
     }
 
+    public function testRegisterFormKeepsNameAndEmailAfterARejectedAttempt(): void
+    {
+        // What redirect()->withInput() leaves for the next request
+        session()->setFlashdata('_ci_old_input', [
+            'get'  => [],
+            'post' => [
+                'nama_lengkap'     => 'Siti "Nur" <b>Aini</b>',
+                'email'            => 'siti@example.test',
+                'password'         => 'Rahasia#123',
+                'confirm_password' => 'Rahasia#123',
+            ],
+        ]);
+
+        $html = view('diagnosis/auth/register');
+
+        $this->assertMatchesRegularExpression(
+            '/name="nama_lengkap"[^>]*value="Siti &quot;Nur&quot; &lt;b&gt;Aini&lt;\/b&gt;"/',
+            $html,
+            'the name is filled in again, escaped once',
+        );
+        $this->assertMatchesRegularExpression('/name="email"[^>]*value="siti@example\.test"/', $html);
+        $this->assertStringNotContainsString('Rahasia#123', $html, 'passwords are never filled in again');
+    }
+
+    public function testRegisterFormIsEmptyOnAFirstVisit(): void
+    {
+        $html = view('diagnosis/auth/register');
+
+        $this->assertMatchesRegularExpression('/name="nama_lengkap"[^>]*value=""/', $html);
+        $this->assertMatchesRegularExpression('/name="email"[^>]*value=""/', $html);
+    }
+
     private function lastPositionOf(string $html, string $pattern): ?int
     {
         if (preg_match_all($pattern, $html, $matches, PREG_OFFSET_CAPTURE) === 0) {
