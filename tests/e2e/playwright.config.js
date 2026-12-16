@@ -45,7 +45,8 @@ module.exports = defineConfig({
             stderr: 'ignore',
             reuseExistingServer: false,
             timeout: 60_000,
-            // Mail settings are not in .env, so these environment values apply
+            // Send mail to the sink. These values win over the email.* settings in
+            // .env; SMTP user and password from .env are accepted by the sink
             env: {
                 ...process.env,
                 email_protocol: 'smtp',

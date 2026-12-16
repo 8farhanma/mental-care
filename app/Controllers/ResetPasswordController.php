@@ -3,6 +3,7 @@
 namespace App\Controllers;
 
 use App\Controllers\BaseController;
+use App\Libraries\PasswordPolicy;
 use App\Models\UserModel;
 use App\Models\UserActivityModel;
 use App\Models\ResetPasswordModel;
@@ -136,7 +137,7 @@ class ResetPasswordController extends BaseController
         // Validate the form
         $rules = [
             'new_password' => [
-                'rules' => 'required|min_length[8]|regex_match[/^(?=.*[A-Z])(?=.*\d)(?=.*[@\.\,\!\#\$\%\^\&\*\(\)\-\_\+\=\?\:\;\<\>\{\}\[\]])/]',
+                'rules' => PasswordPolicy::rules(),
                 'errors' => [
                     'required' => 'Password baru harus diisi.',
                     'min_length' => 'Password minimal 8 karakter.',

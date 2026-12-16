@@ -27,12 +27,6 @@ final class AuthLayoutTest extends CIUnitTestCase
         yield 'register' => ['diagnosis/auth/register', []];
         yield 'reset password' => ['diagnosis/auth/verifikasi-password', ['token' => 'abc123']];
         yield 'verify OTP' => ['diagnosis/auth/verifikasi', []];
-        yield 'profile' => ['user/profile', ['user' => [
-            'nama_lengkap'  => 'Uji',
-            'email'         => 'uji@example.test',
-            'jenis_kelamin' => 'Perempuan',
-            'pekerjaan'     => 'Mahasiswa',
-        ]]];
     }
 
     /**

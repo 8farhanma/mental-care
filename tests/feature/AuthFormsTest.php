@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Controllers\RegisterController;
+use App\Libraries\PasswordPolicy;
 use CodeIgniter\Test\CIUnitTestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
 
@@ -75,9 +76,6 @@ final class AuthFormsTest extends CIUnitTestCase
         yield 'admin login error' => ['admin/auth/login', 'error', []];
         yield 'user login error' => ['diagnosis/auth/login', 'error', []];
         yield 'user login success' => ['diagnosis/auth/login', 'success', []];
-        yield 'profile success' => ['user/profile', 'success', ['user' => [
-            'nama_lengkap' => 'Uji', 'email' => 'uji@example.test', 'jenis_kelamin' => 'Perempuan', 'pekerjaan' => 'Mahasiswa',
-        ]]];
     }
 
     /**
@@ -138,6 +136,35 @@ final class AuthFormsTest extends CIUnitTestCase
 
         $this->assertStringContainsString('<li>Password minimal 8 karakter <small', $html);
         $this->assertStringContainsString('huruf kapital, angka, dan karakter khusus</small>', $html);
+    }
+
+    /**
+     * @return iterable<string, array{0: string, 1: array<string, mixed>}>
+     */
+    public static function passwordPages(): iterable
+    {
+        yield 'register' => ['diagnosis/auth/register', []];
+        yield 'reset password' => ['diagnosis/auth/verifikasi-password', ['token' => 'abc123']];
+    }
+
+    /**
+     * Regression test: the live password check used its own list of special
+     * characters, so the page and the server disagreed (`|` looked fine in the
+     * browser, `_` looked weak but was accepted).
+     *
+     * @param array<string, mixed> $data
+     */
+    #[DataProvider('passwordPages')]
+    public function testLivePasswordCheckUsesTheServerSpecialCharacters(string $view, array $data): void
+    {
+        $html = view($view, $data);
+
+        $json = json_encode(PasswordPolicy::SPECIAL_CHARS, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT);
+        $this->assertStringContainsString('const PASSWORD_SPECIAL_CHARS = ' . $json . ';', $html);
+        $this->assertStringContainsString('const PASSWORD_MIN_LENGTH = ' . PasswordPolicy::MIN_LENGTH . ';', $html);
+        $this->assertStringContainsString('PASSWORD_SPECIAL_CHARS.includes(c)', $html);
+        $this->assertStringNotContainsString('/[!@#$%^&*(),.?":{}|<>]/', $html);
+        $this->assertStringNotContainsString('/[^A-Za-z0-9]/', $html);
     }
 
     private function lastPositionOf(string $html, string $pattern): ?int

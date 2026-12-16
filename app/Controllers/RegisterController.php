@@ -3,6 +3,7 @@
 namespace App\Controllers;
 
 use App\Controllers\BaseController;
+use App\Libraries\PasswordPolicy;
 use App\Models\UserModel;
 use App\Models\OtpModel;
 use PHPMailer\PHPMailer\PHPMailer;
@@ -44,7 +45,7 @@ class RegisterController extends BaseController
             $rules = [
                 'nama_lengkap' => 'required',
                 'email' => 'required|valid_email',
-                'password' => 'required|min_length[8]|regex_match[/^(?=.*[A-Z])(?=.*\d)(?=.*[@\.\,\!\#\$\%\^\&\*\(\)\-\_\+\=\?\:\;\<\>\{\}\[\]])/]',
+                'password' => PasswordPolicy::rules(),
                 'confirm_password' => 'required|matches[password]'
             ];
 
