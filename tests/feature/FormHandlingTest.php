@@ -2,6 +2,9 @@
 
 namespace Tests\Feature;
 
+use App\Controllers\RegisterController;
+use App\Models\UserModel;
+use CodeIgniter\Config\Factories;
 use CodeIgniter\Security\Exceptions\SecurityException;
 use CodeIgniter\Test\CIUnitTestCase;
 use CodeIgniter\Test\FeatureTestTrait;
@@ -63,6 +66,49 @@ final class FormHandlingTest extends CIUnitTestCase
         $this->assertIsArray($errors);
         $this->assertArrayHasKey('email', $errors);
         $this->assertArrayHasKey('password', $errors);
+    }
+
+    /**
+     * An address that is already taken (here: by a Google sign-in) is reported
+     * first, even when the password is too weak, so the user is not asked to
+     * fix a password for an account they cannot create.
+     */
+    public function testTakenEmailIsReportedBeforePasswordRules(): void
+    {
+        $users = new class () extends UserModel {
+            /** @var list<array{0: mixed, 1: mixed}> */
+            public array $lookedUp = [];
+
+            public function where($key = null, $value = null, ?bool $escape = null)
+            {
+                $this->lookedUp[] = [$key, $value];
+
+                return $this;
+            }
+
+            public function first()
+            {
+                return ['id_user' => 3, 'email' => 'google-user@example.test', 'username' => 'google-user@example.test'];
+            }
+        };
+        Factories::injectMock('models', UserModel::class, $users);
+
+        try {
+            $result = $this->post('register', [
+                'nama_lengkap'     => 'Pengguna Google',
+                'email'            => 'google-user@example.test',
+                'password'         => 'lemah',
+                'confirm_password' => 'lemah',
+                csrf_token()       => csrf_hash(),
+            ]);
+        } finally {
+            Factories::reset('models');
+        }
+
+        $result->assertRedirect();
+        $this->assertSame(RegisterController::EMAIL_TAKEN_MESSAGE, session('errorr'));
+        $this->assertNull(session('error'), 'no password errors when the address is taken');
+        $this->assertSame([['email', 'google-user@example.test']], $users->lookedUp);
     }
 
     public function testMentalBotRejectsNonAjaxRequests(): void

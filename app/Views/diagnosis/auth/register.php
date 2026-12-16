@@ -60,7 +60,12 @@ true
                                     </div>
                                 <?php endif; ?>
                                 <?php if (session()->getFlashdata('errorr')) : ?>
-                                    <div class="alert alert-danger"><?= esc(session()->getFlashdata('errorr')) ?></div>
+                                    <div class="alert alert-danger">
+                                        <?= esc(session()->getFlashdata('errorr')) ?>
+                                        <?php if (session()->getFlashdata('errorr') === \App\Controllers\RegisterController::EMAIL_TAKEN_MESSAGE) : ?>
+                                            <a href="<?= base_url('login-user') ?>" class="alert-link d-block mt-2">Ke halaman login</a>
+                                        <?php endif; ?>
+                                    </div>
                                 <?php endif; ?>
                                 <?php if (!isset($showOtpForm)) : ?>
                                     <form method="POST" action="<?= base_url('register') ?>">
