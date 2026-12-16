@@ -52,6 +52,29 @@ final class AuthLayoutTest extends CIUnitTestCase
         $this->assertSame([], preg_grep('/dataTables|jquery\.easing|sb-admin/i', $scripts), 'no dashboard scripts');
     }
 
+    /**
+     * The pages used to load the whole Bootstrap 4 based SB Admin 2 theme on
+     * top of Bootstrap 5; css/auth.css now holds the part of it they use.
+     *
+     * @param array<string, mixed> $data
+     */
+    #[DataProvider('authPages')]
+    public function testPageLoadsBootstrap5CssAndTheAuthThemeOnly(string $view, array $data): void
+    {
+        preg_match_all('/<link[^>]+rel="stylesheet"[^>]*>/', view($view, $data), $matches);
+        $styles = implode("\n", $matches[0]);
+
+        $this->assertMatchesRegularExpression('/bootstrap@5\.[\d.]+\/dist\/css\/bootstrap\.min\.css/', $styles);
+        $this->assertStringContainsString('css/auth.css', $styles);
+        $this->assertStringNotContainsString('sb-admin', $styles);
+        $this->assertDoesNotMatchRegularExpression('/bootstrap@4|bootstrap\/4\./', $styles);
+    }
+
+    public function testAuthThemeFileExists(): void
+    {
+        $this->assertFileExists(FCPATH . 'css/auth.css');
+    }
+
     public function testAdminPasswordToggleHasOneClickHandler(): void
     {
         $html = view('admin/auth/login');
