@@ -186,7 +186,15 @@ true
     });
 </script>
 
-<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<?= $this->endSection() ?>
+
+<?php
+// The auth layout loads jQuery again (layout/dash/script.php) after the page
+// content, which replaces any plugin attached before it. page_scripts is
+// rendered after that, so the validation plugin attaches to the jQuery the
+// page actually ends up with.
+?>
+<?= $this->section('page_scripts') ?>
 <script src="https://cdn.jsdelivr.net/npm/jquery-validation@1.19.5/dist/jquery.validate.min.js"></script>
 <script>
     $(document).ready(function() {

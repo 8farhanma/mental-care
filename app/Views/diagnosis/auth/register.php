@@ -72,12 +72,14 @@ true
                                         <?= csrf_field() ?>
                                         <div class="form-group">
                                             <input type="text" class="form-control form-control-user" id="inputNamaLengkap"
-                                                name="nama_lengkap" maxlength="50" placeholder="Nama Lengkap" autocomplete="name">
+                                                name="nama_lengkap" maxlength="50" placeholder="Nama Lengkap" autocomplete="name"
+                                                value="<?= old('nama_lengkap') ?>">
                                             <small class="form-text text-muted">Masukkan nama lengkap Anda sesuai identitas</small>
                                         </div>
                                         <div class="form-group">
                                             <input type="email" class="form-control form-control-user"
                                                 id="inputEmail" name="email" placeholder="Email Aktif"
+                                                value="<?= old('email') ?>"
                                                 data-toggle="tooltip" title="Anda Akan Menerima Verifikasi Kode" autocomplete="username">
                                             <small class="form-text text-muted">Pastikan email aktif untuk menerima kode OTP</small>
                                         </div>
