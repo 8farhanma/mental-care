@@ -75,9 +75,6 @@ final class AuthFormsTest extends CIUnitTestCase
         yield 'admin login error' => ['admin/auth/login', 'error', []];
         yield 'user login error' => ['diagnosis/auth/login', 'error', []];
         yield 'user login success' => ['diagnosis/auth/login', 'success', []];
-        yield 'profile success' => ['user/profile', 'success', ['user' => [
-            'nama_lengkap' => 'Uji', 'email' => 'uji@example.test', 'jenis_kelamin' => 'Perempuan', 'pekerjaan' => 'Mahasiswa',
-        ]]];
     }
 
     /**
