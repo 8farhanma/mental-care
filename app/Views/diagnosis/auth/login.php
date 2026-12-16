@@ -63,7 +63,7 @@ true
                             </div>
                         </div>
                         <div class="row mb-4">
-                            <div class="col-4 text-end">
+                            <div class="col-12 col-sm-4 text-end">
                                 <a href="<?= base_url('forgot-password') ?>" class="text-white text-decoration-none hover-effect" style="font-family: 'Open Sans', sans-serif;">Lupa password?</a>
                             </div>
                         </div>

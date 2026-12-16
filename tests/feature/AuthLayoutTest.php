@@ -69,6 +69,30 @@ final class AuthLayoutTest extends CIUnitTestCase
         $this->assertFileExists(FCPATH . 'css/auth.css');
     }
 
+    /**
+     * Regression test: six 60px boxes with 1rem gaps need 440px, wider than a
+     * phone, so the first box was cut off and the page scrolled sideways.
+     * tests/e2e/specs/mobile-layout.spec.js checks the rendered page.
+     */
+    public function testOtpBoxesShrinkOnNarrowScreens(): void
+    {
+        $html = view('diagnosis/auth/verifikasi');
+
+        $this->assertSame(6, substr_count($html, 'otp-input"'), 'six code boxes');
+        $this->assertDoesNotMatchRegularExpression('/otp-input"\s*style="[^"]*width:/', $html, 'no fixed box width');
+        $this->assertMatchesRegularExpression('/\.otp-input-container \.otp-input \{[^}]*flex: 1 1 0;[^}]*max-width: 60px;/', $html);
+        $this->assertStringContainsString('otp-input-container d-flex justify-content-center gap-2 gap-sm-3', $html);
+        $this->assertMatchesRegularExpression('/id="resendBtn" class="[^"]*text-nowrap/', $html);
+    }
+
+    public function testForgotPasswordLinkHasAFullRowOnPhones(): void
+    {
+        $html = view('diagnosis/auth/login');
+
+        // It sat in a col-4 column, 93px wide on a phone, and wrapped
+        $this->assertMatchesRegularExpression('/<div class="col-12 col-sm-4 text-end">\s*<a href="[^"]*forgot-password"/', $html);
+    }
+
     public function testAdminPasswordToggleHasOneClickHandler(): void
     {
         $html = view('admin/auth/login');

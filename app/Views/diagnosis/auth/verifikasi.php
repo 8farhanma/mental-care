@@ -5,6 +5,18 @@
     .otp-input {
         transition: all 0.3s ease;
     }
+    /* Six boxes of at most 60px that shrink to fit narrow screens */
+    .otp-input-container .otp-input {
+        flex: 1 1 0;
+        min-width: 0;
+        max-width: 60px;
+        height: auto;
+        aspect-ratio: 1;
+        padding: 0;
+        font-size: clamp(18px, 6vw, 24px);
+        border-radius: 12px;
+        border: 2px solid #D56062;
+    }
     .otp-input:focus {
         transform: scale(1.05);
     }
@@ -60,7 +72,7 @@
                 <div class="card-body p-0">
                     <div class="row">
                         <div class="col-lg-12">
-                            <div class="p-5">
+                            <div class="p-4 p-sm-5">
                                 <div class="text-center mb-4">
                                     <img src="<?= base_url('img/logo.png') ?>" width="80px" height="80px" alt="MentalCare Logo" class="mb-3">
                                     <h1 class="h4 text-gray-900 mb-2">Verifikasi Email</h1>
@@ -73,10 +85,9 @@
                                     <?= csrf_field() ?>
                                     <input type="hidden" name="otp_expiry" id="otpExpiry">
                                     <div class="form-group">
-                                        <div class="otp-input-container d-flex justify-content-center gap-3 mb-4">
+                                        <div class="otp-input-container d-flex justify-content-center gap-2 gap-sm-3 mb-4">
                                             <?php for ($i = 1; $i <= 6; $i++) : ?>
-                                                <input type="text" class="form-control form-control-lg text-center otp-input" 
-                                                    style="width: 60px; height: 60px; font-size: 24px; border-radius: 12px; border: 2px solid #D56062;" 
+                                                <input type="text" class="form-control form-control-lg text-center otp-input"
                                                     maxlength="1" data-index="<?= $i ?>" required>
                                             <?php endfor; ?>
                                         </div>
@@ -112,7 +123,7 @@
                                 <div class="text-center">
                                     <p class="small mb-2">
                                         Tidak menerima kode? 
-                                        <a href="javascript:void(0)" id="resendBtn" class="text-primary text-decoration-none">
+                                        <a href="javascript:void(0)" id="resendBtn" class="text-primary text-decoration-none text-nowrap">
                                             Kirim ulang
                                         </a>
                                         <span id="resendTimer" class="text-muted"></span>
