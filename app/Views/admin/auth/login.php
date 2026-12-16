@@ -28,7 +28,7 @@
                                     <h1 class="h4 text-gray-900 mb-4">MentalCare Admin Panel</h1>
                                 </div>
                                 <?php if (session()->getFlashdata('error')) : ?>
-                                    <div class="alert alert-danger"><?= session()->getFlashdata('error') ?></div>
+                                    <div class="alert alert-danger"><?= esc(session()->getFlashdata('error')) ?></div>
                                 <?php endif; ?>
                                 <?php if (session()->has('remainingTimeAdmin')) : ?>
                                     <div class="alert alert-danger">Silakan tunggu <span id="countdownAdmin"></span> sebelum mencoba login lagi.</div>

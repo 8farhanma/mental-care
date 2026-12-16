@@ -29,7 +29,7 @@
                                 <?php endif; ?>
 
                                 <?php if (session()->getFlashdata('success')) : ?>
-                                    <div class="alert alert-success"><?= session()->getFlashdata('success') ?></div>
+                                    <div class="alert alert-success"><?= esc(session()->getFlashdata('success')) ?></div>
                                 <?php endif; ?>
 
                                 <form method="POST" action="<?= base_url('user/profile/update') ?>" class="user">

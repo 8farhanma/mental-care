@@ -35,7 +35,12 @@ true
                                             <h1 class="h4 text-gray-900 mb-4">Verifikasi OTP</h1>
                                         <?php endif; ?>
                                 </div>
-                                <?php include(APPPATH . 'Views/components/alerts.php'); ?>
+                                <?php
+                                // Validation errors and the "e-mail taken" message are shown below,
+                                // with hints and a login link; the shared component skips them
+                                $alertsSkip = ['error', 'errorr'];
+                                include(APPPATH . 'Views/components/alerts.php');
+                                ?>
                                 <?php if (session()->getFlashdata('error')) : ?>
                                     <div class="alert alert-danger">
                                         <h6 class="font-weight-bold mb-2">Mohon perbaiki kesalahan berikut:</h6>
@@ -44,14 +49,22 @@ true
                                         // Validation errors arrive as an array, other failures as one message
                                         $errors = (array) session()->getFlashdata('error');
                                         foreach ($errors as $field => $error) {
-                                            echo '<li>' . esc($error);
-                                            // Add a specific hint for each failed criterion
+                                            // Add a hint that tells the user something the message does not
+                                            $hint = '';
                                             if (strpos($error, 'Email') !== false) {
-                                                echo ' <small class="text-muted d-block">Contoh format email yang benar: nama@domain.com</small>';
+                                                $hint = 'Contoh format email yang benar: nama@domain.com';
+                                            } elseif (strpos($error, 'Password') !== false && strpos($error, 'karakter khusus') !== false) {
+                                                // Same set as the regex_match rule in RegisterController
+                                                $hint = 'Karakter khusus yang diterima: @ . , ! # $ % ^ & * ( ) - _ + = ? : ; < > { } [ ]';
                                             } elseif (strpos($error, 'Password') !== false && strpos($error, 'minimal') !== false) {
-                                                echo ' <small class="text-muted d-block">Password harus memiliki minimal 8 karakter dengan huruf kapital, angka, dan karakter khusus</small>';
+                                                $hint = 'Password harus memiliki minimal 8 karakter dengan huruf kapital, angka, dan karakter khusus';
                                             } elseif (strpos($error, 'tidak cocok') !== false) {
-                                                echo ' <small class="text-muted d-block">Pastikan Anda mengetikkan password yang sama pada kedua field</small>';
+                                                $hint = 'Pastikan Anda mengetikkan password yang sama pada kedua field';
+                                            }
+
+                                            echo '<li>' . esc($error);
+                                            if ($hint !== '' && strpos($error, $hint) === false) {
+                                                echo ' <small class="text-muted d-block">' . esc($hint) . '</small>';
                                             }
                                             echo '</li>';
                                         }

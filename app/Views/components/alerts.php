@@ -9,15 +9,16 @@
 
 /**
  * Render alerts from session flashdata
- * 
+ *
+ * @param list<string> $skip Flashdata keys the including page shows itself
  * @return void
  */
 if (!function_exists('showAlerts')) {
-function showAlerts()
+function showAlerts(array $skip = [])
 {
     $session = session();
-    $types = ['success', 'info', 'warning', 'error', 'errorr', 'logSuccess', 'errorVal'];
-    
+    $types = array_diff(['success', 'info', 'warning', 'error', 'errorr', 'logSuccess', 'errorVal'], $skip);
+
     foreach ($types as $type) {
         $message = $session->getFlashdata($type);
         if ($message) {
@@ -110,7 +111,8 @@ function showAlert($message, $type = 'info', $dismissible = true)
 
 }
 
-showAlerts();
+// A page that renders some messages itself sets $alertsSkip before the include
+showAlerts($alertsSkip ?? []);
 ?>
 
 <style>
