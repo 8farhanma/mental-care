@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Controllers\RegisterController;
 use CodeIgniter\Test\CIUnitTestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
 
@@ -91,6 +92,52 @@ final class AuthFormsTest extends CIUnitTestCase
 
         $this->assertStringNotContainsString('<script>alert(1)</script>', $html);
         $this->assertStringContainsString('Halo &lt;script&gt;alert(1)&lt;/script&gt; &amp; &quot;teman&quot;', $html);
+    }
+
+    public function testRegisterPasswordRuleMessageIsNotRepeatedAsItsHint(): void
+    {
+        $message = 'Password harus memiliki minimal 8 karakter dengan huruf kapital, angka, dan karakter khusus';
+        session()->setFlashdata('error', ['password' => $message]);
+
+        $html = view('diagnosis/auth/register');
+
+        $this->assertSame(1, substr_count($html, $message), 'the message is shown once');
+        $this->assertStringContainsString(
+            'Karakter khusus yang diterima: @ . , ! # $ % ^ &amp; * ( ) - _ + = ? : ; &lt; &gt; { } [ ]',
+            $html,
+            'the hint lists the accepted special characters instead',
+        );
+    }
+
+    public function testRegisterShowsTheTakenEmailMessageOnce(): void
+    {
+        // The shared alert component used to print it too, above the page's own box
+        session()->setFlashdata('errorr', RegisterController::EMAIL_TAKEN_MESSAGE);
+
+        $html = view('diagnosis/auth/register');
+
+        $this->assertSame(1, substr_count($html, esc(RegisterController::EMAIL_TAKEN_MESSAGE)));
+        $this->assertStringContainsString('Ke halaman login', $html);
+    }
+
+    public function testRegisterStillShowsOtherMessagesThroughTheSharedComponent(): void
+    {
+        session()->setFlashdata('success', 'Kode verifikasi telah dikirim.');
+
+        $html = view('diagnosis/auth/register');
+
+        $this->assertSame(1, substr_count($html, 'Kode verifikasi telah dikirim.'));
+        $this->assertStringContainsString('custom-alert-ui', $html);
+    }
+
+    public function testRegisterShortPasswordGetsTheFullCriteriaHint(): void
+    {
+        session()->setFlashdata('error', ['password' => 'Password minimal 8 karakter']);
+
+        $html = view('diagnosis/auth/register');
+
+        $this->assertStringContainsString('<li>Password minimal 8 karakter <small', $html);
+        $this->assertStringContainsString('huruf kapital, angka, dan karakter khusus</small>', $html);
     }
 
     private function lastPositionOf(string $html, string $pattern): ?int
